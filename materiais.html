@@ -268,6 +268,98 @@
       .topbar { height: auto; padding: 10px 14px; flex-wrap: wrap; }
       .card { padding: 16px; }
     }
+  
+    /* === MODO PERFIL DE TESTES (DEMO) === */
+    .demo-test-banner {
+      background: #fff6dc;
+      border-bottom: 1px solid #eed27c;
+      color: #6b4700;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+    .demo-test-banner strong { color: #543700; }
+    .demo-admin-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #142c5c;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+      letter-spacing: 0.02em;
+    }
+    .btn-mode-switch {
+      background: #fff6dc !important;
+      border: 1px solid #e6c665 !important;
+      color: #6b4700 !important;
+      font-weight: 700 !important;
+    }
+    .btn-mode-switch:hover { background: #feefc3 !important; }
+    .demo-auth-actions {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border, #e5e8ef);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+    .demo-auth-link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      margin-top: 4px;
+    }
+    .demo-text-btn {
+      background: none;
+      border: none;
+      color: var(--primary, #142c5c);
+      font-weight: 600;
+      font-size: 0.83rem;
+      cursor: pointer;
+      padding: 0;
+      font-family: inherit;
+    }
+    .demo-text-btn:hover { text-decoration: underline; }
+    .demo-helper-bar {
+      background: #fffaf0;
+      border: 1px dashed #e2c05c;
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: #6b4700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .demo-helper-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .demo-lock-note {
+      background: #f5f7fb;
+      border: 1px solid #d9e0ec;
+      color: #4b5870;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .demo-test-banner { font-size: 0.78rem; padding: 7px 12px; }
+    }
+    @media print {
+      .demo-test-banner, .demo-helper-bar, .demo-lock-note, .btn-mode-switch { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -277,12 +369,15 @@
       <span>LK English Classes</span>
     </a>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="btn btn-sm btn-mode-switch" href="./materiais-professor.html?mode=teacher">👨‍🏫 Modo Professor</a>
       <a class="btn btn-sm" href="./portal.html">Meu Portal</a>
       <a id="topAgendaLink" class="btn btn-sm" href="./agenda.html">Agenda</a>
       <a id="topExercisesLink" class="btn btn-sm" href="./index.html">Exercícios</a>
       <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
     </div>
   </header>
+  <div id="demoTestBanner" class="demo-test-banner" role="status">⚠️ <strong>Modo perfil de testes:</strong> este é um modo perfil de testes com funcionalidades reduzidas. Use apenas dados fictícios.<span id="demoAdminBadge" class="demo-admin-pill hidden">Admin Demo</span></div>
+
 
   <main id="viewLoading" class="center-wrap">
     <div class="box-card" style="text-align:center;">
@@ -303,6 +398,9 @@
         <input id="loginPassword" class="input" type="password" required style="margin-bottom:16px;" />
         <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
       </form>
+      <div class="demo-auth-actions">
+        <a class="btn" style="width:100%;" href="./portal.html?signup=1">Primeiro acesso? Criar conta de teste</a>
+      </div>
     </div>
   </main>
 
@@ -378,6 +476,7 @@
     };
 
     const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    function syncDemoBannerRole(u) { const b = $("demoAdminBadge"); if (b) b.classList.toggle("hidden", !(u && (u.email || "").toLowerCase() === TEACHER_EMAIL)); }
     const CEFR_MAP = {
       A1: "Beginner",
       A2: "Elementary",
@@ -595,18 +694,14 @@
 
     onAuthStateChanged(auth, async (user) => {
       $("btnLogout").classList.toggle("hidden", !user);
+      syncDemoBannerRole(user);
       if (!user) {
         setLinkDisabled($("topAgendaLink"), false);
         setLinkDisabled($("topExercisesLink"), false);
         setOnlyView("viewLogin");
         return;
       }
-      if ((user.email || "").toLowerCase() === TEACHER_EMAIL) {
-        setLinkDisabled($("topAgendaLink"), false);
-        setLinkDisabled($("topExercisesLink"), false);
-        setOnlyView("viewTeacherNotice");
-        return;
-      }
+      syncDemoBannerRole(user);
 
       $("pausedBanner").classList.add("hidden");
       let profData = null;

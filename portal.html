@@ -816,6 +816,98 @@
         color: #000;
       }
     }
+  
+    /* === MODO PERFIL DE TESTES (DEMO) === */
+    .demo-test-banner {
+      background: #fff6dc;
+      border-bottom: 1px solid #eed27c;
+      color: #6b4700;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+    .demo-test-banner strong { color: #543700; }
+    .demo-admin-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #142c5c;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+      letter-spacing: 0.02em;
+    }
+    .btn-mode-switch {
+      background: #fff6dc !important;
+      border: 1px solid #e6c665 !important;
+      color: #6b4700 !important;
+      font-weight: 700 !important;
+    }
+    .btn-mode-switch:hover { background: #feefc3 !important; }
+    .demo-auth-actions {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border, #e5e8ef);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+    .demo-auth-link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      margin-top: 4px;
+    }
+    .demo-text-btn {
+      background: none;
+      border: none;
+      color: var(--primary, #142c5c);
+      font-weight: 600;
+      font-size: 0.83rem;
+      cursor: pointer;
+      padding: 0;
+      font-family: inherit;
+    }
+    .demo-text-btn:hover { text-decoration: underline; }
+    .demo-helper-bar {
+      background: #fffaf0;
+      border: 1px dashed #e2c05c;
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: #6b4700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .demo-helper-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .demo-lock-note {
+      background: #f5f7fb;
+      border: 1px solid #d9e0ec;
+      color: #4b5870;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .demo-test-banner { font-size: 0.78rem; padding: 7px 12px; }
+    }
+    @media print {
+      .demo-test-banner, .demo-helper-bar, .demo-lock-note, .btn-mode-switch { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -827,10 +919,13 @@
     </a>
     <div class="topbar-right">
       <span id="topUserEmail" class="user-chip hidden"></span>
+      <button id="btnModeSwitch" class="btn btn-sm btn-mode-switch hidden" type="button">👨‍🏫 Modo Professor</button>
       <a id="topExercisesLink" class="btn btn-sm" href="./index.html">Exercícios</a>
       <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
     </div>
   </header>
+  <div id="demoTestBanner" class="demo-test-banner" role="status">⚠️ <strong>Modo perfil de testes:</strong> este é um modo perfil de testes com funcionalidades reduzidas. Use apenas dados fictícios.<span id="demoAdminBadge" class="demo-admin-pill hidden">Admin Demo</span></div>
+
 
   <!-- Loading -->
   <main id="viewLoading" class="auth-wrap">
@@ -869,6 +964,13 @@
 
   <!-- Onboarding / Autocadastro (2 etapas) -->
   <main id="viewOnboarding" class="onboard-wrap hidden">
+    <div class="demo-helper-bar">
+      <div><strong>Modo perfil de testes:</strong> quer pular o formulário e explorar a visão de aluno agora?</div>
+      <div class="demo-helper-btns">
+        <button id="btnDemoQuickStudent" class="btn btn-primary btn-sm" type="button">Ativar perfil fictício de aluno (1 clique)</button>
+        <button id="btnDemoGoTeacherFromOb" class="btn btn-sm btn-mode-switch" type="button">👨‍🏫 Ir para Modo Professor</button>
+      </div>
+    </div>
     <div class="step-indicator">
       <span id="pillStep1" class="step-pill active">1. Condições das Aulas</span>
       <span id="pillStep2" class="step-pill">2. Dados, Conta e Disponibilidade</span>
@@ -1054,6 +1156,14 @@
     </aside>
 
     <section>
+      <div id="demoStudentStatusBar" class="demo-helper-bar">
+        <div><strong>Simular etapa do aluno (seu perfil de teste):</strong> <span id="demoSelfStatusLabel">—</span></div>
+        <div class="demo-helper-btns">
+          <button class="btn btn-sm" data-demo-self-status="pending" type="button">Pendente</button>
+          <button class="btn btn-sm" data-demo-self-status="placement" type="button">Placement</button>
+          <button class="btn btn-sm btn-primary" data-demo-self-status="active" type="button">Ativo</button>
+        </div>
+      </div>
       <div id="studentStatusBanner" class="hidden"></div>
 
       <!-- Pending approval view -->
@@ -1471,6 +1581,26 @@
     };
 
     const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    let demoViewMode = new URLSearchParams(window.location.search).get("mode") || "";
+
+    function isDemoAdminUser(u = auth.currentUser) {
+      return Boolean(u && String(u.email || "").toLowerCase() === TEACHER_EMAIL);
+    }
+    function notifyDemoLimit(actionLabel) {
+      const msg = `Modo perfil de testes: "${actionLabel}" está desativado para visitantes. Apenas o administrador da demo pode alterar ou exportar dados globais.`;
+      if (typeof showToast === "function") showToast(msg);
+      else alert(msg);
+    }
+    function requireDemoAdmin(actionLabel) {
+      if (isDemoAdminUser()) return true;
+      notifyDemoLimit(actionLabel);
+      return false;
+    }
+    function syncDemoBannerRole(user) {
+      const badge = $("demoAdminBadge");
+      if (badge) badge.classList.toggle("hidden", !isDemoAdminUser(user));
+    }
+
     const TERMS_VERSION = "v1-2026";
     const CEFR_NAMES = {
       A1: "Beginner",
@@ -1815,11 +1945,147 @@
     renderAvailGrid("obAvailContainer", "ob");
 
     // Auth Listener
+    function updateModeSwitchBtn(mode) {
+      const btn = $("btnModeSwitch");
+      if (!btn) return;
+      if (mode === "teacher") {
+        btn.textContent = "🎓 Modo Aluno";
+        btn.dataset.targetMode = "student";
+      } else {
+        btn.textContent = "👨‍🏫 Modo Professor";
+        btn.dataset.targetMode = "teacher";
+      }
+    }
+
+    async function enterTeacherView() {
+      demoViewMode = "teacher";
+      updateModeSwitchBtn("teacher");
+      setLinkDisabled($("topExercisesLink"), false);
+      setOnlyView("viewTeacher");
+      await loadAllStudents();
+    }
+
+    async function enterStudentView(user) {
+      demoViewMode = "student";
+      updateModeSwitchBtn("student");
+      const snap = await getDoc(doc(db, "profiles", user.uid));
+      await loadCalendarSnapshot();
+      if (!snap.exists()) {
+        $("btnDemoQuickStudent").classList.remove("hidden");
+        openOnboarding(false);
+        return;
+      }
+      currentProfile = snap.data();
+      const st = currentProfile.accountStatus || "active";
+      $("demoSelfStatusLabel").textContent = statusMeta(st).label;
+      try {
+        const accSnap = await getDoc(doc(db, "studentAccess", user.uid));
+        const lvl = accSnap.exists() ? (accSnap.data().cefrLevel || "") : "";
+        currentCefrLevel = CEFR_NAMES[lvl] ? lvl : "";
+      } catch {
+        currentCefrLevel = "";
+      }
+      await loadFinanceStatus(user.uid, st);
+      renderStudentPortal();
+      setOnlyView("viewStudent");
+
+      const navParam = new URLSearchParams(window.location.search).get("nav");
+      if (navParam === "account" && st !== "inactive") {
+        switchStudentNav("account");
+      }
+    }
+
+    $("btnModeSwitch").addEventListener("click", async () => {
+      if (!currentUser) return;
+      const target = $("btnModeSwitch").dataset.targetMode || "teacher";
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set("mode", target);
+        u.searchParams.delete("signup");
+        window.history.replaceState({}, "", u.toString());
+        if (target === "teacher") await enterTeacherView();
+        else await enterStudentView(currentUser);
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao alternar modo de visualização.");
+      }
+    });
+
+    $("btnDemoGoTeacherFromOb").addEventListener("click", async () => {
+      if (!currentUser) {
+        window.location.href = "./agenda-professor.html?mode=teacher";
+        return;
+      }
+      await enterTeacherView();
+    });
+
+    $("btnDemoQuickStudent").addEventListener("click", async () => {
+      if (!currentUser) {
+        openOnboarding(true);
+        showToast("No modo visitante, preencha seu e-mail e senha abaixo para criar a conta de teste.");
+        return;
+      }
+      $("btnDemoQuickStudent").disabled = true;
+      try {
+        const mail = currentUser.email || "demo@lkenglishclasses.com.br";
+        const payload = {
+          firstName: "Aluno(a)",
+          lastName: "(Teste Demo)",
+          email: mail,
+          phone: "(21) 90000-0000",
+          birthDate: "1995-01-01",
+          interests: ["Conversação"],
+          missedOpportunity: false,
+          address: { street: "Rua Exemplo, 100", complement: "", city: "Rio de Janeiro", state: "RJ", zip: "20000-000" },
+          classesPerWeek: 2,
+          paymentPlan: "Plano Mensal (Demo)",
+          availability: { seg: ["19:00"], qua: ["19:00"] },
+          accountStatus: "active",
+          statusNote: "Perfil fictício criado em modo de testes",
+          returnDate: "",
+          termsAccepted: { accepted: true, version: TERMS_VERSION, acceptedAt: serverTimestamp() },
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+        await setDoc(doc(db, "profiles", currentUser.uid), payload, { merge: true });
+        showToast("Perfil fictício de aluno ativado!");
+        await enterStudentView(currentUser);
+      } catch (err) {
+        console.error(err);
+        alert("Não foi possível ativar o perfil de teste.");
+      } finally {
+        $("btnDemoQuickStudent").disabled = false;
+      }
+    });
+
+    $("demoStudentStatusBar").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-demo-self-status]");
+      if (!btn || !currentUser || !currentProfile) return;
+      const nextSt = btn.dataset.demoSelfStatus;
+      btn.disabled = true;
+      try {
+        await updateDoc(doc(db, "profiles", currentUser.uid), {
+          accountStatus: nextSt,
+          statusNote: nextSt === "active" ? "" : `Simulação de status (${nextSt}) em modo de testes`,
+          updatedAt: serverTimestamp()
+        });
+        showToast(`Seu perfil de teste agora está como: ${statusMeta(nextSt).label}`);
+        await enterStudentView(currentUser);
+      } catch (err) {
+        console.error(err);
+        alert("Não foi possível atualizar seu status de teste.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
     onAuthStateChanged(auth, async (user) => {
       if (isRegistering) return;
       currentUser = user;
       $("topUserEmail").classList.toggle("hidden", !user);
       $("btnLogout").classList.toggle("hidden", !user);
+      $("btnModeSwitch").classList.toggle("hidden", !user);
+      syncDemoBannerRole(user);
 
       if (!user) {
         currentProfile = null;
@@ -1829,43 +2095,25 @@
         openPaymentsSummary = { overdue: 0, pending: 0, nextDue: "" };
         calendarSnap = { updatedAt: "", recurringBusy: {} };
         setLinkDisabled($("topExercisesLink"), false);
-        setOnlyView("viewLogin");
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("signup") === "1") {
+          $("btnDemoQuickStudent").classList.add("hidden");
+          openOnboarding(true);
+        } else {
+          setOnlyView("viewLogin");
+        }
         return;
       }
 
       $("topUserEmail").textContent = user.email || "";
-      const isTeacher = (user.email || "").toLowerCase() === TEACHER_EMAIL;
-
-      if (isTeacher) {
-        setLinkDisabled($("topExercisesLink"), false);
-        setOnlyView("viewTeacher");
-        await loadAllStudents();
-        return;
-      }
+      const urlMode = new URLSearchParams(window.location.search).get("mode");
+      const wantTeacher = urlMode === "teacher" || (urlMode !== "student" && isDemoAdminUser(user) && demoViewMode !== "student");
 
       try {
-        const snap = await getDoc(doc(db, "profiles", user.uid));
-        await loadCalendarSnapshot();
-        if (!snap.exists()) {
-          openOnboarding(false);
+        if (wantTeacher) {
+          await enterTeacherView();
         } else {
-          currentProfile = snap.data();
-          const st = currentProfile.accountStatus || "active";
-          try {
-            const accSnap = await getDoc(doc(db, "studentAccess", user.uid));
-            const lvl = accSnap.exists() ? (accSnap.data().cefrLevel || "") : "";
-            currentCefrLevel = CEFR_NAMES[lvl] ? lvl : "";
-          } catch {
-            currentCefrLevel = "";
-          }
-          await loadFinanceStatus(user.uid, st);
-          renderStudentPortal();
-          setOnlyView("viewStudent");
-
-          const navParam = new URLSearchParams(window.location.search).get("nav");
-          if (navParam === "account" && st !== "inactive") {
-            switchStudentNav("account");
-          }
+          await enterStudentView(user);
         }
       } catch (err) {
         console.error(err);
@@ -1877,6 +2125,7 @@
     $("btnOpenSignup").addEventListener("click", () => {
       $("loginError").classList.add("hidden");
       $("loginMsg").classList.add("hidden");
+      $("btnDemoQuickStudent").classList.add("hidden");
       openOnboarding(true);
     });
 
@@ -2377,6 +2626,7 @@
       const appBtn = e.target.closest("[data-approve-placement]");
       if (appBtn) {
         const uid = appBtn.dataset.approvePlacement;
+        if (!isDemoAdminUser() && uid !== currentUser?.uid) { notifyDemoLimit("Aprovar cadastro de outro aluno"); return; }
         const stu = allStudents.find((x) => x.uid === uid);
         if (!stu) return;
         if (!confirm(`Aprovar o cadastro de ${stu.firstName} ${stu.lastName} e liberar o Placement Test?`)) return;
@@ -2444,6 +2694,7 @@
     $("statusForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!selectedStudentUid) return;
+      if (!isDemoAdminUser() && selectedStudentUid !== currentUser?.uid) { notifyDemoLimit("Alterar status de outro aluno"); return; }
       $("btnSaveStatus").disabled = true;
       const updates = {
         accountStatus: $("mdStatusSelect").value,
@@ -2479,6 +2730,7 @@
     }
 
     $("btnExportCsv").addEventListener("click", () => {
+      if (!requireDemoAdmin("Exportar CSV de alunos")) return;
       const headers = [
         "Nome", "Sobrenome", "E-mail", "Telefone", "Data Nascimento",
         "Interesses", "Perdeu Oportunidade", "Endereco", "Complemento",

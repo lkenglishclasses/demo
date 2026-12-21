@@ -476,6 +476,98 @@
     @media (max-width: 760px) {
       .form-grid { grid-template-columns: 1fr; }
     }
+  
+    /* === MODO PERFIL DE TESTES (DEMO) === */
+    .demo-test-banner {
+      background: #fff6dc;
+      border-bottom: 1px solid #eed27c;
+      color: #6b4700;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+    .demo-test-banner strong { color: #543700; }
+    .demo-admin-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #142c5c;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+      letter-spacing: 0.02em;
+    }
+    .btn-mode-switch {
+      background: #fff6dc !important;
+      border: 1px solid #e6c665 !important;
+      color: #6b4700 !important;
+      font-weight: 700 !important;
+    }
+    .btn-mode-switch:hover { background: #feefc3 !important; }
+    .demo-auth-actions {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border, #e5e8ef);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+    .demo-auth-link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      margin-top: 4px;
+    }
+    .demo-text-btn {
+      background: none;
+      border: none;
+      color: var(--primary, #142c5c);
+      font-weight: 600;
+      font-size: 0.83rem;
+      cursor: pointer;
+      padding: 0;
+      font-family: inherit;
+    }
+    .demo-text-btn:hover { text-decoration: underline; }
+    .demo-helper-bar {
+      background: #fffaf0;
+      border: 1px dashed #e2c05c;
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: #6b4700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .demo-helper-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .demo-lock-note {
+      background: #f5f7fb;
+      border: 1px solid #d9e0ec;
+      color: #4b5870;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .demo-test-banner { font-size: 0.78rem; padding: 7px 12px; }
+    }
+    @media print {
+      .demo-test-banner, .demo-helper-bar, .demo-lock-note, .btn-mode-switch { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -485,10 +577,13 @@
       <span>Biblioteca — Professor</span>
     </a>
     <div class="topbar-right">
+      <a class="btn btn-sm btn-mode-switch" href="./materiais.html?mode=student">🎓 Modo Aluno</a>
       <a class="btn btn-sm" href="./portal.html">Portal</a>
       <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
     </div>
   </header>
+  <div id="demoTestBanner" class="demo-test-banner" role="status">⚠️ <strong>Modo perfil de testes:</strong> este é um modo perfil de testes com funcionalidades reduzidas. Use apenas dados fictícios.<span id="demoAdminBadge" class="demo-admin-pill hidden">Admin Demo</span></div>
+
 
   <main id="viewLoading" class="center-wrap">
     <div class="box-card" style="text-align:center;">
@@ -499,16 +594,28 @@
   <main id="viewLogin" class="center-wrap hidden">
     <div class="box-card">
       <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
-      <h2 style="color:var(--primary); margin-bottom:6px; text-align:center;">Área do Professor</h2>
-      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; text-align:center;">Acesso restrito a <strong>teacher@lkenglishclasses.com.br</strong>.</p>
+      <h2 id="loginHeading" style="color:var(--primary); margin-bottom:6px; text-align:center;">Área do Professor (Demo)</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; text-align:center;">Modo perfil de testes: entre com seu e-mail ou crie uma conta gratuita para explorar o painel com funcionalidades reduzidas.</p>
       <div id="loginError" class="badge badge-bad hidden" style="margin-bottom:12px; padding:8px 12px; border-radius:10px; width:100%;"></div>
+      <div id="loginMsg" class="demo-lock-note hidden" style="background:#e7f6ec;border-color:#b4e2c6;color:#136c38;"></div>
       <form id="loginForm">
         <label class="fl" for="loginEmail">E-mail</label>
-        <input id="loginEmail" class="input" type="email" required style="margin-bottom:12px;" />
+        <input id="loginEmail" class="input" type="email" required autocomplete="email" placeholder="seuemail@exemplo.com" style="margin-bottom:12px;" />
         <label class="fl" for="loginPassword">Senha</label>
-        <input id="loginPassword" class="input" type="password" required style="margin-bottom:16px;" />
-        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+        <input id="loginPassword" class="input" type="password" required autocomplete="current-password" placeholder="Mínimo 6 caracteres" style="margin-bottom:12px;" />
+        <div id="signupConfirmWrap" class="hidden" style="margin-bottom:12px;">
+          <label class="fl" for="loginPasswordConfirm">Confirmar senha</label>
+          <input id="loginPasswordConfirm" class="input" type="password" autocomplete="new-password" placeholder="Repita a senha" />
+        </div>
+        <button id="btnLoginSubmit" class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
       </form>
+      <div class="demo-auth-actions">
+        <button id="btnToggleAuthMode" class="btn" style="width:100%;" type="button">Primeiro acesso? Criar conta de teste</button>
+        <div class="demo-auth-link-row">
+          <button id="btnForgotPw" class="demo-text-btn" type="button">Esqueci minha senha</button>
+          <a href="./portal.html?mode=student" style="color:var(--muted);text-decoration:none;">Ir para Modo Aluno →</a>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -737,7 +844,9 @@
       getAuth,
       onAuthStateChanged,
       signInWithEmailAndPassword,
-      signOut
+      signOut,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore,
@@ -761,6 +870,25 @@
     };
 
     const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+
+    function isDemoAdminUser(u = auth.currentUser) {
+      return Boolean(u && String(u.email || "").toLowerCase() === TEACHER_EMAIL);
+    }
+    function notifyDemoLimit(actionLabel) {
+      const msg = `Modo perfil de testes: "${actionLabel}" está desativado para visitantes. Apenas o administrador da demo pode alterar ou exportar dados globais.`;
+      if (typeof showToast === "function") showToast(msg);
+      else alert(msg);
+    }
+    function requireDemoAdmin(actionLabel) {
+      if (isDemoAdminUser()) return true;
+      notifyDemoLimit(actionLabel);
+      return false;
+    }
+    function syncDemoBannerRole(user) {
+      const badge = $("demoAdminBadge");
+      if (badge) badge.classList.toggle("hidden", !isDemoAdminUser(user));
+    }
+
     const CEFR_LEVELS = [
       { code: "A1", name: "Beginner" },
       { code: "A2", name: "Elementary" },
@@ -1131,6 +1259,7 @@
       }
       const toggleBtn = e.target.closest("[data-toggle-pub]");
       if (toggleBtn) {
+        if (!requireDemoAdmin("Publicar/ocultar material")) return;
         const id = toggleBtn.dataset.togglePub;
         const m = materialsMap[id];
         if (!m) return;
@@ -1155,6 +1284,7 @@
     $("studentsLevelBody").addEventListener("click", async (e) => {
       const btn = e.target.closest("[data-save-level]");
       if (!btn) return;
+      if (!requireDemoAdmin("Alterar nível de aluno")) return;
       const uid = btn.dataset.saveLevel;
       const stu = students.find((s) => s.uid === uid);
       const sel = document.querySelector(`[data-lvl-select="${CSS.escape(uid)}"]`);
@@ -1188,6 +1318,7 @@
 
     $("matForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!requireDemoAdmin("Salvar material")) return;
       const driveUrl = $("mDriveUrl").value.trim();
       if (!safeUrl(driveUrl)) {
         alert("Insira uma URL válida começando com https:// ou http://");
@@ -1244,6 +1375,7 @@
     });
 
     $("btnDeleteMat").addEventListener("click", async () => {
+      if (!requireDemoAdmin("Excluir material")) return;
       if (!editingId) return;
       if (!confirm("Excluir permanentemente este material da biblioteca? (O arquivo no Google Drive não é apagado.)")) return;
       try {
@@ -1258,14 +1390,79 @@
     });
 
     $("btnLogout").addEventListener("click", () => signOut(auth));
+    let authMode = "login";
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isUp = mode === "signup";
+      const heading = $("loginHeading");
+      if (heading) heading.textContent = isUp ? "Criar conta de teste (Demo)" : "Área do Professor (Demo)";
+      $("signupConfirmWrap").classList.toggle("hidden", !isUp);
+      $("loginPasswordConfirm").required = isUp;
+      $("btnLoginSubmit").textContent = isUp ? "Criar conta e entrar" : "Entrar";
+      $("btnToggleAuthMode").textContent = isUp ? "Já tenho conta? Entrar" : "Primeiro acesso? Criar conta de teste";
+      $("loginError").classList.add("hidden");
+      $("loginMsg").classList.add("hidden");
+    }
+    $("btnToggleAuthMode").addEventListener("click", () => {
+      setAuthMode(authMode === "login" ? "signup" : "login");
+    });
+    $("btnForgotPw").addEventListener("click", async () => {
+      const email = $("loginEmail").value.trim();
+      $("loginError").classList.add("hidden");
+      $("loginMsg").classList.add("hidden");
+      if (!email) {
+        $("loginError").textContent = "Digite seu e-mail acima antes de clicar em 'Esqueci minha senha'.";
+        $("loginError").classList.remove("hidden");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        $("loginMsg").textContent = "Se este e-mail estiver cadastrado, enviamos um link de redefinição (confira o Spam).";
+        $("loginMsg").classList.remove("hidden");
+      } catch {
+        $("loginError").textContent = "Não foi possível enviar o link. Verifique o e-mail informado.";
+        $("loginError").classList.remove("hidden");
+      }
+    });
     $("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       $("loginError").classList.add("hidden");
+      $("loginMsg").classList.add("hidden");
+      const email = $("loginEmail").value.trim();
+      const pw = $("loginPassword").value;
+      $("btnLoginSubmit").disabled = true;
       try {
-        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
-      } catch {
-        $("loginError").textContent = "Credenciais inválidas.";
+        if (authMode === "signup") {
+          const pw2 = $("loginPasswordConfirm").value;
+          if (pw.length < 6) {
+            $("loginError").textContent = "A senha deve ter pelo menos 6 caracteres.";
+            $("loginError").classList.remove("hidden");
+            return;
+          }
+          if (pw !== pw2) {
+            $("loginError").textContent = "As senhas não coincidem.";
+            $("loginError").classList.remove("hidden");
+            return;
+          }
+          await createUserWithEmailAndPassword(auth, email, pw);
+          setAuthMode("login");
+        } else {
+          await signInWithEmailAndPassword(auth, email, pw);
+        }
+      } catch (err) {
+        const code = err?.code || "";
+        if (code === "auth/email-already-in-use") {
+          $("loginError").textContent = "Este e-mail já possui conta. Troque para 'Entrar' ou use 'Esqueci minha senha'.";
+        } else if (code === "auth/invalid-email") {
+          $("loginError").textContent = "Informe um e-mail válido.";
+        } else if (code === "auth/weak-password") {
+          $("loginError").textContent = "A senha precisa ter pelo menos 6 caracteres.";
+        } else {
+          $("loginError").textContent = authMode === "signup" ? "Não foi possível criar a conta. Tente novamente." : "Credenciais inválidas.";
+        }
         $("loginError").classList.remove("hidden");
+      } finally {
+        $("btnLoginSubmit").disabled = false;
       }
     });
 
@@ -1273,10 +1470,9 @@
 
     onAuthStateChanged(auth, async (user) => {
       $("btnLogout").classList.toggle("hidden", !user);
-      if (!user) { setOnlyView("viewLogin"); return; }
-      if ((user.email || "").toLowerCase() !== TEACHER_EMAIL) {
-        alert("Acesso restrito ao professor.");
-        window.location.href = "./materiais.html";
+      syncDemoBannerRole(user);
+      if (!user) {
+        setOnlyView("viewLogin");
         return;
       }
       setOnlyView("viewApp");

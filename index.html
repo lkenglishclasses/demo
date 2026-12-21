@@ -13566,6 +13566,18 @@ renderHome();
     font-weight: 600; font-size: 13px;
   }
   #lk-btn-teacher { background: #f59e0b; color: #111; display: none; }
+  .lk-btn-portal {
+    background: #fff6dc; color: #6b4700; border: 1px solid #e6c665;
+    border-radius: 6px; padding: 6px 12px; cursor: pointer;
+    font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center;
+  }
+  .lk-btn-portal:hover { background: #feefc3; }
+  #lk-demo-banner {
+    background: #fff6dc; border-bottom: 1px solid #eed27c; color: #6b4700;
+    padding: 7px 14px; text-align: center; font-size: 12.5px; line-height: 1.4;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  @media print { #lk-demo-banner, #lk-topbar { display: none !important; } }
   #lk-btn-logout { background: #ef4444; color: #fff; }
 
   #lk-auth-overlay, #lk-teacher-modal {
@@ -13717,9 +13729,11 @@ renderHome();
   #lk-attempt-notice .lk-notice-cta { margin-top: 12px; }
 </style>
 
+<div id="lk-demo-banner">⚠️ <strong>Modo perfil de testes:</strong> este é um modo perfil de testes com funcionalidades reduzidas. Use apenas dados fictícios.</div>
 <div id="lk-topbar">
   <span id="lk-user-info">Carregando...</span>
   <div class="lk-actions">
+    <a class="lk-btn-portal" href="./portal.html">Portal Demo</a>
     <button id="lk-btn-teacher">Painel do Professor</button>
     <button id="lk-btn-logout">Sair</button>
   </div>
@@ -13740,7 +13754,7 @@ renderHome();
     <span id="lk-btn-reset" class="lk-link">Esqueci minha senha</span>
     <div id="lk-auth-msg" class="lk-msg"></div>
     <div class="lk-signup-note">
-      Ainda não tem conta? <a href="./portal.html">Cadastre-se pelo Portal LK</a> para preencher sua ficha e liberar seu acesso.
+      Ainda não tem conta? <a href="./portal.html?signup=1">Cadastre-se pelo Portal Demo</a> (modo perfil de testes) para criar seu acesso.
     </div>
   </div>
 </div>
@@ -25271,6 +25285,7 @@ renderHome();
   const db = getFirestore(app);
 
   document.body.prepend(document.getElementById("lk-topbar"));
+  document.body.prepend(document.getElementById("lk-demo-banner"));
 
   let allScoresCache = [];
   let accessListCache = [];
@@ -25941,7 +25956,7 @@ renderHome();
   };
 
   document.getElementById("lk-tab-signup").onclick = () => {
-    window.location.href = "./portal.html";
+    window.location.href = "./portal.html?signup=1";
   };
 
   const doLogin = async () => {
@@ -25992,7 +26007,7 @@ renderHome();
       elOverlay.style.display = "none";
       elTopbar.style.display = "flex";
       elUserInfo.textContent = `Olá, ${user.displayName || user.email}`;
-      elBtnTeacher.style.display = (String(user.email || "").toLowerCase() === TEACHER_EMAIL) ? "inline-block" : "none";
+      elBtnTeacher.style.display = "inline-block";
       applyStudentNameUI();
       startUserListeners(user);
     } else {
@@ -26225,6 +26240,10 @@ renderHome();
   elTbody.onclick = async (e) => {
     const btn = e.target.closest('button[data-action="unlock"]');
     if (!btn) return;
+    if (!isTeacherUser() && btn.dataset.uid !== auth.currentUser?.uid) {
+      alert("Modo perfil de testes: só é possível liberar unidades da sua própria conta.");
+      return;
+    }
     btn.disabled = true;
     btn.textContent = "Liberando...";
     try {
@@ -26245,6 +26264,10 @@ renderHome();
     const btn = e.target.closest("button[data-action]");
     if (!btn) return;
     const uid = btn.dataset.uid;
+    if (!isTeacherUser() && uid !== auth.currentUser?.uid) {
+      alert("Modo perfil de testes: só é possível ajustar a liberação de unidades da sua própria conta.");
+      return;
+    }
     const startInput = elAccessTbody.querySelector(`input[data-start-for="${CSS.escape(uid)}"]`);
     const maxInput = elAccessTbody.querySelector(`input[data-max-for="${CSS.escape(uid)}"]`);
     if (!startInput || !maxInput) return;
@@ -26290,6 +26313,7 @@ renderHome();
   }
 
   document.getElementById("lk-btn-csv").onclick = () => {
+    if (!isTeacherUser()) { alert("Modo perfil de testes: a exportação de CSV está restrita ao administrador da demo."); return; }
     const header = ["Aluno", "Email", "Unidade", "Titulo", "Versao", "Acertos", "Total", "Porcentagem", "Data"].map(lkCsvCell).join(";") + "\r\n";
     const csv = "\uFEFF" + header + allScoresCache.map(r =>
       [r.studentName, r.studentEmail, r.unitNumber, r.unitTitle, r.version || "A", r.score, r.total, `${r.percent}%`, r.dateStr].map(lkCsvCell).join(";")
