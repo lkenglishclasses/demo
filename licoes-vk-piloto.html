@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lições VK — Protótipo Interativo | LK English Classes</title>
+  <style>
+    :root {
+      --primary: #142c5c;
+      --primary-light: #1f4082;
+      --accent: #d97706;
+      --accent-bg: #fffbeb;
+      --accent-border: #fde68a;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #526071;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(20, 44, 92, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 0.85rem;
+      opacity: 0.86;
+      margin: 2px 0 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+    .unit-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 12px;
+    }
+    .unit-tab {
+      flex: 1 1 220px;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .unit-tab:hover {
+      border-color: #9fb2d4;
+    }
+    .unit-tab.active {
+      border-color: var(--primary);
+      background: #eef3fb;
+      box-shadow: var(--shadow);
+    }
+    .unit-tab small {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .unit-tab strong {
+      display: block;
+      font-size: 0.94rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 1.25rem;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 0;
+    }
+    .chip {
+      background: #eef3fb;
+      color: var(--primary);
+      border: 1px solid #d2def2;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .dialogue-box {
+      background: #f8fafd;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .dialogue-line {
+      margin: 6px 0;
+      font-size: 0.96rem;
+    }
+    .dialogue-line strong {
+      color: var(--primary);
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .vocab-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fcfdff;
+    }
+    .vocab-term {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+    .vocab-pron {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 2px 0;
+    }
+    .vocab-pt {
+      font-size: 0.87rem;
+      font-weight: 600;
+      margin: 2px 0 4px;
+    }
+    .vocab-ex {
+      font-size: 0.83rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .svg-box {
+      background: #f8fafd;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .alerta-box {
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .alerta-box h4 {
+      margin: 0 0 6px;
+      color: #92400e;
+      font-size: 0.94rem;
+    }
+    .alerta-compare {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+    .wrong { color: var(--err); font-weight: 600; }
+    .right { color: var(--ok); font-weight: 600; }
+    .step-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .step-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .step-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .exercise-row {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #fcfdff;
+    }
+    .exercise-row.ok { background: var(--ok-bg); border-color: #86efac; }
+    .exercise-row.err { background: var(--err-bg); border-color: #fca5a5; }
+    select, input[type="text"] {
+      font-size: 0.92rem;
+      padding: 6px 9px;
+      border: 1px solid #b9c5d8;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+    }
+    select { max-width: 100%; margin-top: 6px; }
+    input[type="text"] { width: 155px; margin: 0 4px; }
+    .bank-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      background: #eef3fb;
+      border-radius: 8px;
+    }
+    .bank-pill {
+      background: #fff;
+      border: 1px solid #b9c5d8;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .cloze-text {
+      line-height: 2.1;
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+    .mcq-opt {
+      display: block;
+      margin: 5px 0;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .feedback {
+      font-size: 0.84rem;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+    .feedback.ok { color: var(--ok); }
+    .feedback.err { color: var(--err); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-ghost {
+      background: #eef3fb;
+      color: var(--primary);
+      border: 1px solid #c7d5ec;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .score-pill {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #eef3fb;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .over-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .over-list li {
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 20px 16px 36px;
+    }
+    .toolbar-json {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand-row">
+      <div>
+        <h1 class="brand-title">LK English Classes — Leitor de Lições VK</h1>
+        <p class="brand-sub">Protótipo estático zero-CDN (HTML5 + CSS3 + JS nativos) · Conteúdo 100% autoral adaptado para brasileiros</p>
+      </div>
+      <span class="badge">Schema lk-vk-v1 · 3 Unidades-Piloto</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="unitTabs" class="unit-tabs"></div>
+    <div id="unitRoot"></div>
+  </main>
+
+  <footer>
+    Plataforma LK English Classes · Roteiro de Vocabulário Próprio (VK) · Iniciado em 26/12/2026 (Projeto LK desde 16/12/2026) · UTF-8
+  </footer>
+
+  <script id="vk-data" type="application/json">
+{
+  "schema": "lk-vk-v1",
+  "brand": "LK English Classes",
+  "createdAt": "2026-12-26",
+  "projectStartDate": "2026-12-16",
+  "version": "1.0.0-pilot",
+  "notes": "Unidades-piloto 100% autorais (zero reprodução de textos ou figuras de terceiros). Alinhadas à identidade visual da Plataforma LK (--primary: #142c5c).",
+  "units": [
+    {
+      "id": "VK-A1-01",
+      "level": "A1",
+      "bookTrack": "essential-4e",
+      "grammarUnits": "E-U1-2, E-U44-49",
+      "viewerKeys": [
+        "lvl:A1",
+        "lvl:A2"
+      ],
+      "title": "Primeiros Passos, Sala de Aula & Números Básicos",
+      "subtitle": "Apresentações com am / is / are, rotina da aula online e números 0–100 / horas",
+      "estimatedMinutes": 25,
+      "noticing": [
+        {
+          "speaker": "Marina",
+          "text": "Hi! I'm Marina. I'm from Curitiba, and I'm 26 years old."
+        },
+        {
+          "speaker": "Daniel",
+          "text": "Nice to meet you, Marina! Are you ready for class?"
+        },
+        {
+          "speaker": "Marina",
+          "text": "Yes, I am! My screen is clear, and my notebook is here."
+        },
+        {
+          "speaker": "Daniel",
+          "text": "Great! Our next class is on Thursday at 7:00 p.m."
+        }
+      ],
+      "vocab": [
+        {
+          "term": "Nice to meet you!",
+          "pron": "/naɪs tə ˈmiːt juː/",
+          "pt": "Prazer em conhecer você!",
+          "example": "Hi, Paulo. Nice to meet you!"
+        },
+        {
+          "term": "I am from…",
+          "pron": "/aɪ æm frɒm/",
+          "pt": "Eu sou de…",
+          "example": "I am from Recife, in Brazil."
+        },
+        {
+          "term": "How old are you?",
+          "pron": "/haʊ oʊld ɑːr juː/",
+          "pt": "Quantos anos você tem?",
+          "example": "How old are you? — I'm 31."
+        },
+        {
+          "term": "notebook",
+          "pron": "/ˈnoʊt.bʊk/",
+          "pt": "caderno (não o computador!)",
+          "example": "Write the new words in your notebook."
+        },
+        {
+          "term": "screen",
+          "pron": "/skriːn/",
+          "pt": "tela",
+          "example": "Can you see my screen?"
+        },
+        {
+          "term": "homework",
+          "pron": "/ˈhoʊm.wɜːrk/",
+          "pt": "lição de casa",
+          "example": "The homework is short today."
+        },
+        {
+          "term": "question / answer",
+          "pron": "/ˈkwes.tʃən/ · /ˈæn.sər/",
+          "pt": "pergunta / resposta",
+          "example": "Good question! Here is the answer."
+        },
+        {
+          "term": "repeat, please",
+          "pron": "/rɪˈpiːt pliːz/",
+          "pt": "repita, por favor",
+          "example": "Sorry, could you repeat that, please?"
+        },
+        {
+          "term": "thirteen / thirty",
+          "pron": "/ˌθɜːrˈtiːn/ · /ˈθɜːr.ti/",
+          "pt": "treze / trinta",
+          "example": "Unit thirteen is easy; unit thirty is longer."
+        },
+        {
+          "term": "at 7:00 p.m.",
+          "pron": "/æt ˈsev.ən piː em/",
+          "pt": "às 19h (use at para horas)",
+          "example": "My lesson starts at 7:00 p.m."
+        },
+        {
+          "term": "o'clock",
+          "pron": "/əˈklɒk/",
+          "pt": "em ponto",
+          "example": "It is nine o'clock now."
+        },
+        {
+          "term": "fifteen / fifty",
+          "pron": "/ˌfɪfˈtiːn/ · /ˈfɪf.ti/",
+          "pt": "quinze / cinquenta",
+          "example": "The coffee is fifteen reais, not fifty."
+        }
+      ],
+      "svgDiagramId": "to-be-numbers",
+      "alertaBR": [
+        {
+          "title": "1. Idade se diz com 'to be', nunca com 'have'",
+          "wrong": "I have 29 years old.",
+          "right": "I am 29 (years old).",
+          "tip": "Em português dizemos 'tenho 29 anos', mas em inglês a idade é uma característica com am / is / are."
+        },
+        {
+          "title": "2. 'Notebook' = caderno (o computador é 'laptop')",
+          "wrong": "I opened my notebook to enter the video call.",
+          "right": "I opened my laptop to join the class.",
+          "tip": "Em lojas brasileiras 'notebook' virou sinônimo de computador portátil; em inglês natural, use laptop."
+        },
+        {
+          "title": "3. Horas usam 'at' e atenção à sílaba tônica -teen × -ty",
+          "wrong": "Our class is in 8:00. (fifteen falado igual a fifty)",
+          "right": "Our class is at 8:00. (fif-TEEN × FIF-ty)",
+          "tip": "Alongue e suba o tom no final dos números de 13 a 19 (thirTEEN) e marque a primeira sílaba nas dezenas (THIRty)."
+        }
+      ],
+      "steps": {
+        "step1_match": [
+          {
+            "id": "a1_m1",
+            "prompt": "Used to ask someone's age",
+            "options": [
+              "How old are you?",
+              "Nice to meet you!",
+              "notebook",
+              "at 7:00 p.m.",
+              "screen",
+              "repeat, please"
+            ],
+            "answer": "How old are you?"
+          },
+          {
+            "id": "a1_m2",
+            "prompt": "Paper book where you write notes",
+            "options": [
+              "How old are you?",
+              "Nice to meet you!",
+              "notebook",
+              "at 7:00 p.m.",
+              "screen",
+              "repeat, please"
+            ],
+            "answer": "notebook"
+          },
+          {
+            "id": "a1_m3",
+            "prompt": "The part of a computer where you read",
+            "options": [
+              "How old are you?",
+              "Nice to meet you!",
+              "notebook",
+              "at 7:00 p.m.",
+              "screen",
+              "repeat, please"
+            ],
+            "answer": "screen"
+          },
+          {
+            "id": "a1_m4",
+            "prompt": "Polite phrase when meeting someone new",
+            "options": [
+              "How old are you?",
+              "Nice to meet you!",
+              "notebook",
+              "at 7:00 p.m.",
+              "screen",
+              "repeat, please"
+            ],
+            "answer": "Nice to meet you!"
+          },
+          {
+            "id": "a1_m5",
+            "prompt": "Phrase to ask the teacher to say something again",
+            "options": [
+              "How old are you?",
+              "Nice to meet you!",
+              "notebook",
+              "at 7:00 p.m.",
+              "screen",
+              "repeat, please"
+            ],
+            "answer": "repeat, please"
+          },
+          {
+            "id": "a1_m6",
+            "prompt": "Preposition + exact hour",
+            "options": [
+              "How old are you?",
+              "Nice to meet you!",
+              "notebook",
+              "at 7:00 p.m.",
+              "screen",
+              "repeat, please"
+            ],
+            "answer": "at 7:00 p.m."
+          }
+        ],
+        "step2_fill": [
+          {
+            "id": "a1_f1",
+            "before": "Hello! My name",
+            "after": "Camila, and I'm from Salvador.",
+            "answers": [
+              "is",
+              "'s"
+            ],
+            "hint": "verbo to be (3ª pessoa)"
+          },
+          {
+            "id": "a1_f2",
+            "before": "I",
+            "after": "34 years old.",
+            "answers": [
+              "am",
+              "'m"
+            ],
+            "hint": "evite 'have'!"
+          },
+          {
+            "id": "a1_f3",
+            "before": "They",
+            "after": "my new classmates from São Paulo.",
+            "answers": [
+              "are",
+              "'re"
+            ],
+            "hint": "plural"
+          },
+          {
+            "id": "a1_f4",
+            "before": "Our English class starts",
+            "after": "6:30 p.m.",
+            "answers": [
+              "at"
+            ],
+            "hint": "preposição para horas"
+          },
+          {
+            "id": "a1_f5",
+            "before": "Please write your",
+            "after": "in your notebook.",
+            "answers": [
+              "answer",
+              "answers"
+            ],
+            "hint": "oposto de question"
+          },
+          {
+            "id": "a1_f6",
+            "before": "Is the",
+            "after": "too hard today? No, it is short!",
+            "answers": [
+              "homework"
+            ],
+            "hint": "lição de casa"
+          }
+        ],
+        "step3_cloze": {
+          "text": "Hi! I {{c1}} Tiago and I'm {{c2}} Belo Horizonte. I'm {{c3}} years old. My online class is on Tuesdays {{c4}} 8:00 p.m. Can you see my {{c5}}? Great! Now open your {{c6}} and write the first answer.",
+          "bank": [
+            "am",
+            "from",
+            "twenty-four",
+            "at",
+            "screen",
+            "notebook"
+          ],
+          "answers": {
+            "c1": "am",
+            "c2": "from",
+            "c3": "twenty-four",
+            "c4": "at",
+            "c5": "screen",
+            "c6": "notebook"
+          }
+        },
+        "step3_mcq": [
+          {
+            "id": "a1_q1",
+            "question": "Which sentence is natural in English?",
+            "options": [
+              "I have 22 years old.",
+              "I am 22 years old.",
+              "I is 22 years old.",
+              "I are 22 years."
+            ],
+            "answerIndex": 1,
+            "feedback": "Para idade em inglês sempre usamos to be (I am 22), nunca have."
+          },
+          {
+            "id": "a1_q2",
+            "question": "Choose the right preposition: 'The meeting is ___ ten o'clock.'",
+            "options": [
+              "in",
+              "on",
+              "at",
+              "for"
+            ],
+            "answerIndex": 2,
+            "feedback": "Para horários exatos usamos sempre at (at ten o'clock, at 7:30)."
+          },
+          {
+            "id": "a1_q3",
+            "question": "Which number has the stress on the LAST syllable?",
+            "options": [
+              "thirty (30)",
+              "forty (40)",
+              "fifty (50)",
+              "fifteen (15)"
+            ],
+            "answerIndex": 3,
+            "feedback": "Números de 13 a 19 levam acento mais forte no final: fif-TEEN."
+          },
+          {
+            "id": "a1_q4",
+            "question": "You write your exercises on paper inside a…",
+            "options": [
+              "notebook",
+              "screen",
+              "homework",
+              "laptop"
+            ],
+            "answerIndex": 0,
+            "feedback": "Notebook = caderno. O computador portátil se chama laptop."
+          }
+        ]
+      },
+      "overToYou": [
+        "Apresente-se em 3 frases completas usando seu nome, sua cidade, sua idade (com 'I am…') e o horário da sua próxima aula (com 'at…').",
+        "Escolha 3 números entre 13–19 e 3 dezenas (30, 40, 50…) e leia em voz alta na aula marcando bem a diferença de tonicidade (-TEEN × -ty)."
+      ]
+    },
+    {
+      "id": "VK-A2-01",
+      "level": "A2",
+      "bookTrack": "essential-4e",
+      "grammarUnits": "E-U11-12",
+      "viewerKeys": [
+        "lvl:A2",
+        "lvl:B1"
+      ],
+      "title": "Estratégias de Estudo & Tecnologia do Dia a Dia",
+      "subtitle": "Compound words, clipped words (abreviações naturais) e verbos digitais no passado",
+      "estimatedMinutes": 25,
+      "noticing": [
+        {
+          "speaker": "Beatriz",
+          "text": "Yesterday I downloaded a new podcast and listened with my headphones at the gym."
+        },
+        {
+          "speaker": "Rafael",
+          "text": "Nice! I used a search engine to find a good video and uploaded my notes to my laptop."
+        },
+        {
+          "speaker": "Beatriz",
+          "text": "Did you forget your password again?"
+        },
+        {
+          "speaker": "Rafael",
+          "text": "No, I typed my username correctly this time!"
+        }
+      ],
+      "vocab": [
+        {
+          "term": "download / upload",
+          "pron": "/ˈdaʊn.loʊd/ · /ˈʌp.loʊd/",
+          "pt": "baixar / enviar arquivo",
+          "example": "I downloaded the PDF and uploaded my essay."
+        },
+        {
+          "term": "headphones",
+          "pron": "/ˈhed.foʊnz/",
+          "pt": "fones de ouvido (sempre plural)",
+          "example": "Put on your headphones before the call."
+        },
+        {
+          "term": "laptop",
+          "pron": "/ˈlæp.tɒp/",
+          "pt": "computador portátil",
+          "example": "She brought her laptop to the café."
+        },
+        {
+          "term": "username / password",
+          "pron": "/ˈjuː.zər.neɪm/ · /ˈpæs.wɜːrd/",
+          "pt": "nome de usuário / senha",
+          "example": "Never share your password online."
+        },
+        {
+          "term": "search engine",
+          "pron": "/ˈsɜːrtʃ ˌen.dʒɪn/",
+          "pt": "buscador (ex.: Google)",
+          "example": "Check the spelling in a search engine."
+        },
+        {
+          "term": "cellphone → phone",
+          "pron": "/ˈsel.foʊn/ → /foʊn/",
+          "pt": "celular (mobile no UK)",
+          "example": "My phone battery is low."
+        },
+        {
+          "term": "photo (photograph)",
+          "pron": "/ˈfoʊ.toʊ/",
+          "pt": "foto (clipped word)",
+          "example": "He posted a photo of the class notes."
+        },
+        {
+          "term": "gym (gymnasium)",
+          "pron": "/dʒɪm/",
+          "pt": "academia",
+          "example": "I go to the gym after work."
+        },
+        {
+          "term": "bike (bicycle)",
+          "pron": "/baɪk/",
+          "pt": "bicicleta",
+          "example": "She rides her bike to college."
+        },
+        {
+          "term": "math (mathematics)",
+          "pron": "/mæθ/",
+          "pt": "matemática (maths no UK)",
+          "example": "My brother hated math at school."
+        }
+      ],
+      "svgDiagramId": "compound-clipped",
+      "alertaBR": [
+        {
+          "title": "1. Estrangeirismos com pronúncia 'brasileira' atrapalham o listening",
+          "wrong": "Pronunciar 'u-pi-lo-u-di', 'a-pê-pê', 'uái-fái' com vogal extra no final",
+          "right": "upload (/ˈʌp.loʊd/), laptop (/ˈlæp.tɒp/), app (/æp/), Wi-Fi (/ˈwaɪ.faɪ/)",
+          "tip": "Corte a vogal fantasma no fim de consoantes como p, d, k e t — isso ajuda você a entender falantes nativos muito mais rápido."
+        },
+        {
+          "title": "2. 'Headphones' é plural e 'cellphone' vs. 'mobile'",
+          "wrong": "I lost my headphone yesterday.",
+          "right": "I lost my headphones yesterday.",
+          "tip": "Fones de ouvido (assim como óculos e calças) funcionam no plural em inglês. E lembre: cellphone (EUA) = mobile (Reino Unido)."
+        },
+        {
+          "title": "3. Passado -ed nos verbos digitais (E-U11–12)",
+          "wrong": "Falar 'down-load-ED' sempre forte / ou 'type-ED' como 'tai-pe-di'",
+          "right": "typed (/taɪpt/), listened (/ˈlɪs.ənd/), downloaded (/ˈdaʊn.loʊ.dɪd/)",
+          "tip": "Só acrescentamos sílaba extra (/ɪd/) depois de som de /t/ ou /d/ (como download → downloaded e upload → uploaded)."
+        }
+      ],
+      "steps": {
+        "step1_match": [
+          {
+            "id": "a2_m1",
+            "prompt": "head + phones (palavra composta fechada)",
+            "options": [
+              "headphones",
+              "search engine",
+              "photo",
+              "gym",
+              "password",
+              "download"
+            ],
+            "answer": "headphones"
+          },
+          {
+            "id": "a2_m2",
+            "prompt": "Tool you use to look up websites (composta aberta)",
+            "options": [
+              "headphones",
+              "search engine",
+              "photo",
+              "gym",
+              "password",
+              "download"
+            ],
+            "answer": "search engine"
+          },
+          {
+            "id": "a2_m3",
+            "prompt": "Clipped word from 'photograph'",
+            "options": [
+              "headphones",
+              "search engine",
+              "photo",
+              "gym",
+              "password",
+              "download"
+            ],
+            "answer": "photo"
+          },
+          {
+            "id": "a2_m4",
+            "prompt": "Clipped word from 'gymnasium' (place to work out)",
+            "options": [
+              "headphones",
+              "search engine",
+              "photo",
+              "gym",
+              "password",
+              "download"
+            ],
+            "answer": "gym"
+          },
+          {
+            "id": "a2_m5",
+            "prompt": "Secret word used to log into your account",
+            "options": [
+              "headphones",
+              "search engine",
+              "photo",
+              "gym",
+              "password",
+              "download"
+            ],
+            "answer": "password"
+          },
+          {
+            "id": "a2_m6",
+            "prompt": "To copy a file from the Internet to your computer",
+            "options": [
+              "headphones",
+              "search engine",
+              "photo",
+              "gym",
+              "password",
+              "download"
+            ],
+            "answer": "download"
+          }
+        ],
+        "step2_fill": [
+          {
+            "id": "a2_f1",
+            "before": "Last night I",
+            "after": "the grammar audio onto my phone.",
+            "answers": [
+              "downloaded"
+            ],
+            "hint": "passado simples de download"
+          },
+          {
+            "id": "a2_f2",
+            "before": "She",
+            "after": "her homework to the portal before 9 p.m.",
+            "answers": [
+              "uploaded"
+            ],
+            "hint": "passado simples de upload"
+          },
+          {
+            "id": "a2_f3",
+            "before": "To enter the platform, type your",
+            "after": "and password.",
+            "answers": [
+              "username",
+              "email"
+            ],
+            "hint": "nome de usuário"
+          },
+          {
+            "id": "a2_f4",
+            "before": "Where is my",
+            "after": "? I want to take a photo of the sunset.",
+            "answers": [
+              "phone",
+              "cellphone"
+            ],
+            "hint": "versão curta ou composta de celular"
+          },
+          {
+            "id": "a2_f5",
+            "before": "He rode his",
+            "after": "to school instead of taking the bus.",
+            "answers": [
+              "bike",
+              "bicycle"
+            ],
+            "hint": "clipped word de bicycle"
+          },
+          {
+            "id": "a2_f6",
+            "before": "I didn't understand the word, so I used a",
+            "after": "to check examples.",
+            "answers": [
+              "search engine"
+            ],
+            "hint": "buscador (2 palavras)"
+          }
+        ],
+        "step3_cloze": {
+          "text": "On Monday morning, I opened my {{c1}} and tried to log in, but I forgot my {{c2}}. After five minutes, I remembered it! I put on my {{c3}}, watched the review video, and {{c4}} the PDF exercise sheet. Later, I rode my {{c5}} to the {{c6}} and listened to an English podcast.",
+          "bank": [
+            "laptop",
+            "password",
+            "headphones",
+            "downloaded",
+            "bike",
+            "gym"
+          ],
+          "answers": {
+            "c1": "laptop",
+            "c2": "password",
+            "c3": "headphones",
+            "c4": "downloaded",
+            "c5": "bike",
+            "c6": "gym"
+          }
+        },
+        "step3_mcq": [
+          {
+            "id": "a2_q1",
+            "question": "Which option shows an OPEN compound term (two words, one idea)?",
+            "options": [
+              "laptop",
+              "headphones",
+              "search engine",
+              "password"
+            ],
+            "answerIndex": 2,
+            "feedback": "Search engine é escrita separada (composta aberta), mas funciona como uma única ideia."
+          },
+          {
+            "id": "a2_q2",
+            "question": "What is the longer word behind the clipped word 'math'?",
+            "options": [
+              "materials",
+              "mathematics",
+              "matches",
+              "matter"
+            ],
+            "answerIndex": 1,
+            "feedback": "Math (US) / maths (UK) vem de mathematics."
+          },
+          {
+            "id": "a2_q3",
+            "question": "Which past-tense verb really gains an extra /ɪd/ syllable?",
+            "options": [
+              "typed",
+              "worked",
+              "downloaded",
+              "watched"
+            ],
+            "answerIndex": 2,
+            "feedback": "Apenas verbos terminados no som de /t/ ou /d/ ganham sílaba extra: down-load-ed."
+          },
+          {
+            "id": "a2_q4",
+            "question": "Choose the correct sentence:",
+            "options": [
+              "I left my headphone in the car.",
+              "I left my headphones in the car.",
+              "I forgot my pass words to login.",
+              "He took a photograph with his bike."
+            ],
+            "answerIndex": 1,
+            "feedback": "Headphones é sempre usado no plural em inglês."
+          }
+        ]
+      },
+      "overToYou": [
+        "Conte 3 coisas que você fez ontem usando tecnologia (use verbos no passado como downloaded, uploaded, typed, watched ou listened).",
+        "Quais 3 palavras em inglês você usa no Brasil (ex.: podcast, app, laptop) e como fica a pronúncia natural delas sem vogal extra no final?"
+      ]
+    },
+    {
+      "id": "VK-B2-01",
+      "level": "B2+",
+      "bookTrack": "advanced-1e",
+      "grammarUnits": "A-U33-35",
+      "viewerKeys": [
+        "lvl:B2",
+        "lvl:C1",
+        "lvl:C2"
+      ],
+      "title": "Heterônimos & Tonicidade",
+      "subtitle": "Palavras com a mesma grafia, mas pronúncia e sentido diferentes (verbo × substantivo / tempos)",
+      "estimatedMinutes": 25,
+      "noticing": [
+        {
+          "speaker": "Clara",
+          "text": "We broke the company's RE-cord last quarter, so today we'll re-CORD a short video."
+        },
+        {
+          "speaker": "André",
+          "text": "Wait — did you read (/riːd/) the report I read (/red/) yesterday?"
+        },
+        {
+          "speaker": "Clara",
+          "text": "Yes! Please close (/kloʊz/) the door — it's too close (/kloʊs/) to the noisy hallway."
+        },
+        {
+          "speaker": "André",
+          "text": "Got it. Now let's per-FECT (/pəˈfekt/) the slides so our pitch feels PER-fect (/ˈpɜː.fɪkt/)."
+        }
+      ],
+      "vocab": [
+        {
+          "term": "RE-cord / re-CORD",
+          "pron": "/ˈrek.ɔːrd/ · /rɪˈkɔːrd/",
+          "pt": "recorde ou registro (subst.) / gravar (verbo)",
+          "example": "Let's re-CORD the audio to keep a RE-cord."
+        },
+        {
+          "term": "PRO-duce / pro-DUCE",
+          "pron": "/ˈprɒd.juːs/ · /prəˈdjuːs/",
+          "pt": "produtos agrícolas (subst.) / produzir (verbo)",
+          "example": "Local farms pro-DUCE fresh PRO-duce."
+        },
+        {
+          "term": "PER-fect / per-FECT",
+          "pron": "/ˈpɜː.fɪkt/ · /pəˈfekt/",
+          "pt": "perfeito (adj.) / aperfeiçoar (verbo)",
+          "example": "Practice helps you per-FECT a PER-fect accent."
+        },
+        {
+          "term": "PRE-sent / pre-SENT",
+          "pron": "/ˈprez.ənt/ · /prɪˈzent/",
+          "pt": "presente (subst./adj.) / apresentar (verbo)",
+          "example": "He will pre-SENT the data and hand over a PRE-sent."
+        },
+        {
+          "term": "read (pres.) / read (past)",
+          "pron": "/riːd/ · /red/",
+          "pt": "ler (presente) / leu (passado e particípio)",
+          "example": "I read (/riːd/) every night; I read (/red/) two pages yesterday."
+        },
+        {
+          "term": "close (v.) / close (adj.)",
+          "pron": "/kloʊz/ · /kloʊs/",
+          "pt": "fechar (verbo) / perto, próximo (adj.)",
+          "example": "Close (/kloʊz/) the window; the street is close (/kloʊs/)."
+        },
+        {
+          "term": "tear (n.) / tear (v.)",
+          "pron": "/tɪər/ · /teər/",
+          "pt": "lágrima (subst.) / rasgar (verbo)",
+          "example": "A tear (/tɪər/) fell when she saw the tear (/teər/) in the letter."
+        },
+        {
+          "term": "wound (n.) / wound (v. past)",
+          "pron": "/wuːnd/ · /waʊnd/",
+          "pt": "ferimento (subst.) / enrolou (pass. de wind)",
+          "example": "The nurse wound (/waʊnd/) the tape around the wound (/wuːnd/)."
+        }
+      ],
+      "svgDiagramId": "heteronyms-stress",
+      "alertaBR": [
+        {
+          "title": "1. Regra de ouro: Substantivo = 1ª sílaba | Verbo = 2ª sílaba",
+          "wrong": "Dizer 'I want to RE-cord a video' ou 'a re-CORD breaker'",
+          "right": "I want to re-CORD a video (verbo) / a RE-cord breaker (subst.)",
+          "tip": "Em português, palavras parecidas costumam manter a sílaba tônica fixa. Em inglês, mudar a tônica muda a classe gramatical inteira."
+        },
+        {
+          "title": "2. 'Close' com som de /z/ (verbo) × /s/ (adjetivo)",
+          "wrong": "Pronunciar 'close friend' com som de /z/ (igual ao verbo fechar)",
+          "right": "close the door (/kloʊz/) × a close friend (/kloʊs/)",
+          "tip": "Sinta a garganta vibrar apenas no verbo (/z/). No sentido de 'próximo', o som é seco (/s/), igual a 's' em 'sapo'."
+        },
+        {
+          "title": "3. 'Read' no passado soa exatamente como a cor 'red'",
+          "wrong": "Ler 'Yesterday I read the email' como /riːd/",
+          "right": "Yesterday I read (/red/) the email.",
+          "tip": "A grafia não muda, mas o som muda completamente: /riːd/ no presente/infinitivo e /red/ no passado e particípio."
+        }
+      ],
+      "steps": {
+        "step1_match": [
+          {
+            "id": "b2_m1",
+            "prompt": "RE-cord (/ˈrek.ɔːrd/)",
+            "options": [
+              "Noun — best result or saved file",
+              "Verb — capture audio or video",
+              "Verb — make something flawless",
+              "Adjective — nearby / intimate",
+              "Verb — rip paper or fabric",
+              "Past of 'read' (sounds like red)"
+            ],
+            "answer": "Noun — best result or saved file"
+          },
+          {
+            "id": "b2_m2",
+            "prompt": "re-CORD (/rɪˈkɔːrd/)",
+            "options": [
+              "Noun — best result or saved file",
+              "Verb — capture audio or video",
+              "Verb — make something flawless",
+              "Adjective — nearby / intimate",
+              "Verb — rip paper or fabric",
+              "Past of 'read' (sounds like red)"
+            ],
+            "answer": "Verb — capture audio or video"
+          },
+          {
+            "id": "b2_m3",
+            "prompt": "per-FECT (/pəˈfekt/)",
+            "options": [
+              "Noun — best result or saved file",
+              "Verb — capture audio or video",
+              "Verb — make something flawless",
+              "Adjective — nearby / intimate",
+              "Verb — rip paper or fabric",
+              "Past of 'read' (sounds like red)"
+            ],
+            "answer": "Verb — make something flawless"
+          },
+          {
+            "id": "b2_m4",
+            "prompt": "close (/kloʊs/)",
+            "options": [
+              "Noun — best result or saved file",
+              "Verb — capture audio or video",
+              "Verb — make something flawless",
+              "Adjective — nearby / intimate",
+              "Verb — rip paper or fabric",
+              "Past of 'read' (sounds like red)"
+            ],
+            "answer": "Adjective — nearby / intimate"
+          },
+          {
+            "id": "b2_m5",
+            "prompt": "tear (/teər/)",
+            "options": [
+              "Noun — best result or saved file",
+              "Verb — capture audio or video",
+              "Verb — make something flawless",
+              "Adjective — nearby / intimate",
+              "Verb — rip paper or fabric",
+              "Past of 'read' (sounds like red)"
+            ],
+            "answer": "Verb — rip paper or fabric"
+          },
+          {
+            "id": "b2_m6",
+            "prompt": "read (/red/)",
+            "options": [
+              "Noun — best result or saved file",
+              "Verb — capture audio or video",
+              "Verb — make something flawless",
+              "Adjective — nearby / intimate",
+              "Verb — rip paper or fabric",
+              "Past of 'read' (sounds like red)"
+            ],
+            "answer": "Past of 'read' (sounds like red)"
+          }
+        ],
+        "step2_fill": [
+          {
+            "id": "b2_f1",
+            "before": "We need to",
+            "after": "(/prɪˈzent/) the proposal to the client tomorrow.",
+            "answers": [
+              "present"
+            ],
+            "hint": "verbo — 2ª sílaba forte"
+          },
+          {
+            "id": "b2_f2",
+            "before": "That supermarket only sells organic",
+            "after": "(/ˈprɒd.juːs/) from nearby farms.",
+            "answers": [
+              "produce"
+            ],
+            "hint": "substantivo — frutas e verduras frescas"
+          },
+          {
+            "id": "b2_f3",
+            "before": "She spent months trying to",
+            "after": "(/pəˈfekt/) her presentation.",
+            "answers": [
+              "perfect"
+            ],
+            "hint": "verbo — aperfeiçoar"
+          },
+          {
+            "id": "b2_f4",
+            "before": "The café is very",
+            "after": "(/kloʊs/) to the train station.",
+            "answers": [
+              "close"
+            ],
+            "hint": "adjetivo — som de /s/"
+          },
+          {
+            "id": "b2_f5",
+            "before": "Last week I",
+            "after": "(/red/) three articles in English.",
+            "answers": [
+              "read"
+            ],
+            "hint": "passado — som igual a 'red'"
+          },
+          {
+            "id": "b2_f6",
+            "before": "The bandage protected the deep",
+            "after": "(/wuːnd/) on his arm.",
+            "answers": [
+              "wound"
+            ],
+            "hint": "substantivo — ferimento"
+          }
+        ],
+        "step3_cloze": {
+          "text": "Before our live meeting, I {{c1}} (/red/) the notes twice so I could {{c2}} (/prɪˈzent/) clearly. I asked everyone to sit {{c3}} (/kloʊs/) to the microphone while we {{c4}} (/rɪˈkɔːrd/) the session. Our goal is to {{c5}} (/pəˈfekt/) a workflow that helps us {{c6}} (/prəˈdjuːs/) better lessons every week.",
+          "bank": [
+            "read",
+            "present",
+            "close",
+            "record",
+            "perfect",
+            "produce"
+          ],
+          "answers": {
+            "c1": "read",
+            "c2": "present",
+            "c3": "close",
+            "c4": "record",
+            "c5": "perfect",
+            "c6": "produce"
+          }
+        },
+        "step3_mcq": [
+          {
+            "id": "b2_q1",
+            "question": "In 'We need to record this podcast', which pronunciation is right?",
+            "options": [
+              "/ˈrek.ɔːrd/ (RE-cord)",
+              "/rɪˈkɔːrd/ (re-CORD)",
+              "Both sound identical",
+              "/ˈriː.kɔːrd/"
+            ],
+            "answerIndex": 1,
+            "feedback": "Aqui 'record' funciona como verbo: acento forte na 2ª sílaba (re-CORD)."
+          },
+          {
+            "id": "b2_q2",
+            "question": "Choose the pair that correctly completes: 'I ___ the scarf around the ___.'",
+            "options": [
+              "/wuːnd/, /waʊnd/",
+              "/waʊnd/, /wuːnd/",
+              "/wuːnd/, /wuːnd/",
+              "/waʊnd/, /waʊnd/"
+            ],
+            "answerIndex": 1,
+            "feedback": "Verbo no passado (enrolei) = /waʊnd/; substantivo (ferimento) = /wuːnd/."
+          },
+          {
+            "id": "b2_q3",
+            "question": "In which sentence does 'close' end with an /s/ sound (NOT /z/)?",
+            "options": [
+              "Please close the laptop.",
+              "What time does the bank close?",
+              "She is a close friend of mine.",
+              "They plan to close the office."
+            ],
+            "answerIndex": 2,
+            "feedback": "Como adjetivo ('próxima/íntima'), 'close' termina em /s/ (/kloʊs/)."
+          },
+          {
+            "id": "b2_q4",
+            "question": "How do you pronounce 'tear' in 'She wiped a tear from her face'?",
+            "options": [
+              "/teər/ (rhymes with wear)",
+              "/tɪər/ (rhymes with ear)",
+              "/tɜːr/ (rhymes with fur)",
+              "/taɪər/ (rhymes with fire)"
+            ],
+            "answerIndex": 1,
+            "feedback": "Lágrima = /tɪər/ (rima com ear). O verbo 'rasgar' = /teər/ (rima com wear)."
+          }
+        ]
+      },
+      "overToYou": [
+        "Leia em voz alta (para avaliação na aula ao vivo) 2 frases próprias contrastando o par 'RE-cord × re-CORD' e o par 'PER-fect × per-FECT'.",
+        "Qual outro par de palavras com mesma grafia em inglês já causou confusão na sua fala ou audição (ex.: live /laɪv/ × /lɪv/ ou lead /liːd/ × /led/)?"
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+      const data = JSON.parse(document.getElementById("vk-data").textContent);
+      let activeUnitIdx = 0;
+      let activeStep = "overview";
+
+      const esc = (s) => String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+      const norm = (s) => String(s ?? "")
+        .trim()
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/\s+/g, " ");
+
+      function renderSvg(id) {
+        if (id === "to-be-numbers") {
+          return `
+          <svg viewBox="0 0 740 205" width="100%" style="max-width:740px;" role="img" aria-label="Mapa visual de am, is, are e tonicidade teen versus ty">
+            <rect x="8" y="8" width="350" height="188" rx="12" fill="#ffffff" stroke="#dfe4ee"/>
+            <text x="26" y="34" fill="#142c5c" font-size="14" font-weight="700">Verbo TO BE (am / is / are)</text>
+            <rect x="26" y="50" width="90" height="34" rx="8" fill="#142c5c"/>
+            <text x="71" y="72" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">I</text>
+            <text x="130" y="72" fill="#142c5c" font-size="16" font-weight="700">→</text>
+            <rect x="155" y="50" width="180" height="34" rx="8" fill="#eef3fb" stroke="#b9c5d8"/>
+            <text x="245" y="72" text-anchor="middle" fill="#142c5c" font-size="13" font-weight="700">am / 'm (age, origin)</text>
+
+            <rect x="26" y="96" width="90" height="34" rx="8" fill="#1f4082"/>
+            <text x="71" y="118" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">he / she / it</text>
+            <text x="130" y="118" fill="#142c5c" font-size="16" font-weight="700">→</text>
+            <rect x="155" y="96" width="180" height="34" rx="8" fill="#eef3fb" stroke="#b9c5d8"/>
+            <text x="245" y="118" text-anchor="middle" fill="#142c5c" font-size="13" font-weight="700">is / 's (singular)</text>
+
+            <rect x="26" y="142" width="90" height="34" rx="8" fill="#2c56a8"/>
+            <text x="71" y="164" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">you / we / they</text>
+            <text x="130" y="164" fill="#142c5c" font-size="16" font-weight="700">→</text>
+            <rect x="155" y="142" width="180" height="34" rx="8" fill="#eef3fb" stroke="#b9c5d8"/>
+            <text x="245" y="164" text-anchor="middle" fill="#142c5c" font-size="13" font-weight="700">are / 're (plural)</text>
+
+            <rect x="380" y="8" width="352" height="188" rx="12" fill="#ffffff" stroke="#dfe4ee"/>
+            <text x="398" y="34" fill="#142c5c" font-size="14" font-weight="700">Tonicidade: -TEEN (13–19) × -TY (20–90)</text>
+
+            <text x="398" y="70" fill="#526071" font-size="12" font-weight="700">13 — thir-TEEN</text>
+            <rect x="520" y="54" width="76" height="24" rx="6" fill="#dfe4ee"/>
+            <text x="558" y="70" text-anchor="middle" fill="#526071" font-size="11">thir</text>
+            <rect x="604" y="47" width="106" height="34" rx="6" fill="#d97706"/>
+            <text x="657" y="69" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">TEEN (FORTE)</text>
+
+            <text x="398" y="122" fill="#526071" font-size="12" font-weight="700">30 — THIR-ty</text>
+            <rect x="520" y="102" width="106" height="34" rx="6" fill="#142c5c"/>
+            <text x="573" y="124" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">THIR (FORTE)</text>
+            <rect x="634" y="109" width="76" height="24" rx="6" fill="#dfe4ee"/>
+            <text x="672" y="125" text-anchor="middle" fill="#526071" font-size="11">ty</text>
+
+            <text x="398" y="168" fill="#526071" font-size="12">Mesma lógica: fif-TEEN × FIF-ty · six-TEEN × SIX-ty</text>
+          </svg>`;
+        }
+        if (id === "compound-clipped") {
+          return `
+          <svg viewBox="0 0 740 190" width="100%" style="max-width:740px;" role="img" aria-label="Formação de compound words e clipped words">
+            <rect x="8" y="8" width="356" height="172" rx="12" fill="#ffffff" stroke="#dfe4ee"/>
+            <text x="26" y="34" fill="#142c5c" font-size="14" font-weight="700">Compound Words (2 palavras → 1 ideia)</text>
+            <rect x="26" y="54" width="84" height="34" rx="8" fill="#eef3fb" stroke="#b9c5d8"/>
+            <text x="68" y="76" text-anchor="middle" fill="#142c5c" font-size="13" font-weight="700">head</text>
+            <text x="122" y="76" text-anchor="middle" fill="#142c5c" font-size="16" font-weight="700">+</text>
+            <rect x="134" y="54" width="84" height="34" rx="8" fill="#eef3fb" stroke="#b9c5d8"/>
+            <text x="176" y="76" text-anchor="middle" fill="#142c5c" font-size="13" font-weight="700">phones</text>
+            <text x="230" y="76" text-anchor="middle" fill="#142c5c" font-size="15" font-weight="700">=</text>
+            <rect x="242" y="54" width="106" height="34" rx="8" fill="#142c5c"/>
+            <text x="295" y="76" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">headphones</text>
+
+            <rect x="26" y="108" width="84" height="34" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+            <text x="68" y="130" text-anchor="middle" fill="#92400e" font-size="13" font-weight="700">search</text>
+            <text x="122" y="130" text-anchor="middle" fill="#92400e" font-size="16" font-weight="700">+</text>
+            <rect x="134" y="108" width="84" height="34" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+            <text x="176" y="130" text-anchor="middle" fill="#92400e" font-size="13" font-weight="700">engine</text>
+            <text x="230" y="130" text-anchor="middle" fill="#92400e" font-size="15" font-weight="700">=</text>
+            <rect x="242" y="108" width="106" height="34" rx="8" fill="#d97706"/>
+            <text x="295" y="130" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">search engine</text>
+            <text x="26" y="164" fill="#526071" font-size="11">Fechada (junto): laptop, password · Aberta (separada): search engine</text>
+
+            <rect x="380" y="8" width="352" height="172" rx="12" fill="#ffffff" stroke="#dfe4ee"/>
+            <text x="398" y="34" fill="#142c5c" font-size="14" font-weight="700">Clipped Words (encurtamento natural)</text>
+            <rect x="398" y="54" width="142" height="30" rx="6" fill="#f1f5f9"/>
+            <text x="410" y="74" fill="#142c5c" font-size="12.5" font-weight="700">photo</text>
+            <text x="450" y="74" fill="#94a3b8" font-size="12.5" text-decoration="line-through">graph</text>
+            <text x="560" y="74" fill="#142c5c" font-size="14" font-weight="700">→</text>
+            <rect x="585" y="54" width="126" height="30" rx="6" fill="#142c5c"/>
+            <text x="648" y="74" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">photo</text>
+
+            <rect x="398" y="96" width="142" height="30" rx="6" fill="#f1f5f9"/>
+            <text x="410" y="116" fill="#142c5c" font-size="12.5" font-weight="700">gym</text>
+            <text x="441" y="116" fill="#94a3b8" font-size="12.5" text-decoration="line-through">nasium</text>
+            <text x="560" y="116" fill="#142c5c" font-size="14" font-weight="700">→</text>
+            <rect x="585" y="96" width="126" height="30" rx="6" fill="#1f4082"/>
+            <text x="648" y="116" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">gym</text>
+
+            <rect x="398" y="138" width="142" height="30" rx="6" fill="#f1f5f9"/>
+            <text x="410" y="158" fill="#142c5c" font-size="12.5" font-weight="700">math</text>
+            <text x="447" y="158" fill="#94a3b8" font-size="12.5" text-decoration="line-through">ematics</text>
+            <text x="560" y="158" fill="#142c5c" font-size="14" font-weight="700">→</text>
+            <rect x="585" y="138" width="126" height="30" rx="6" fill="#2c56a8"/>
+            <text x="648" y="158" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">math (US)</text>
+          </svg>`;
+        }
+        return `
+        <svg viewBox="0 0 740 190" width="100%" style="max-width:740px;" role="img" aria-label="Deslocamento de sílaba tônica em heterônimos">
+          <rect x="8" y="8" width="356" height="172" rx="12" fill="#ffffff" stroke="#dfe4ee"/>
+          <text x="26" y="34" fill="#142c5c" font-size="14" font-weight="700">SUBSTANTIVO / ADJETIVO → 1ª sílaba forte</text>
+          <rect x="44" y="60" width="120" height="60" rx="10" fill="#142c5c"/>
+          <text x="104" y="96" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">RE-cord</text>
+          <rect x="184" y="84" width="120" height="36" rx="8" fill="#e2e8f0"/>
+          <text x="244" y="107" text-anchor="middle" fill="#475569" font-size="12">/ˈrek.ɔːrd/</text>
+          <text x="44" y="152" fill="#526071" font-size="12">PRO-duce (legumes) · PRE-sent (presente) · PER-fect (adj.)</text>
+
+          <rect x="380" y="8" width="352" height="172" rx="12" fill="#ffffff" stroke="#dfe4ee"/>
+          <text x="398" y="34" fill="#92400e" font-size="14" font-weight="700">VERBO (ação) → 2ª sílaba forte</text>
+          <rect x="416" y="84" width="110" height="36" rx="8" fill="#e2e8f0"/>
+          <text x="471" y="107" text-anchor="middle" fill="#475569" font-size="12">/rɪˈkɔːrd/</text>
+          <rect x="546" y="60" width="136" height="60" rx="10" fill="#d97706"/>
+          <text x="614" y="96" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">re-CORD</text>
+          <text x="398" y="152" fill="#526071" font-size="12">pro-DUCE (produzir) · pre-SENT (apresentar) · per-FECT (melhorar)</text>
+        </svg>`;
+      }
+
+      function renderTabs() {
+        const el = document.getElementById("unitTabs");
+        el.innerHTML = data.units.map((u, idx) => `
+          <button class="unit-tab ${idx === activeUnitIdx ? "active" : ""}" data-idx="${idx}">
+            <small>${esc(u.id)} · ${esc(u.level)} · ${esc(u.bookTrack)}</small>
+            <strong>${esc(u.title)}</strong>
+          </button>
+        `).join("");
+        el.querySelectorAll("button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeUnitIdx = Number(btn.dataset.idx);
+            activeStep = "overview";
+            renderTabs();
+            renderUnit();
+          });
+        });
+      }
+
+      function renderUnit() {
+        const u = data.units[activeUnitIdx];
+        const root = document.getElementById("unitRoot");
+
+        const navHtml = `
+          <div class="step-nav">
+            <button class="step-btn ${activeStep === "overview" ? "active" : ""}" data-step="overview">Abertura &amp; Alerta BR</button>
+            <button class="step-btn ${activeStep === "step1" ? "active" : ""}" data-step="step1">Degrau 1 · Reconhecimento</button>
+            <button class="step-btn ${activeStep === "step2" ? "active" : ""}" data-step="step2">Degrau 2 · Contexto</button>
+            <button class="step-btn ${activeStep === "step3" ? "active" : ""}" data-step="step3">Degrau 3 · Cloze, MCQ &amp; Oral</button>
+          </div>
+        `;
+
+        let bodyHtml = "";
+        if (activeStep === "overview") {
+          bodyHtml = `
+            <div class="card">
+              <h3>1. Contexto &amp; Noticing (leia antes da regra)</h3>
+              <div class="dialogue-box">
+                ${u.noticing.map(l => `<p class="dialogue-line"><strong>${esc(l.speaker)}:</strong> ${esc(l.text)}</p>`).join("")}
+              </div>
+            </div>
+            <div class="card">
+              <h3>2. Mapa Visual (SVG original LK)</h3>
+              <div class="svg-box">${renderSvg(u.svgDiagramId)}</div>
+            </div>
+            <div class="card">
+              <h3>3. Alerta BR (L1 → L2 · Pontos cegos do português)</h3>
+              ${u.alertaBR.map(a => `
+                <div class="alerta-box">
+                  <h4>${esc(a.title)}</h4>
+                  <div class="alerta-compare">
+                    <span class="wrong">✗ ${esc(a.wrong)}</span>
+                    <span class="right">✓ ${esc(a.right)}</span>
+                  </div>
+                  <div style="font-size:0.86rem; color:#4b5563;">${esc(a.tip)}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="card">
+              <h3>4. Vocabulário Essencial (${u.vocab.length} itens)</h3>
+              <div class="vocab-grid">
+                ${u.vocab.map(v => `
+                  <div class="vocab-item">
+                    <div class="vocab-term">${esc(v.term)}</div>
+                    <div class="vocab-pron">${esc(v.pron)}</div>
+                    <div class="vocab-pt">${esc(v.pt)}</div>
+                    <div class="vocab-ex">${esc(v.example)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <div style="margin-bottom:16px;">
+              <button class="btn-primary" id="goStep1">Iniciar Degrau 1 →</button>
+            </div>
+          `;
+        } else if (activeStep === "step1") {
+          bodyHtml = `
+            <div class="card">
+              <h3>Degrau 1 — Reconhecimento (escolha a correspondência correta)</h3>
+              ${u.steps.step1_match.map((q, i) => `
+                <div class="exercise-row" id="m-row-${i}">
+                  <div><strong>${i + 1}.</strong> ${esc(q.prompt)}</div>
+                  <select id="m-sel-${i}">
+                    <option value="">— selecione —</option>
+                    ${q.options.map(opt => `<option value="${esc(opt)}">${esc(opt)}</option>`).join("")}
+                  </select>
+                  <div class="feedback" id="m-fb-${i}"></div>
+                </div>
+              `).join("")}
+              <button class="btn-primary" id="checkStep1">Corrigir Degrau 1</button>
+              <button class="btn-ghost" id="goStep2">Ir para Degrau 2 →</button>
+              <span class="score-pill" id="scoreStep1" style="display:none;"></span>
+            </div>
+          `;
+        } else if (activeStep === "step2") {
+          bodyHtml = `
+            <div class="card">
+              <h3>Degrau 2 — Aplicação em Contexto (complete as lacunas)</h3>
+              ${u.steps.step2_fill.map((q, i) => `
+                <div class="exercise-row" id="f-row-${i}">
+                  <div>
+                    <strong>${i + 1}.</strong> ${esc(q.before)}
+                    <input type="text" id="f-in-${i}" placeholder="digite aqui" autocomplete="off" />
+                    ${esc(q.after)}
+                    <span style="font-size:0.8rem; color:var(--muted);">(${esc(q.hint)})</span>
+                  </div>
+                  <div class="feedback" id="f-fb-${i}"></div>
+                </div>
+              `).join("")}
+              <button class="btn-primary" id="checkStep2">Corrigir Degrau 2</button>
+              <button class="btn-ghost" id="goStep3">Ir para Degrau 3 →</button>
+              <span class="score-pill" id="scoreStep2" style="display:none;"></span>
+            </div>
+          `;
+        } else if (activeStep === "step3") {
+          let clozeRendered = esc(u.steps.step3_cloze.text);
+          Object.keys(u.steps.step3_cloze.answers).forEach(k => {
+            clozeRendered = clozeRendered.replace(`{{${k}}}`, `<input type="text" id="c-${k}" placeholder="${k}" autocomplete="off" style="width:128px;" />`);
+          });
+          bodyHtml = `
+            <div class="card">
+              <h3>Degrau 3A — Texto Cloze (use o banco de palavras)</h3>
+              <div class="bank-box">
+                ${u.steps.step3_cloze.bank.map(w => `<span class="bank-pill">${esc(w)}</span>`).join("")}
+              </div>
+              <div class="cloze-text">${clozeRendered}</div>
+              <div class="feedback" id="cloze-fb" style="margin-bottom:10px;"></div>
+              <button class="btn-primary" id="checkCloze">Corrigir Texto Cloze</button>
+              <span class="score-pill" id="scoreCloze" style="display:none;"></span>
+            </div>
+            <div class="card">
+              <h3>Degrau 3B — Quiz Múltipla Escolha (formato avaliações LK)</h3>
+              ${u.steps.step3_mcq.map((q, i) => `
+                <div class="exercise-row" id="q-row-${i}">
+                  <div><strong>${i + 1}.</strong> ${esc(q.question)}</div>
+                  ${q.options.map((opt, oi) => `
+                    <label class="mcq-opt">
+                      <input type="radio" name="mcq-${i}" value="${oi}" /> ${esc(opt)}
+                    </label>
+                  `).join("")}
+                  <div class="feedback" id="q-fb-${i}"></div>
+                </div>
+              `).join("")}
+              <button class="btn-primary" id="checkMcq">Corrigir Quiz</button>
+              <span class="score-pill" id="scoreMcq" style="display:none;"></span>
+            </div>
+            <div class="card" style="border-left:4px solid var(--primary);">
+              <h3>Over to you — Fechamento oral (Aula de Habilidades · Modelo 1 + 1)</h3>
+              <ol class="over-list">
+                ${u.overToYou.map(p => `<li>${esc(p)}</li>`).join("")}
+              </ol>
+            </div>
+          `;
+        }
+
+        root.innerHTML = `
+          <div class="card">
+            <div class="toolbar-json">
+              <div>
+                <h2>${esc(u.id)} — ${esc(u.title)}</h2>
+                <div style="color:var(--muted); font-size:0.92rem;">${esc(u.subtitle)}</div>
+              </div>
+              <button class="btn-ghost" id="downloadJsonBtn">Baixar JSON da Unidade</button>
+            </div>
+            <div class="meta-chips">
+              <span class="chip">Nível: ${esc(u.level)}</span>
+              <span class="chip">Trilha: ${esc(u.bookTrack)}</span>
+              <span class="chip">Gramática: ${esc(u.grammarUnits)}</span>
+              <span class="chip">viewerKeys: ${esc(u.viewerKeys.join(", "))}</span>
+              <span class="chip">Tempo estimado: ${u.estimatedMinutes} min</span>
+            </div>
+          </div>
+          ${navHtml}
+          ${bodyHtml}
+        `;
+
+        root.querySelectorAll(".step-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeStep = btn.dataset.step;
+            renderUnit();
+          });
+        });
+
+        const dlBtn = document.getElementById("downloadJsonBtn");
+        if (dlBtn) {
+          dlBtn.addEventListener("click", () => {
+            const blob = new Blob([JSON.stringify(u, null, 2)], { type: "application/json;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `${u.id.toLowerCase()}.json`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+          });
+        }
+
+        const bindNav = (id, step) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("click", () => { activeStep = step; renderUnit(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+        };
+        bindNav("goStep1", "step1");
+        bindNav("goStep2", "step2");
+        bindNav("goStep3", "step3");
+
+        const chk1 = document.getElementById("checkStep1");
+        if (chk1) chk1.addEventListener("click", () => {
+          let ok = 0;
+          u.steps.step1_match.forEach((q, i) => {
+            const val = document.getElementById(`m-sel-${i}`).value;
+            const row = document.getElementById(`m-row-${i}`);
+            const fb = document.getElementById(`m-fb-${i}`);
+            if (val === q.answer) {
+              ok++; row.className = "exercise-row ok"; fb.className = "feedback ok"; fb.textContent = "✓ Correto!";
+            } else {
+              row.className = "exercise-row err"; fb.className = "feedback err"; fb.textContent = `✗ Resposta esperada: ${q.answer}`;
+            }
+          });
+          const sp = document.getElementById("scoreStep1");
+          sp.style.display = "inline-block";
+          sp.textContent = `Acertos: ${ok} / ${u.steps.step1_match.length}`;
+        });
+
+        const chk2 = document.getElementById("checkStep2");
+        if (chk2) chk2.addEventListener("click", () => {
+          let ok = 0;
+          u.steps.step2_fill.forEach((q, i) => {
+            const val = norm(document.getElementById(`f-in-${i}`).value);
+            const row = document.getElementById(`f-row-${i}`);
+            const fb = document.getElementById(`f-fb-${i}`);
+            if (q.answers.map(norm).includes(val)) {
+              ok++; row.className = "exercise-row ok"; fb.className = "feedback ok"; fb.textContent = "✓ Correto!";
+            } else {
+              row.className = "exercise-row err"; fb.className = "feedback err"; fb.textContent = `✗ Resposta(s) aceita(s): ${q.answers.join(" / ")}`;
+            }
+          });
+          const sp = document.getElementById("scoreStep2");
+          sp.style.display = "inline-block";
+          sp.textContent = `Acertos: ${ok} / ${u.steps.step2_fill.length}`;
+        });
+
+        const chkCloze = document.getElementById("checkCloze");
+        if (chkCloze) chkCloze.addEventListener("click", () => {
+          const keys = Object.keys(u.steps.step3_cloze.answers);
+          let ok = 0;
+          const wrong = [];
+          keys.forEach(k => {
+            const inp = document.getElementById(`c-${k}`);
+            const expected = u.steps.step3_cloze.answers[k];
+            if (norm(inp.value) === norm(expected)) {
+              ok++; inp.style.borderColor = "#15803d"; inp.style.background = "#f0fdf4";
+            } else {
+              inp.style.borderColor = "#b91c1c"; inp.style.background = "#fef2f2";
+              wrong.push(`${k}: ${expected}`);
+            }
+          });
+          const fb = document.getElementById("cloze-fb");
+          if (wrong.length === 0) {
+            fb.className = "feedback ok"; fb.textContent = "✓ Excelente! Todas as lacunas do texto estão corretas.";
+          } else {
+            fb.className = "feedback err"; fb.textContent = `Revise → ${wrong.join(" · ")}`;
+          }
+          const sp = document.getElementById("scoreCloze");
+          sp.style.display = "inline-block";
+          sp.textContent = `Acertos: ${ok} / ${keys.length}`;
+        });
+
+        const chkMcq = document.getElementById("checkMcq");
+        if (chkMcq) chkMcq.addEventListener("click", () => {
+          let ok = 0;
+          u.steps.step3_mcq.forEach((q, i) => {
+            const sel = root.querySelector(`input[name="mcq-${i}"]:checked`);
+            const row = document.getElementById(`q-row-${i}`);
+            const fb = document.getElementById(`q-fb-${i}`);
+            if (sel && Number(sel.value) === q.answerIndex) {
+              ok++; row.className = "exercise-row ok"; fb.className = "feedback ok"; fb.textContent = `✓ Correto! ${q.feedback}`;
+            } else {
+              row.className = "exercise-row err"; fb.className = "feedback err"; fb.textContent = `✗ ${q.options[q.answerIndex]} — ${q.feedback}`;
+            }
+          });
+          const sp = document.getElementById("scoreMcq");
+          sp.style.display = "inline-block";
+          sp.textContent = `Acertos: ${ok} / ${u.steps.step3_mcq.length}`;
+        });
+      }
+
+      renderTabs();
+      renderUnit();
+    })();
+  </script>
+</body>
+</html>
