@@ -89,7 +89,7 @@
     }
     .mat-shortcuts {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-top: 14px;
     }
@@ -243,7 +243,7 @@
       margin: 0 auto;
       padding: 28px 20px 60px;
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 252px 1fr;
       gap: 28px;
       align-items: start;
     }
@@ -266,15 +266,16 @@
       background: transparent;
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.93rem;
-      padding: 12px 14px;
+      font-size: 0.87rem;
+      padding: 9px 12px;
       border-radius: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 4px;
+      gap: 8px;
+      margin-bottom: 2px;
       text-decoration: none;
+      white-space: nowrap;
       transition: background 0.15s, color 0.15s;
     }
     .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
@@ -287,7 +288,7 @@
     .nav-divider {
       height: 1px;
       background: var(--border);
-      margin: 10px 6px;
+      margin: 7px 6px;
     }
     .mobile-menu-toggle { display: none; }
     .sidebar-nav { display: block; }
@@ -914,7 +915,7 @@
 
   <header class="topbar">
     <a class="brand" href="./portal.html">
-      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></span>
       <span>LK English Classes</span>
     </a>
     <div class="topbar-right">
@@ -937,7 +938,7 @@
   <!-- Login -->
   <main id="viewLogin" class="auth-wrap hidden">
     <div class="auth-card">
-      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></div>
       <h1 style="text-align:center;">Acesse seu portal</h1>
       <p style="text-align:center;">Entre com seu e-mail e senha ou crie sua conta se for seu primeiro acesso.</p>
       <div id="loginError" class="alert alert-bad hidden"></div>
@@ -1141,17 +1142,21 @@
         </span>
       </button>
       <div id="portalStudentNav" class="sidebar-nav">
-      <button class="nav-btn active" data-snav="dashboard" type="button">📊 Painel de Controle</button>
-      <button class="nav-btn" data-snav="account" type="button">👤 Minha Conta</button>
-      <a id="sideFinanceLink" class="nav-btn hidden" href="./financeiro.html">💰 Financeiro</a>
-      <a id="sideAgendaLink" class="nav-btn" href="./agenda.html">📅 Agenda</a>
+<button class="nav-btn active" data-snav="dashboard" type="button">📊 Painel de Controle</button>
+<button class="nav-btn" data-snav="account" type="button">👤 Minha Conta</button>
+<a id="sideFinanceLink" class="nav-btn hidden" href="./financeiro.html">💰 Financeiro</a>
+<a id="sideAgendaLink" class="nav-btn" href="./agenda.html">📅 Agenda</a>
       <div class="nav-divider"></div>
-      <a id="sideExercisesLink" class="nav-btn" href="./index.html">📘 Exercícios / Homework</a>
-      <a id="sideLevelingLink" class="nav-btn" href="./nivelamento.html">📝 Leveling Test</a>
+<a id="sideExercisesLink" class="nav-btn" href="./index.html">📘 Exercícios / Homework</a>
+<a class="nav-btn student-mat-link" href="./diario.html">📓 Meu Diário</a>
+<a class="nav-btn student-mat-link" href="./avaliacoes.html">📋 Avaliações</a>
+<a id="sideLevelingLink" class="nav-btn" href="./nivelamento.html">📝 Leveling Test</a>
       <div class="nav-divider"></div>
-      <a class="nav-btn student-mat-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
-      <a class="nav-btn student-mat-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
-      <a class="nav-btn student-mat-link" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
+<a class="nav-btn student-mat-link" href="./vocab.html">🖼️ Vocab. &amp; Pronúncia</a>
+<a class="nav-btn student-mat-link" href="./licoes-vk.html">🧩 Lições VK (A1–B2+)</a>
+<a class="nav-btn student-mat-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
+<a class="nav-btn student-mat-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
+<a class="nav-btn student-mat-link" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
       </div>
     </aside>
 
@@ -1161,7 +1166,9 @@
         <div class="demo-helper-btns">
           <button class="btn btn-sm" data-demo-self-status="pending" type="button">Pendente</button>
           <button class="btn btn-sm" data-demo-self-status="placement" type="button">Placement</button>
-          <button class="btn btn-sm btn-primary" data-demo-self-status="active" type="button">Ativo</button>
+          <button class="btn btn-sm" data-demo-self-status="active" type="button">Ativo</button>
+          <button class="btn btn-sm" data-demo-self-status="paused" type="button">Pausado</button>
+          <button class="btn btn-sm" data-demo-self-status="inactive" type="button">Suspenso</button>
         </div>
       </div>
       <div id="studentStatusBanner" class="hidden"></div>
@@ -1215,6 +1222,16 @@
           </div>
           <p class="card-sub" style="margin-bottom:0;">Acesse seus livros, aulas de conversação e leituras direto no Google Drive.</p>
           <div class="mat-shortcuts">
+            <a class="mat-shortcut student-mat-link" href="./vocab.html">
+              <span class="mat-shortcut-icon">🖼️</span>
+              <span class="mat-shortcut-title">Vocab. &amp; Pronúncia</span>
+              <span class="mat-shortcut-desc">112 lições visuais (EN/ES), flashcards, áudio e pares mínimos.</span>
+            </a>
+            <a class="mat-shortcut student-mat-link" href="./licoes-vk.html">
+              <span class="mat-shortcut-icon">🧩</span>
+              <span class="mat-shortcut-title">Lições VK (A1–B2+)</span>
+              <span class="mat-shortcut-desc">32 módulos interativos com Alertas BR e exercícios.</span>
+            </a>
             <a class="mat-shortcut student-mat-link" href="./materiais.html?aba=gramatica">
               <span class="mat-shortcut-icon">📚</span>
               <span class="mat-shortcut-title">Livros de Gramática</span>
@@ -1420,14 +1437,20 @@
       </button>
       <div id="portalTeacherNav" class="sidebar-nav">
       <button class="nav-btn active" type="button">👥 Alunos e Matrículas</button>
+      <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+      <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
       <div class="nav-divider"></div>
+      <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
+      <a class="nav-btn" href="./diario-professor.html">📓 Diário de Classe</a>
       <a class="nav-btn" href="./index.html">📘 Notas e Liberações</a>
       <a class="nav-btn" href="./nivelamento-professor.html">📝 Leveling Tests</a>
-      <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+      <a class="nav-btn" href="./avaliacoes-professor.html">📋 Avaliações A/B/C</a>
       <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
+      <a class="nav-btn" href="./vocab.html">🖼️ Vocab. &amp; Pronúncia</a>
+      <a class="nav-btn" href="./licoes-vk.html?painel=professor">🧩 Lições VK (A1–B2+)</a>
+      <div class="nav-divider"></div>
       <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
       <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
-      <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
       </div>
     </aside>
 
@@ -1978,6 +2001,9 @@
       currentProfile = snap.data();
       const st = currentProfile.accountStatus || "active";
       $("demoSelfStatusLabel").textContent = statusMeta(st).label;
+      document.querySelectorAll("[data-demo-self-status]").forEach((b) => {
+        b.classList.toggle("btn-primary", b.dataset.demoSelfStatus === st);
+      });
       try {
         const accSnap = await getDoc(doc(db, "studentAccess", user.uid));
         const lvl = accSnap.exists() ? (accSnap.data().cefrLevel || "") : "";

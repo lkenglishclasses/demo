@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LK English Classes — Online Practice</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
   <style>
     :root {
       --primary: #1e3a8a;
@@ -13557,19 +13558,36 @@ renderHome();
     position: sticky; top: 0; z-index: 9990;
     background: #1e293b; color: #fff; padding: 10px 18px;
     display: none; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px;
     font-family: system-ui, -apple-system, sans-serif; font-size: 14px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
-  #lk-topbar .lk-actions { display: flex; gap: 10px; align-items: center; }
+  .lk-brand-mini { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+  .lk-brand-mini img {
+    width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+    display: block; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.22);
+  }
+  .lk-logo-login {
+    width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+    display: block; margin: 0 auto 12px;
+  }
+  #lk-topbar .lk-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   #lk-topbar button {
     border: none; border-radius: 6px; padding: 6px 12px; cursor: pointer;
     font-weight: 600; font-size: 13px;
   }
   #lk-btn-teacher { background: #f59e0b; color: #111; display: none; }
+  .lk-nav-pill {
+    background: rgba(255,255,255,0.12); color: #f8fafc; border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 6px; padding: 6px 10px; font-weight: 600; font-size: 12.5px;
+    text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap;
+  }
+  .lk-nav-pill:hover { background: rgba(255,255,255,0.22); }
   .lk-btn-portal {
     background: #fff6dc; color: #6b4700; border: 1px solid #e6c665;
     border-radius: 6px; padding: 6px 12px; cursor: pointer;
     font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center;
+    white-space: nowrap;
   }
   .lk-btn-portal:hover { background: #feefc3; }
   #lk-demo-banner {
@@ -13731,8 +13749,18 @@ renderHome();
 
 <div id="lk-demo-banner">⚠️ <strong>Modo perfil de testes:</strong> este é um modo perfil de testes com funcionalidades reduzidas. Use apenas dados fictícios.</div>
 <div id="lk-topbar">
-  <span id="lk-user-info">Carregando...</span>
+  <div class="lk-brand-mini">
+    <img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" />
+    <span id="lk-user-info">Carregando...</span>
+  </div>
   <div class="lk-actions">
+    <a class="lk-nav-pill" href="./diario.html">📓 Diário</a>
+    <a class="lk-nav-pill" href="./avaliacoes.html">📋 Avaliações</a>
+    <a class="lk-nav-pill" href="./vocab.html">🖼️ Vocab. &amp; Pronúncia</a>
+    <a class="lk-nav-pill" href="./licoes-vk.html">🧩 Lições VK</a>
+    <a class="lk-nav-pill" href="./agenda.html">📅 Agenda</a>
+    <a class="lk-nav-pill" href="./materiais.html">📚 Materiais</a>
+    <a class="lk-nav-pill" href="./nivelamento.html">📝 Nivelamento</a>
     <a class="lk-btn-portal" href="./portal.html">Portal Demo</a>
     <button id="lk-btn-teacher">Painel do Professor</button>
     <button id="lk-btn-logout">Sair</button>
@@ -13741,6 +13769,7 @@ renderHome();
 
 <div id="lk-auth-overlay">
   <div class="lk-card">
+    <img class="lk-logo-login" src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" />
     <h2>LK English Classes</h2>
     <p class="lk-sub">Entre para fazer os exercícios e salvar suas notas</p>
     <div class="lk-tabs">

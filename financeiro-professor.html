@@ -162,7 +162,7 @@
       margin: 0 auto;
       padding: 26px 20px 64px;
       display: grid;
-      grid-template-columns: 232px 1fr;
+      grid-template-columns: 252px 1fr;
       gap: 24px;
       align-items: start;
     }
@@ -185,19 +185,20 @@
       background: transparent;
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.92rem;
-      padding: 11px 13px;
+      font-size: 0.87rem;
+      padding: 9px 12px;
       border-radius: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 4px;
+      gap: 8px;
+      margin-bottom: 2px;
       text-decoration: none;
+      white-space: nowrap;
     }
     .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
     .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
-    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .nav-divider { height: 1px; background: var(--border); margin: 7px 6px; }
     .mobile-menu-toggle { display: none; }
     .sidebar-nav { display: block; }
 
@@ -681,7 +682,7 @@
 
   <header class="topbar">
     <a class="brand" href="./portal.html">
-      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></span>
       <span>Financeiro — Professor</span>
     </a>
     <div class="topbar-right">
@@ -699,7 +700,7 @@
 
   <main id="viewLogin" class="center-wrap hidden">
     <div class="auth-card">
-      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></div>
       <h2 id="loginHeading" style="color:var(--primary); text-align:center; margin-bottom:6px;">Área do Professor (Demo)</h2>
       <p style="color:var(--muted); font-size:0.9rem; text-align:center; margin-bottom:16px;">Modo perfil de testes: entre com seu e-mail ou crie uma conta gratuita para explorar o painel com funcionalidades reduzidas.</p>
       <div id="loginError" class="alert alert-bad hidden"></div>
@@ -753,14 +754,20 @@
       </button>
       <div id="finTeacherNav" class="sidebar-nav">
       <a class="nav-btn" href="./portal.html">👥 Alunos e Matrículas</a>
+      <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+      <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
       <div class="nav-divider"></div>
+      <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
+      <a class="nav-btn" href="./diario-professor.html">📓 Diário de Classe</a>
       <a class="nav-btn" href="./index.html">📘 Notas e Liberações</a>
       <a class="nav-btn" href="./nivelamento-professor.html">📝 Leveling Tests</a>
-      <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+      <a class="nav-btn" href="./avaliacoes-professor.html">📋 Avaliações A/B/C</a>
       <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
+      <a class="nav-btn" href="./vocab.html">🖼️ Vocab. &amp; Pronúncia</a>
+      <a class="nav-btn" href="./licoes-vk.html?painel=professor">🧩 Lições VK (A1–B2+)</a>
+      <div class="nav-divider"></div>
       <button class="nav-btn active" type="button">💰 Financeiro</button>
       <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
-      <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
       </div>
     </aside>
 
@@ -850,7 +857,7 @@
           <div class="toolbar">
             <div>
               <h2>Importar Extrato PicPay PJ</h2>
-              <p class="card-sub" style="margin-bottom:0;">Envie o arquivo <code>.xlsx</code>, <code>.xls</code> ou <code>.csv</code> (aceita o <code>PICPAY PJ.xlsx</code> copiado da tela, o <code>extrato-picpay-lk-2026-limpo-v2.xlsx</code> ou extratos tabulares CSV/XLSX), ou cole o texto abaixo.</p>
+              <p class="card-sub" style="margin-bottom:0;">Envie o arquivo <code>.xlsx</code>, <code>.xls</code> ou <code>.csv</code> (aceita o extrato copiado da tela do PicPay PJ, planilha limpa em <code>.xlsx</code> ou extratos tabulares CSV/XLSX), ou cole o texto abaixo.</p>
             </div>
             <div class="toolbar-group">
               <label class="fl" for="impYear" style="margin:0; font-weight:600; color:var(--muted);">Ano padrão:</label>
@@ -1110,7 +1117,7 @@
             <div class="field-row-3">
               <div class="field">
                 <label class="fl" for="cfgPixHolder">Nome do titular</label>
-                <input id="cfgPixHolder" class="input" type="text" placeholder="Ex.: Léo Kostas / LK English Classes" />
+                <input id="cfgPixHolder" class="input" type="text" placeholder="Ex.: Professor(a) Demo / LK English Classes" />
               </div>
               <div class="field">
                 <label class="fl" for="cfgPixBank">Banco / Instituição</label>
@@ -1264,7 +1271,7 @@
 
         <div class="field">
           <label class="fl" for="bpPayerAliases">Outros nomes PIX reconhecidos na importação <span class="muted-sm" style="font-weight:400;">(separados por vírgula)</span></label>
-          <input id="bpPayerAliases" class="input" type="text" placeholder="Ex.: GUILHERME DA SILVA PESSANHA, SUZETE FORTUNATO SILVA" />
+          <input id="bpPayerAliases" class="input" type="text" placeholder="Ex.: JOÃO SILVA EXEMPLO, MARIA SOUZA EXEMPLO" />
         </div>
 
         <div class="field-row">
@@ -3308,7 +3315,7 @@
       }
 
       // 2. Exact student name or first+last tokens — active FIRST; non-active downgraded to "suggest"
-      //    so suspended ex-students (e.g. Guilherme) never auto-absorb payments without confirmation.
+      //    so suspended ex-students never auto-absorb payments without confirmation.
       const pToks = new Set(impTokens(pn));
       let inactiveNameHit = null;
       for (const p of orderedProfiles) {
@@ -3335,7 +3342,7 @@
       }
 
       // 3. Soft suggestion on ACTIVE students BEFORE falling back to an inactive student name match:
-      //    e-mail prefix (e.g. suzetefono -> Suzete!) OR unique active surname (e.g. Pessanha -> Nicolas)
+      //    e-mail prefix (e.g. maria.souza -> Maria) OR unique active surname (e.g. Souza -> João)
       for (const p of orderedProfiles) {
         if ((p.accountStatus || "active") !== "active") continue;
         const emailUser = impNorm(String(p.email || "").split("@")[0]);
@@ -3378,7 +3385,7 @@
       const isNonClass = own || refund;
       const m = isNonClass ? { uid: "", confidence: "none", reason: "" } : impMatchStudent(tx);
 
-      // Check exact re-import first (also matches pp_YYYYMMDD_HHMM_CENTS_ across PICPAY PJ.xlsx & Lancamentos_Limpos)
+      // Check exact re-import first (also matches pp_YYYYMMDD_HHMM_CENTS_ across multi-sheet workbooks)
       const txPrefix = impKeyBasePrefix(tx.key);
       const exactKeyPay = payments.find((x) => {
         if (!x.picpayTxKey) return false;
@@ -3635,7 +3642,7 @@
           }
           const buf = await file.arrayBuffer();
           const wb = window.XLSX.read(buf, { type: "array", raw: true });
-          // Scan all sheets (so multi-tab workbooks like extrato-picpay-lk-2026-limpo-v2.xlsx work automatically!)
+          // Scan all sheets (so multi-tab cleaned export workbooks work automatically)
           const orderedNames = [...wb.SheetNames].sort((a, b) => {
             const score = (n) => /lancamentos_limpos/i.test(n) ? 0 : (/extrato|moviment|picpay|plan/i.test(n) ? 1 : 2);
             return score(a) - score(b);
@@ -3671,7 +3678,7 @@
             if (looksLikeStudents) {
               impLoadParsedResult({
                 txs: [],
-                warnings: ["Este arquivo parece ser uma planilha de CADASTRO DE ALUNOS (use o menu Cadastro / CSV → alunos.html). Para o Financeiro, envie o extrato PICPAY PJ.xlsx ou extrato-picpay-lk-2026-limpo-v2.xlsx."],
+                warnings: ["Este arquivo parece ser uma planilha de CADASTRO DE ALUNOS (use o menu Cadastro / CSV → alunos.html). Para o Financeiro, envie o arquivo de extrato bancário (exemplo: extrato-picpay-exemplo.xlsx ou extrato-limpo-exemplo.xlsx)."],
                 detectedYear: forcedYear,
                 format: "Cadastro de alunos"
               }, file.name);

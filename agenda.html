@@ -198,7 +198,7 @@
       margin: 0 auto;
       padding: 28px 20px 64px;
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 252px 1fr;
       gap: 26px;
       align-items: start;
     }
@@ -221,20 +221,21 @@
       background: transparent;
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.92rem;
-      padding: 11px 13px;
+      font-size: 0.87rem;
+      padding: 9px 12px;
       border-radius: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 4px;
+      gap: 8px;
+      margin-bottom: 2px;
       text-decoration: none;
+      white-space: nowrap;
       transition: background 0.15s, color 0.15s;
     }
     .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
     .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
-    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .nav-divider { height: 1px; background: var(--border); margin: 7px 6px; }
     .mobile-menu-toggle { display: none; }
     .sidebar-nav { display: block; }
 
@@ -755,7 +756,7 @@
 
   <header class="topbar">
     <a class="brand" href="./portal.html">
-      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></span>
       <span>LK English Classes</span>
     </a>
     <div class="topbar-right">
@@ -778,7 +779,7 @@
   <!-- Login -->
   <main id="viewLogin" class="auth-wrap hidden">
     <div class="auth-card">
-      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></div>
       <h1>Minha Agenda</h1>
       <p>Entre com o mesmo e-mail e senha do seu portal de aluno.</p>
       <div id="loginError" class="alert alert-bad hidden"></div>
@@ -831,8 +832,12 @@
       <button class="nav-btn active" type="button">📅 Agenda</button>
       <div class="nav-divider"></div>
       <a class="nav-btn side-study-link" href="./index.html">📘 Exercícios / Homework</a>
+      <a class="nav-btn side-study-link" href="./diario.html">📓 Meu Diário</a>
+      <a class="nav-btn side-study-link" href="./avaliacoes.html">📋 Avaliações</a>
       <a class="nav-btn side-leveling-link" href="./nivelamento.html">📝 Leveling Test</a>
       <div class="nav-divider"></div>
+      <a class="nav-btn side-study-link" href="./vocab.html">🖼️ Vocab. &amp; Pronúncia</a>
+      <a class="nav-btn side-study-link" href="./licoes-vk.html">🧩 Lições VK (A1–B2+)</a>
       <a class="nav-btn side-study-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
       <a class="nav-btn side-study-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
       <a class="nav-btn side-study-link" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
@@ -1134,6 +1139,54 @@
     let reschedForceReqSticky = false;  // true quando o motivo é da aula atual (não do slot destino)
     let isRescheduling = false;
     let lastReschedBanner = null;       // { title, oldTxt, newTxt, emailSent, emailWarning, meetLink }
+    let isDemoMockMode = false;
+
+    function buildDemoMockClasses() {
+      const now = new Date();
+      const picks = [
+        { offsetDays: 2, hour: "19:00", title: "Aula de Inglês (Demo — Conversação & VK)" },
+        { offsetDays: 4, hour: "19:00", title: "Aula de Inglês (Demo — Gramática)" },
+        { offsetDays: 7, hour: "10:00", title: "Aula de Inglês (Demo — Revisão)" }
+      ];
+      return picks.map((pk, idx) => {
+        const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + pk.offsetDays);
+        if (dt.getDay() === 0) dt.setDate(dt.getDate() + 1); // pula domingo
+        const iso = toISO(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+        const [hh, mm] = pk.hour.split(":").map(Number);
+        const startDt = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), hh, mm, 0);
+        return {
+          id: `demo_mock_${idx + 1}`,
+          calendarId: "demo",
+          date: iso,
+          start: pk.hour,
+          end: formatEndTime(hh, 60),
+          startIso: startDt.toISOString(),
+          durationMinutes: 60,
+          title: pk.title,
+          meetLink: "",
+          holidayName: "",
+          isDemoMock: true
+        };
+      }).sort((a, b) => a.startIso.localeCompare(b.startIso));
+    }
+
+    function ensureDemoMockSnapshot() {
+      if (calendarSnap.updatedAt || Object.keys(calendarSnap.recurringBusy || {}).length > 0) return;
+      calendarSnap = {
+        updatedAt: new Date().toISOString(),
+        timezone: "America/Sao_Paulo",
+        busyByDate: {},
+        recurringBusy: {
+          seg: ["09:00", "10:00", "18:00", "20:00"],
+          ter: ["08:00", "14:00", "19:00"],
+          qua: ["10:00", "16:00", "20:00"],
+          qui: ["09:00", "15:00", "19:00"],
+          sex: ["08:00", "11:00", "17:00"],
+          sab: ["10:00", "11:00"]
+        },
+        holidays: []
+      };
+    }
 
     const $ = (id) => document.getElementById(id);
 
@@ -1304,7 +1357,7 @@
 
     function evaluateSlotAutoEligibility(cls, slot) {
       if (!cls || !slot) return { auto: false, reason: "Selecione um horário." };
-      if (!normalizeScriptUrl(APPS_SCRIPT_URL)) {
+      if (!normalizeScriptUrl(APPS_SCRIPT_URL) && !cls.isDemoMock) {
         return { auto: false, reason: "Agenda ao vivo não configurada — será enviado como solicitação." };
       }
       if (!cls.id) {
@@ -1555,7 +1608,7 @@
       const b = lastReschedBanner;
       const meetSafe = safeMeetUrl(b.meetLink);
       const emailTxt = b.emailSent
-        ? "Enviamos confirmação por e-mail para você e para o professor."
+        ? "No modo real, enviamos confirmação por e-mail para você e para o professor (nesta demo, apenas simulação local)."
         : `A agenda já foi atualizada${b.emailWarning ? ", mas houve falha no envio do e-mail automático" : ""}. Se preferir, avise o professor pelo WhatsApp.`;
       const waFallback = (!b.emailSent && waUrl(`Olá! Acabei de remarcar minha aula (${b.title}) automaticamente pelo portal: de ${b.oldTxt} para ${b.newTxt}.`))
         ? `<a class="btn btn-sm btn-ok" href="${waUrl(`Olá! Acabei de remarcar minha aula (${b.title}) automaticamente pelo portal: de ${b.oldTxt} para ${b.newTxt}.`)}" target="_blank" rel="noopener noreferrer">Avisar no WhatsApp</a>`
@@ -1623,7 +1676,8 @@
 
       const scriptUrl = normalizeScriptUrl(APPS_SCRIPT_URL);
       if (!scriptUrl) {
-        $("apiConfigBanner").innerHTML = `<strong>Sincronização ao vivo pendente:</strong> a URL <code>/exec</code> do Google Agenda ainda não foi configurada em <code>agenda.html</code>. Enquanto isso, você pode usar a aba <em>Solicitações</em> abaixo.`;
+        $("apiConfigBanner").className = "alert alert-info";
+        $("apiConfigBanner").innerHTML = `<strong>Modo demonstração simulada:</strong> a integração com o Google Agenda está desativada neste demo (<code>APPS_SCRIPT_URL</code> vazio). As aulas e horários abaixo são <strong>fictícios</strong> e qualquer remarcação é simulada apenas nesta sessão (sem enviar e-mails nem alterar agendas reais).`;
         $("apiConfigBanner").classList.remove("hidden");
       } else {
         $("apiConfigBanner").classList.add("hidden");
@@ -1685,7 +1739,9 @@
 
           const meetBtn = meetHref
             ? `<a class="btn btn-primary btn-sm" href="${esc(meetHref)}" target="_blank" rel="noopener noreferrer">Entrar no Meet ↗</a>`
-            : `<span class="muted-sm">Link do Meet pendente</span>`;
+            : (cls.isDemoMock
+                ? `<button class="btn btn-sm" type="button" data-demo-meet="1" title="Sala fictícia de demonstração">Meet (simulado)</button>`
+                : `<span class="muted-sm">Link do Meet pendente</span>`);
 
           let actionBtn = "";
           if (canMod) {
@@ -1988,6 +2044,49 @@
         return;
       }
 
+      // Caminho 2A: simulação local quando o demo está sem APPS_SCRIPT_URL
+      if (cls.isDemoMock && !normalizeScriptUrl(APPS_SCRIPT_URL)) {
+        const oldDateIso = cls.date;
+        const oldTimeTxt = `${cls.start}–${cls.end}`;
+        const oldTxt = slotLabel(cls);
+        const [ny, nm, nd] = String(slot.date).split("-").map(Number);
+        const [nh, nmin] = String(slot.start).split(":").map(Number);
+        const newStartDt = new Date(ny, nm - 1, nd, nh, nmin, 0);
+        const newEnd = formatEndTime(nh, cls.durationMinutes || 60);
+        cls.date = slot.date;
+        cls.start = slot.start;
+        cls.end = newEnd;
+        cls.startIso = newStartDt.toISOString();
+        upcomingClasses.sort((a, b) => a.startIso.localeCompare(b.startIso));
+        const newTxt = `${formatDateBR(slot.date)} ${slot.start}–${newEnd}`;
+        myLogs.unshift({
+          id: `mock_log_${Date.now()}`,
+          type: "reschedule_once",
+          fromDate: oldDateIso,
+          fromTime: oldTimeTxt,
+          toDate: slot.date,
+          toTime: `${slot.start}–${newEnd}`,
+          within12hRule: true,
+          note: noteText ? `Simulação local (demo) — ${noteText}` : "Simulação local (demo)",
+          createdAt: new Date()
+        });
+        lastReschedBanner = {
+          title: cls.title,
+          oldTxt,
+          newTxt,
+          emailSent: true,
+          emailWarning: "",
+          meetLink: ""
+        };
+        setReschedModalBusy(false);
+        closeReschedModal();
+        renderAgendaView();
+        switchTab("tabClasses");
+        $("reschedSuccessBanner").scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("Remarcação simulada localmente (modo demo)!");
+        return;
+      }
+
       // Caminho 2: remarcação automática imediata via Code.gs (action: "rescheduleClass")
       const url = normalizeScriptUrl(APPS_SCRIPT_URL);
       if (!url) {
@@ -2176,6 +2275,10 @@
         openReschedModal(Number(rBtn.dataset.reschedIdx));
         return;
       }
+      if (e.target.closest("[data-demo-meet]")) {
+        showToast("Modo demo: em produção, este botão abre a sala real do Google Meet da aula.");
+        return;
+      }
       if (e.target.closest("[data-goto-reqs]")) {
         switchTab("tabRequests");
       }
@@ -2198,7 +2301,13 @@
       upcomingClasses = [];
       classesLoadError = "";
       const url = normalizeScriptUrl(APPS_SCRIPT_URL);
-      if (!url) return;
+      if (!url) {
+        isDemoMockMode = true;
+        ensureDemoMockSnapshot();
+        upcomingClasses = buildDemoMockClasses();
+        return;
+      }
+      isDemoMockMode = false;
       try {
         const idToken = await auth.currentUser.getIdToken();
         const res = await fetch(url, {

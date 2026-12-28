@@ -529,7 +529,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="./portal.html">
-      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></span>
       <span>LK English Classes</span>
     </a>
     <div class="topbar-right">
@@ -549,10 +549,11 @@
 
   <main id="viewLogin" class="center-wrap hidden">
     <div class="box-card">
-      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></div>
       <h1>Placement Test</h1>
       <p>Entre com o mesmo e-mail e senha da plataforma para realizar o teste de nivelamento.</p>
       <div id="loginError" class="alert alert-bad hidden"></div>
+      <div id="loginMsg" class="alert alert-ok hidden"></div>
       <form id="loginForm">
         <div class="field">
           <label class="fl" for="loginEmail">E-mail</label>
@@ -566,6 +567,10 @@
       </form>
       <div class="demo-auth-actions">
         <a class="btn" style="width:100%;" href="./portal.html?signup=1">Primeiro acesso? Criar conta de teste</a>
+        <div class="demo-auth-link-row">
+          <button id="btnForgotPw" class="demo-text-btn" type="button">Esqueci minha senha</button>
+          <a href="./portal.html" style="color:var(--muted);text-decoration:none;">Voltar ao Portal →</a>
+        </div>
       </div>
     </div>
   </main>
@@ -603,7 +608,7 @@
     <div id="pausedBannerResult" class="alert alert-warn hidden"></div>
     <div class="card">
       <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:14px;">
-        <span class="brand-badge" style="width:58px; height:58px;"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+        <span class="brand-badge" style="width:58px; height:58px;"><img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></span>
         <div>
           <h1 style="font-size:1.35rem; color:var(--primary); margin:0;">Resultado do Placement Test</h1>
           <p id="resMeta" style="color:var(--muted); font-size:0.85rem; margin:2px 0 0;"></p>
@@ -695,7 +700,8 @@
       getAuth,
       onAuthStateChanged,
       signInWithEmailAndPassword,
-      signOut
+      signOut,
+      sendPasswordResetEmail
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore,
@@ -1375,6 +1381,7 @@ let timerInterval = null;
     $("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       $("loginError").classList.add("hidden");
+      $("loginMsg").classList.add("hidden");
       $("btnLogin").disabled = true;
       try {
         await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
@@ -1383,6 +1390,26 @@ let timerInterval = null;
         $("loginError").classList.remove("hidden");
       } finally {
         $("btnLogin").disabled = false;
+      }
+    });
+
+
+    $("btnForgotPw").addEventListener("click", async () => {
+      const email = $("loginEmail").value.trim();
+      $("loginError").classList.add("hidden");
+      $("loginMsg").classList.add("hidden");
+      if (!email) {
+        $("loginError").textContent = "Digite seu e-mail acima antes de clicar em 'Esqueci minha senha'.";
+        $("loginError").classList.remove("hidden");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        $("loginMsg").textContent = "Se este e-mail estiver cadastrado, enviamos um link de redefinição (confira o Spam).";
+        $("loginMsg").classList.remove("hidden");
+      } catch {
+        $("loginError").textContent = "Não foi possível enviar o link. Verifique o e-mail informado.";
+        $("loginError").classList.remove("hidden");
       }
     });
 

@@ -195,7 +195,7 @@
       margin: 0 auto;
       padding: 28px 20px 64px;
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 252px 1fr;
       gap: 26px;
       align-items: start;
     }
@@ -218,20 +218,21 @@
       background: transparent;
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.92rem;
-      padding: 11px 13px;
+      font-size: 0.87rem;
+      padding: 9px 12px;
       border-radius: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 4px;
+      gap: 8px;
+      margin-bottom: 2px;
       text-decoration: none;
+      white-space: nowrap;
       transition: background 0.15s, color 0.15s;
     }
     .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
     .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
-    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .nav-divider { height: 1px; background: var(--border); margin: 7px 6px; }
     .mobile-menu-toggle { display: none; }
     .sidebar-nav { display: block; }
 
@@ -653,7 +654,7 @@
 
   <header class="topbar">
     <a class="brand" href="./portal.html">
-      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></span>
       <span>LK English Classes</span>
     </a>
     <div class="topbar-right">
@@ -676,7 +677,7 @@
   <!-- Login -->
   <main id="viewLogin" class="auth-wrap hidden">
     <div class="auth-card">
-      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></div>
       <h1>Área Financeira</h1>
       <p>Entre com o mesmo e-mail e senha do seu portal de aluno.</p>
       <div id="loginError" class="alert alert-bad hidden"></div>
@@ -726,11 +727,15 @@
       <a class="nav-btn" href="./portal.html">📊 Painel de Controle</a>
       <a class="nav-btn" href="./portal.html?nav=account">👤 Minha Conta</a>
       <button class="nav-btn active" type="button">💰 Financeiro</button>
-      <a class="nav-btn" href="./agenda.html">📅 Agenda</a>
+      <a class="nav-btn side-study-link" href="./agenda.html">📅 Agenda</a>
       <div class="nav-divider"></div>
       <a class="nav-btn side-study-link" href="./index.html">📘 Exercícios / Homework</a>
+      <a class="nav-btn side-study-link" href="./diario.html">📓 Meu Diário</a>
+      <a class="nav-btn side-study-link" href="./avaliacoes.html">📋 Avaliações</a>
       <a class="nav-btn side-leveling-link" href="./nivelamento.html">📝 Leveling Test</a>
       <div class="nav-divider"></div>
+      <a class="nav-btn side-study-link" href="./vocab.html">🖼️ Vocab. &amp; Pronúncia</a>
+      <a class="nav-btn side-study-link" href="./licoes-vk.html">🧩 Lições VK (A1–B2+)</a>
       <a class="nav-btn side-study-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
       <a class="nav-btn side-study-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
       <a class="nav-btn side-study-link" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
