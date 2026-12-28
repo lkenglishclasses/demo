@@ -714,11 +714,9 @@
       <a class="nav-btn" href="./nivelamento-professor.html">📝 Leveling Tests</a>
       <a class="nav-btn" href="./avaliacoes-professor.html">📋 Avaliações A/B/C</a>
       <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
-      <a class="nav-btn" href="./vocab.html">🖼️ Vocab. &amp; Pronúncia</a>
       <a class="nav-btn" href="./licoes-vk.html?painel=professor">🧩 Lições VK (A1–B2+)</a>
       <div class="nav-divider"></div>
       <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
-      <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
       </div>
     </aside>
 
@@ -912,6 +910,7 @@
                 <div class="check-group" style="padding-top:8px;">
                   <label class="check-item"><input type="radio" name="crPlan" value="6 meses" /> 6 meses</label>
                   <label class="check-item"><input type="radio" name="crPlan" value="12 meses" checked /> 12 meses</label>
+                  <label class="check-item"><input type="radio" name="crPlan" value="Pacote avulso" /> Pacote avulso</label>
                 </div>
               </div>
               <div class="field">
@@ -1134,6 +1133,7 @@
             <div class="check-group" style="padding-top:8px;">
               <label class="check-item"><input type="radio" name="edPlan" value="6 meses" /> 6 meses</label>
               <label class="check-item"><input type="radio" name="edPlan" value="12 meses" /> 12 meses</label>
+              <label class="check-item"><input type="radio" name="edPlan" value="Pacote avulso" /> Pacote avulso</label>
             </div>
           </div>
           <div class="field">
@@ -1978,6 +1978,7 @@
     function parsePlan(val) {
       const s = normPlain(val);
       if (!s) return "";
+      if (s.includes("pacote") || s.includes("avuls")) return "Pacote avulso";
       if (s.includes("6")) return "6 meses";
       if (s.includes("12") || s.includes("anual")) return "12 meses";
       return cleanCell(val);
