@@ -125,6 +125,7 @@
     .btn-meet { background: #0f766e; border-color: #0f766e; color: #fff; }
     .btn-meet:hover:not(:disabled) { background: #0d5e58; }
     .btn-sm { padding: 6px 12px; font-size: 0.81rem; border-radius: 10px; }
+    .btn-xs { padding: 4px 8px; font-size: 0.74rem; border-radius: 8px; }
     .btn-icon { padding: 6px 10px; font-size: 0.85rem; }
 
     /* Badges & Alerts */
@@ -143,10 +144,7 @@
     .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
     .badge-info { background: var(--info-bg); color: var(--info-text); }
     .badge-neutral { background: var(--surface-alt); color: var(--muted); }
-    .badge-live {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
+    .badge-live { background: #fee2e2; color: #b91c1c; }
     .badge-live::before {
       content: "";
       width: 7px;
@@ -175,7 +173,7 @@
 
     /* Shell & Sidebar */
     .shell {
-      max-width: 1540px;
+      max-width: 1580px;
       margin: 0 auto;
       padding: 18px 20px 56px;
       display: grid;
@@ -183,12 +181,8 @@
       gap: 18px;
       align-items: start;
     }
-    .shell.sidebar-collapsed {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .shell.sidebar-collapsed > .sidebar {
-      display: none !important;
-    }
+    .shell.sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .shell.sidebar-collapsed > .sidebar { display: none !important; }
     .sidebar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -346,10 +340,10 @@
       letter-spacing: 0.03em;
     }
 
-    /* Main 2-column classroom grid: Stage + Video Rail */
+    /* Main 2-column classroom grid */
     .classroom-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 328px;
+      grid-template-columns: minmax(0, 1fr) 356px;
       gap: 16px;
       align-items: start;
     }
@@ -373,12 +367,7 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .stage-toolbar-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .stage-toolbar-group { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
     .deck-select {
       max-width: 310px;
       padding: 6px 10px;
@@ -398,11 +387,7 @@
       border-radius: 999px;
       white-space: nowrap;
     }
-    .stage-body {
-      padding: 22px 24px;
-      min-height: 410px;
-      background: #fff;
-    }
+    .stage-body { padding: 22px 24px; min-height: 410px; background: #fff; }
 
     /* Slide styling */
     .slide-head {
@@ -427,17 +412,8 @@
       display: inline-block;
       margin-bottom: 6px;
     }
-    .slide-title {
-      font-size: 1.42rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.25;
-    }
-    .slide-sub {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .slide-title { font-size: 1.42rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
+    .slide-sub { font-size: 0.92rem; color: var(--muted); margin-top: 4px; }
     .slide-context {
       background: #f6f9ff;
       border: 1px solid #d9e5fa;
@@ -457,13 +433,7 @@
       color: var(--primary);
       margin: 14px 0 8px;
     }
-    .slide-q-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .slide-q-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
     .slide-q-item {
       display: flex;
       align-items: flex-start;
@@ -489,40 +459,12 @@
       flex-shrink: 0;
       margin-top: 1px;
     }
-    .expr-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 10px;
-      margin-top: 6px;
-    }
-    .expr-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .expr-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .expr-en {
-      font-weight: 800;
-      font-size: 0.93rem;
-      color: var(--primary);
-    }
-    .expr-pt {
-      font-size: 0.81rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .expr-ex {
-      font-size: 0.82rem;
-      color: #334155;
-      font-style: italic;
-      margin-top: 4px;
-    }
+    .expr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 6px; }
+    .expr-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; }
+    .expr-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .expr-en { font-weight: 800; font-size: 0.93rem; color: var(--primary); }
+    .expr-pt { font-size: 0.81rem; color: var(--muted); margin-top: 2px; }
+    .expr-ex { font-size: 0.82rem; color: #334155; font-style: italic; margin-top: 4px; }
     .speak-btn {
       background: #edf2fb;
       border: 1px solid #c9daf6;
@@ -535,26 +477,9 @@
       flex-shrink: 0;
     }
     .speak-btn:hover { background: #dce7fa; }
-    .contrast-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 0.89rem;
-    }
-    .contrast-table th, .contrast-table td {
-      border: 1px solid var(--border);
-      padding: 9px 11px;
-      text-align: left;
-      vertical-align: top;
-    }
-    .contrast-table th {
-      background: #f1f5f9;
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
+    .contrast-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.89rem; }
+    .contrast-table th, .contrast-table td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    .contrast-table th { background: #f1f5f9; color: var(--primary); font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
     .avoid-txt { color: #991b1b; }
     .prefer-txt { color: #14532d; font-weight: 700; }
 
@@ -625,7 +550,7 @@
       color: #111827;
     }
 
-    /* Video Rail */
+    /* Video Rail — Multi-device WebRTC Mesh */
     .video-rail {
       position: sticky;
       top: 84px;
@@ -637,33 +562,28 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
+      padding: 13px;
       box-shadow: var(--shadow);
     }
-    .video-grid-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 10px 0;
-    }
+    .video-grid-stack { display: flex; flex-direction: column; gap: 9px; margin: 10px 0; }
+    .remote-videos-grid { display: flex; flex-direction: column; gap: 9px; }
     .video-tile {
       position: relative;
       background: #0f172a;
       border-radius: 14px;
       overflow: hidden;
       aspect-ratio: 16 / 10;
-      border: 1px solid #1e293b;
+      border: 2px solid #1e293b;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: border-color 0.2s;
     }
-    .video-tile video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .video-tile.is-local video { transform: scaleX(-1); }
+    .video-tile.is-connected { border-color: #16a34a; }
+    .video-tile.is-audio-card { aspect-ratio: 16 / 6.5; border-color: #334155; }
+    .video-tile.is-audio-card.is-connected { border-color: #22c55e; }
+    .video-tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-tile.is-local.is-mirrored video { transform: scaleX(-1); }
     .video-placeholder {
       position: absolute;
       inset: 0;
@@ -671,58 +591,180 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      color: #cbd5e1;
-      font-size: 0.8rem;
+      gap: 5px;
+      color: #e2e8f0;
+      font-size: 0.78rem;
       text-align: center;
-      padding: 12px;
+      padding: 10px;
       background: linear-gradient(145deg, #0f1d38 0%, #192f57 100%);
     }
     .video-avatar {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: 1.12rem;
     }
     .video-label {
       position: absolute;
       left: 8px;
       bottom: 8px;
-      background: rgba(15, 23, 42, 0.72);
+      right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .video-pill {
+      background: rgba(15, 23, 42, 0.78);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
       backdrop-filter: blur(4px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 72%;
     }
-    .call-controls {
+    .video-pill.mode-pill {
+      background: rgba(20, 44, 92, 0.88);
+      max-width: none;
+      flex-shrink: 0;
+    }
+    .video-pill.warn-pill { background: rgba(180, 83, 9, 0.9); }
+
+    /* Mode Selector */
+    .mode-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin: 8px 0;
+    }
+    .mode-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-      margin-top: 8px;
+      gap: 6px;
+      margin-top: 6px;
     }
+    .mode-opt {
+      border: 1.5px solid #d2d9e5;
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.14s;
+      text-align: center;
+    }
+    .mode-opt:hover { border-color: #94a3b8; background: #f1f5f9; }
+    .mode-opt.active {
+      border-color: var(--primary);
+      background: var(--info-bg);
+      color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(20, 44, 92, 0.12);
+    }
+    .mode-desc {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.38;
+    }
+
+    .call-controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 8px; }
     .call-controls .span-2 { grid-column: 1 / -1; }
     .incoming-call-box {
       background: #fff6dc;
       border: 1.5px solid #e6c665;
       border-radius: 12px;
       padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 0.83rem;
+      margin: 8px 0;
+      font-size: 0.81rem;
       color: #543700;
     }
-    .incoming-call-actions {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
+    .camera-only-banner {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #312e81;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      line-height: 1.35;
+      margin-bottom: 8px;
     }
-    .incoming-call-actions .btn { flex: 1; }
+
+    /* Authorized Emails Panel */
+    .email-chip-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .email-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #edf2fb;
+      border: 1px solid #c9daf6;
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+    .email-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 210px; }
+    .email-chip button {
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 0.92rem;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    .email-chip button:hover { color: #b91c1c; }
+    .email-suggest-btn {
+      background: #fff;
+      border: 1px dashed #94a3b8;
+      color: var(--primary);
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .email-suggest-btn:hover { background: var(--info-bg); border-style: solid; }
+
+    /* Live participants list */
+    .peer-roster {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .peer-roster-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.74rem;
+      padding: 4px 7px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
 
     /* Live Vocab Board */
     .vocab-add-row {
@@ -732,33 +774,10 @@
       margin-bottom: 12px;
       align-items: end;
     }
-    .vocab-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 9px;
-    }
-    .vocab-chip-card {
-      background: #fafbfd;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      position: relative;
-    }
-    .vocab-chip-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .vocab-del {
-      background: transparent;
-      border: none;
-      color: #94a3b8;
-      cursor: pointer;
-      font-size: 1rem;
-      line-height: 1;
-      padding: 0 3px;
-    }
+    .vocab-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 9px; }
+    .vocab-chip-card { background: #fafbfd; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; position: relative; }
+    .vocab-chip-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .vocab-del { background: transparent; border: none; color: #94a3b8; cursor: pointer; font-size: 1rem; line-height: 1; padding: 0 3px; }
     .vocab-del:hover { color: #b91c1c; }
 
     /* Modals & Toast */
@@ -783,13 +802,7 @@
       padding: 22px;
       box-shadow: 0 20px 60px rgba(15, 25, 45, 0.25);
     }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .toast {
       position: fixed;
       bottom: 20px;
@@ -807,32 +820,21 @@
       text-align: center;
     }
 
-    details.turn-box {
-      border-top: 1px solid var(--border);
-      margin-top: 10px;
-      padding-top: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    details.turn-box { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 8px; font-size: 0.78rem; color: var(--muted); }
     details.turn-box summary { cursor: pointer; font-weight: 700; color: var(--primary); }
 
     /* Responsive */
     @media (max-width: 1180px) {
       .classroom-grid { grid-template-columns: 1fr; }
       .video-rail { position: static; order: -1; }
-      .video-grid-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .remote-videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
     }
     @media (max-width: 900px) {
       .shell { grid-template-columns: 1fr; padding: 14px 12px 48px; }
       .sidebar { position: static; padding: 8px 10px; }
       .mobile-menu-toggle { display: flex; }
       .sidebar-nav { display: none; }
-      .sidebar.is-open .sidebar-nav {
-        display: flex;
-        margin-top: 8px;
-        padding-top: 8px;
-        border-top: 1px solid var(--border);
-      }
+      .sidebar.is-open .sidebar-nav { display: flex; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
       #btnToggleDesktopSidebar { display: none !important; }
       .vocab-add-row { grid-template-columns: 1fr 1fr; }
       .vocab-add-row button { grid-column: 1 / -1; }
@@ -844,7 +846,6 @@
       .brand { font-size: 0.92rem; }
       .brand-badge { width: 36px; height: 36px; }
       .user-chip { display: none; }
-      .video-grid-stack { grid-template-columns: 1fr; }
       .vocab-add-row { grid-template-columns: 1fr; }
       .room-student-sel { max-width: 100%; width: 100%; }
     }
@@ -890,35 +891,10 @@
       gap: 8px;
       text-align: center;
     }
-    .demo-auth-link-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.83rem;
-      margin-top: 4px;
-    }
-    .demo-text-btn {
-      background: none;
-      border: none;
-      color: var(--primary, #142c5c);
-      font-weight: 600;
-      font-size: 0.83rem;
-      cursor: pointer;
-      padding: 0;
-      font-family: inherit;
-    }
+    .demo-auth-link-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.83rem; margin-top: 4px; }
+    .demo-text-btn { background: none; border: none; color: var(--primary, #142c5c); font-weight: 600; font-size: 0.83rem; cursor: pointer; padding: 0; font-family: inherit; }
     .demo-text-btn:hover { text-decoration: underline; }
-    .demo-lock-note {
-      background: #f5f7fb;
-      border: 1px solid #d9e0ec;
-      color: #4b5870;
-      border-radius: 12px;
-      padding: 9px 13px;
-      font-size: 0.83rem;
-      margin-bottom: 12px;
-    }
+    .demo-lock-note { background: #f5f7fb; border: 1px solid #d9e0ec; color: #4b5870; border-radius: 12px; padding: 9px 13px; font-size: 0.83rem; margin-bottom: 12px; }
 
     /* === LOGIN COM GOOGLE (DEMO) === */
     .demo-google-divider {
@@ -932,13 +908,7 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    .demo-google-divider::before,
-    .demo-google-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border, #e5e8ef);
-    }
+    .demo-google-divider::before, .demo-google-divider::after { content: ""; flex: 1; height: 1px; background: var(--border, #e5e8ef); }
     .btn-google-login {
       width: 100%;
       display: inline-flex;
@@ -957,16 +927,11 @@
       transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
-    .btn-google-login:hover {
-      background: #f8fafc !important;
-      border-color: #9aa7bc !important;
-    }
+    .btn-google-login:hover { background: #f8fafc !important; border-color: #9aa7bc !important; }
     .btn-google-login:disabled { opacity: 0.65; cursor: wait; }
     .btn-google-login svg { flex-shrink: 0; }
 
-    @media (max-width: 640px) {
-      .demo-test-banner { font-size: 0.78rem; padding: 7px 12px; }
-    }
+    @media (max-width: 640px) { .demo-test-banner { font-size: 0.78rem; padding: 7px 12px; } }
     @media print {
       .demo-test-banner, .demo-lock-note, .btn-mode-switch, .video-rail, .stage-toolbar, .slide-dots, .room-topbar { display: none !important; }
       .shell, .classroom-grid { display: block !important; }
@@ -1002,7 +967,7 @@
     <div class="auth-card">
       <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></div>
       <h2 id="loginHeading" data-base-title="Sala de Aula ao Vivo (Demo)" style="color:var(--primary); text-align:center; margin-bottom:6px;">Sala de Aula ao Vivo (Demo)</h2>
-      <p style="color:var(--muted); font-size:0.89rem; text-align:center; margin-bottom:16px;">Vídeo 1-a-1 direto na plataforma (WebRTC) com material e vocabulário sincronizados — sem precisar compartilhar tela.</p>
+      <p style="color:var(--muted); font-size:0.89rem; text-align:center; margin-bottom:16px;">Vídeo e áudio multi-dispositivo (PC, celular como webcam ou observador) com material e vocabulário sincronizados — sem compartilhar tela.</p>
       <div id="loginError" class="alert alert-bad hidden"></div>
       <div id="loginMsg" class="demo-lock-note hidden" style="background:#e7f6ec;border-color:#b4e2c6;color:#136c38;"></div>
       <form id="loginForm">
@@ -1109,8 +1074,9 @@
 
     <!-- Main Workspace -->
     <section style="min-width:0;">
-      <div id="demoLockNote" class="demo-lock-note hidden"><strong>Modo visitante:</strong> você pode explorar todos os blocos de conversação, testar áudio de pronúncia e visualizar sua própria câmera localmente. Chamar alunos, sincronizar salas globais e salvar no Diário ficam restritos ao login <strong>Admin Demo</strong> (<code>teacher@lkenglishclasses.com.br</code>).</div>
+      <div id="demoLockNote" class="demo-lock-note hidden"><strong>Modo visitante:</strong> você pode explorar os slides, testar áudio de pronúncia e visualizar sua própria câmera localmente. Abrir salas, autorizar Gmails, conectar com alunos e salvar no Diário ficam restritos ao login <strong>Admin Demo</strong> (<code>teacher@lkenglishclasses.com.br</code>).</div>
       <div id="rulesWarnBanner" class="alert alert-warn hidden"></div>
+      <div id="guestAccessBanner" class="alert alert-bad hidden"></div>
 
       <!-- Classroom Top Control Strip -->
       <div class="room-topbar">
@@ -1118,10 +1084,11 @@
           <div id="teacherRoomPickerWrap" class="hidden" style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <label class="fl" for="selStudentRoom" style="margin:0; white-space:nowrap;">Aluno / Sala:</label>
             <select id="selStudentRoom" class="room-student-sel"></select>
-            <button id="btnCopyRoomLink" class="btn btn-sm" type="button" title="Copiar link da sala para enviar ao aluno">Copiar link</button>
+            <button id="btnCopyRoomLink" class="btn btn-sm" type="button" title="Copiar link direto desta sala (funciona no PC, no celular e p/ Gmails autorizados)">Copiar link</button>
           </div>
           <div id="studentRoomBadgeWrap" class="hidden" style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <strong style="color:var(--primary); font-size:0.93rem;">Sua sala ao vivo</strong>
+            <strong id="stuRoomHeading" style="color:var(--primary); font-size:0.93rem;">Sua sala ao vivo</strong>
+            <select id="selGuestRooms" class="room-student-sel hidden" style="min-width:180px; padding:5px 8px; font-size:0.8rem;" aria-label="Escolher sala"></select>
             <span id="stuSyncStateBadge" class="badge badge-info">Aguardando professor</span>
             <button id="btnStudentResumeLive" class="btn btn-sm hidden" type="button">Voltar ao vivo</button>
           </div>
@@ -1225,7 +1192,7 @@
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
               <div>
                 <h2>Quadro de Vocabulário ao Vivo</h2>
-                <p class="muted-sm">Palavras e <em>collocations</em> adicionadas aqui aparecem na tela do aluno na hora — e podem ir direto para o Diário ao final.</p>
+                <p class="muted-sm">Palavras e <em>collocations</em> adicionadas aqui aparecem na tela de todos os dispositivos da sala na hora — e vão direto para o Diário ao final.</p>
               </div>
               <span id="vocabCountBadge" class="badge badge-neutral">0 itens</span>
             </div>
@@ -1252,60 +1219,111 @@
           </div>
         </div>
 
-        <!-- RIGHT: VIDEO RAIL (WEBRTC 1-a-1 + MEET FALLBACK) -->
-        <aside class="video-rail" aria-label="Vídeo e controles da chamada">
+        <!-- RIGHT: VIDEO RAIL (WEBRTC MULTI-DISPOSITIVO + MEET FALLBACK) -->
+        <aside class="video-rail" aria-label="Vídeo, participantes e controles da chamada">
           <div class="video-panel">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <strong style="font-size:0.9rem; color:var(--primary);">Câmeras (WebRTC 1-a-1)</strong>
+              <strong style="font-size:0.9rem; color:var(--primary);">Câmeras &amp; Áudio (Multi-aparelho)</strong>
               <span id="callStatusBadge" class="badge badge-neutral">Pronto</span>
             </div>
 
-            <!-- Incoming call alert (Student) -->
-            <div id="incomingCallBox" class="incoming-call-box hidden" style="margin-top:8px;">
-              <strong>📞 Chamada de vídeo recebida!</strong>
-              <div class="muted-sm" style="color:#6b4700; margin-top:2px;">O professor iniciou o vídeo nesta sala.</div>
-              <div class="incoming-call-actions">
-                <button id="btnAnswerVideo" class="btn btn-ok btn-sm" type="button">Atender vídeo</button>
-                <button id="btnAnswerAudio" class="btn btn-sm" type="button">Só áudio</button>
-              </div>
+            <!-- Incoming / active call banner for student & guests -->
+            <div id="roomCallActiveBanner" class="incoming-call-box hidden">
+              <strong>📢 Chamada aberta pelo professor!</strong>
+              <div style="margin-top:2px;">Escolha abaixo como conectar <strong>neste aparelho</strong> e clique em <strong>Entrar na chamada</strong>.</div>
             </div>
 
+            <!-- Camera-only warning banner (prevents echo) -->
+            <div id="cameraOnlyBanner" class="camera-only-banner hidden">
+              <strong>📷 Modo Webcam ativo neste aparelho:</strong> enviando apenas imagem da câmera. Microfone e som ficam <strong>desligados</strong> para não dar eco com o computador. Mantenha esta tela acesa durante a aula.
+            </div>
+
+            <!-- Autoplay audio unlock safety button -->
+            <button id="btnUnlockAudio" class="btn btn-warn btn-sm hidden" type="button" style="width:100%; margin-bottom:8px;">
+              🔊 Ativar áudio dos participantes
+            </button>
+
+            <!-- Video tiles -->
             <div class="video-grid-stack">
-              <!-- Remote Video -->
-              <div class="video-tile">
-                <video id="remoteVideo" autoplay playsinline></video>
-                <div id="remotePlaceholder" class="video-placeholder">
-                  <div class="video-avatar">👤</div>
-                  <span id="remotePlaceholderTxt">Aguardando outra câmera...</span>
+              <div id="remoteVideosGrid" class="remote-videos-grid">
+                <div id="remoteEmptyTile" class="video-tile is-audio-card">
+                  <div class="video-placeholder">
+                    <div class="video-avatar">👥</div>
+                    <span id="remoteEmptyTxt">Nenhum outro dispositivo na chamada ainda.</span>
+                  </div>
                 </div>
-                <span id="remoteVideoLabel" class="video-label">Participante</span>
               </div>
 
-              <!-- Local Video -->
-              <div class="video-tile is-local">
+              <!-- Local preview / camera tile -->
+              <div id="localVideoTile" class="video-tile is-local is-mirrored">
                 <video id="localVideo" autoplay playsinline muted></video>
                 <div id="localPlaceholder" class="video-placeholder">
                   <div class="video-avatar">🎥</div>
-                  <span>Sua câmera está desligada</span>
+                  <span id="localPlaceholderTxt">Sua câmera está desligada</span>
                 </div>
-                <span class="video-label">Você</span>
+                <div class="video-label">
+                  <span id="localTileNamePill" class="video-pill">Você</span>
+                  <span id="localTileModePill" class="video-pill mode-pill hidden"></span>
+                </div>
               </div>
             </div>
 
-            <div id="rtcFallbackAlert" class="alert alert-warn hidden" style="font-size:0.78rem; padding:8px 10px; margin-bottom:8px;"></div>
+            <!-- Join Mode & Device Name (shown when NOT inside a call) -->
+            <div id="preJoinControlsBox" class="mode-box">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
+                <label class="fl" for="inpDeviceLabel" style="margin:0; font-size:0.74rem;">Nome neste aparelho:</label>
+                <span class="muted-sm" style="font-size:0.69rem;">Ex.: Guilherme (Celular)</span>
+              </div>
+              <input id="inpDeviceLabel" class="input" type="text" maxlength="48" style="padding:6px 9px; font-size:0.8rem; margin-bottom:8px;" placeholder="Ex.: Prof. Demo / Nome (PC)" />
 
+              <div class="fl" style="margin-bottom:2px; font-size:0.74rem;">Como entrar neste aparelho?</div>
+              <div class="mode-grid" id="modePickerGrid">
+                <button type="button" class="mode-opt active" data-call-mode="video_audio">📹 Vídeo + áudio</button>
+                <button type="button" class="mode-opt" data-call-mode="audio_only">🎙️ Só áudio</button>
+                <button type="button" class="mode-opt" data-call-mode="camera_only">📷 Só câmera</button>
+                <button type="button" class="mode-opt" data-call-mode="observer">👁️ Observador</button>
+              </div>
+              <div id="modeDescTxt" class="mode-desc">Envia câmera e microfone normalmente e recebe vídeo e áudio dos demais participantes.</div>
+            </div>
+
+            <div id="rtcFallbackAlert" class="alert alert-warn hidden" style="font-size:0.77rem; padding:8px 10px; margin:8px 0;"></div>
+
+            <!-- Primary Call Action Buttons -->
             <div class="call-controls">
-              <button id="btnStartCall" class="btn btn-ok btn-sm span-2 hidden" type="button">📹 Iniciar chamada WebRTC</button>
+              <button id="btnJoinCall" class="btn btn-ok btn-sm span-2" type="button">📹 Entrar na chamada</button>
               <button id="btnPreviewCam" class="btn btn-sm span-2" type="button">🎥 Testar minha câmera</button>
-              <button id="btnToggleMic" class="btn btn-sm" type="button" disabled>🎙️ Mic ligado</button>
-              <button id="btnToggleCam" class="btn btn-sm" type="button" disabled>📷 Câm. ligada</button>
-              <button id="btnHangUp" class="btn btn-danger btn-sm span-2 hidden" type="button">Encerrar chamada</button>
+              <button id="btnToggleMic" class="btn btn-sm hidden" type="button" disabled>🎙️ Mic ligado</button>
+              <button id="btnToggleCam" class="btn btn-sm hidden" type="button" disabled>📷 Câm. ligada</button>
+              <button id="btnFlipCam" class="btn btn-sm span-2 hidden" type="button">🔄 Inverter câmera (frente/trás)</button>
+              <button id="btnLeaveCall" class="btn btn-danger btn-sm span-2 hidden" type="button">Sair da chamada</button>
+              <button id="btnEndRoomAll" class="btn btn-sm span-2 hidden" type="button" style="border-color:#fca5a5; color:#991b1b;">Encerrar chamada p/ todos</button>
               <a id="btnMeetFallback" class="btn btn-meet btn-sm span-2 hidden" href="#" target="_blank" rel="noopener noreferrer">↗ Abrir Google Meet (reserva)</a>
+            </div>
+
+            <!-- Active Participants Roster -->
+            <div id="peerRosterWrap" class="peer-roster hidden">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+                <span class="fl" style="margin:0; font-size:0.72rem;">Conectados agora</span>
+                <span id="peerCountBadge" class="badge badge-neutral" style="font-size:0.68rem;">0</span>
+              </div>
+              <div id="peerRosterList" style="display:flex; flex-direction:column; gap:4px;"></div>
+            </div>
+
+            <!-- Teacher: Authorized Emails (2nd Gmail / Parent / Observer) -->
+            <div id="teacherAllowedEmailsWrap" class="hidden" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+              <label class="fl" for="inpAllowedEmail" style="font-size:0.74rem; margin-bottom:4px;">Outros Gmails autorizados nesta sala</label>
+              <div style="display:flex; gap:6px;">
+                <input id="inpAllowedEmail" class="input" type="email" style="padding:6px 9px; font-size:0.78rem;" placeholder="ex.: responsavel@gmail.com" />
+                <button id="btnAddAllowedEmail" class="btn btn-sm" type="button" style="padding:6px 10px;">+</button>
+              </div>
+              <div id="suggestedSecondaryWrap" class="hidden" style="margin-top:5px;"></div>
+              <div id="allowedEmailsList" class="email-chip-list"></div>
+              <p class="muted-sm" style="font-size:0.7rem; margin-top:4px;">Permite que outro Gmail (ex.: PC + celular ou pai/mãe) entre pelo mesmo link da sala.</p>
             </div>
 
             <!-- Teacher Meet URL & TURN Config -->
             <div id="teacherMeetCfgWrap" class="hidden" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
-              <label class="fl" for="inpMeetUrl" style="font-size:0.75rem;">Link do Google Meet (reserva)</label>
+              <label class="fl" for="inpMeetUrl" style="font-size:0.74rem;">Link do Google Meet (reserva)</label>
               <div style="display:flex; gap:6px;">
                 <input id="inpMeetUrl" class="input" type="url" style="padding:6px 9px; font-size:0.78rem;" placeholder="https://meet.google.com/..." />
                 <button id="btnSaveMeetUrl" class="btn btn-sm" type="button" style="padding:6px 10px;">Salvar</button>
@@ -1315,7 +1333,7 @@
               <details class="turn-box">
                 <summary>⚙️ Servidor TURN (opcional p/ VPN/firewall)</summary>
                 <div style="margin-top:8px;">
-                  <p style="font-size:0.72rem; margin-bottom:6px;">O padrão usa STUN público do Google (funciona na maioria das redes). Se algum aluno estiver em rede corporativa restrita, informe um TURN próprio (salvo só neste navegador):</p>
+                  <p style="font-size:0.72rem; margin-bottom:6px;">O padrão usa STUN público do Google. Para redes corporativas restritas, informe um servidor TURN próprio (salvo só neste navegador):</p>
                   <input id="inpTurnUrl" class="input" type="text" style="padding:5px 8px; font-size:0.75rem; margin-bottom:5px;" placeholder="turn:seu-servidor:3478" />
                   <input id="inpTurnUser" class="input" type="text" style="padding:5px 8px; font-size:0.75rem; margin-bottom:5px;" placeholder="Usuário TURN" />
                   <input id="inpTurnPass" class="input" type="password" style="padding:5px 8px; font-size:0.75rem; margin-bottom:6px;" placeholder="Credencial / senha TURN" />
@@ -1328,10 +1346,10 @@
             </div>
           </div>
 
-          <!-- Helpful Status Note -->
-          <div class="card" style="padding:12px 14px; margin-bottom:0; font-size:0.79rem; color:var(--muted);">
-            <strong style="color:var(--primary); display:block; margin-bottom:3px;">Como funciona (Opção A)</strong>
-            As câmeras conectam direto entre você e o aluno (P2P via WebRTC + sinalização no Firestore). Se alguma rede corporativa bloquear o vídeo, use o botão <strong>Abrir Google Meet (reserva)</strong> e siga apresentando os slides aqui sem compartilhar tela.
+          <!-- Helpful Guide Card -->
+          <div class="card" style="padding:12px 14px; margin-bottom:0; font-size:0.77rem; color:var(--muted); line-height:1.45;">
+            <strong style="color:var(--primary); display:block; margin-bottom:3px;">Dica: PC sem webcam + Celular</strong>
+            No computador, entre como <strong>Só áudio</strong> para falar e ver os slides. No celular, abra o mesmo link e entre como <strong>Só câmera</strong> — o som e o microfone ficam desligados no celular para zero eco. Funciona muito bem até 3–4 dispositivos na sala.
           </div>
         </aside>
       </div>
@@ -1412,6 +1430,8 @@
       setDoc,
       deleteDoc,
       onSnapshot,
+      query,
+      where,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -1446,12 +1466,16 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add("hidden"), 3400);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3600);
     }
 
     function safeHttpsUrl(url) {
       const s = String(url || "").trim();
       return /^https:\/\/[^\s"'<>]+$/i.test(s) ? s : "";
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim().toLowerCase());
     }
 
     function todayISO() {
@@ -1901,9 +1925,11 @@
     let studentsList = [];
     let studentsMap = {};
     let calendarPrivateSnap = null;
-    let activeStudentUid = "";
+    let activeRoomUid = "";           // studentUid da sala atual (professor escolhe; aluno = próprio ou sala compartilhada)
+    let guestRoomsList = [];          // salas onde o e-mail logado está em allowedEmails
     let currentSessionData = null;
     let studentLocalPreview = false;
+    let currentAllowedEmails = [];
 
     // Presentation local state
     let activeDeckId = "exec-meetings";
@@ -1924,22 +1950,52 @@
 
     // Firestore listeners
     let unsubSession = null;
-    let unsubOfferCands = null;
-    let unsubAnswerCands = null;
+    let unsubPeers = null;
+    let unsubSignals = null;
 
-    // WebRTC state
-    let pc = null;
+    // Multi-device WebRTC Mesh state
+    const myPeerId = `p_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+    const MODE_META = {
+      video_audio: {
+        short: "📹 Vídeo + áudio",
+        icon: "📹",
+        desc: "Envia câmera e microfone normalmente e recebe vídeo e áudio dos demais participantes."
+      },
+      audio_only: {
+        short: "🎙️ Só áudio",
+        icon: "🎙️",
+        desc: "Ideal para computador sem webcam: envia só o microfone e continua vendo e ouvindo a sala."
+      },
+      camera_only: {
+        short: "📷 Só câmera",
+        icon: "📷",
+        desc: "Ideal para usar o celular como webcam: envia só a imagem da câmera, com microfone e som DESLIGADOS (zero eco com o PC)."
+      },
+      observer: {
+        short: "👁️ Observador",
+        icon: "👁️",
+        desc: "Apenas assiste e ouve a aula, sem enviar câmera nem microfone."
+      }
+    };
+    const TURN_LS_KEY = "lk_demo_sala_turn_v1";
+    const DEVNAME_LS_KEY = "lk_demo_sala_devname_v1";
+    const PEER_STALE_MS = 55000;
+    const PEER_DELETE_STALE_MS = 95000;
+
+    let selectedCallMode = "video_audio";
+    let activeCallMode = "video_audio";
+    let inCall = false;
     let localStream = null;
-    let remoteStream = null;
-    let activeCallId = "";
-    let answeredCallId = "";
-    let pendingIceCandidates = [];
-    let isHandlingOffer = false;
-    let checkingTimeout = null;
+    let localFacingMode = "user";
     let micEnabled = true;
     let camEnabled = true;
+    let wakeLockSentinel = null;
+    let heartbeatTimer = null;
 
-    const TURN_LS_KEY = "lk_demo_sala_turn_v1";
+    // Map<remotePeerId, { pc, stream, meta, iceQueue, iceTimeout, tileEl, videoEl, placeholderEl, statusEl, state }>
+    const peerConns = new Map();
+    const remoteRoster = new Map(); // Map<peerId, peerDocData>
+    const processedSignalIds = new Set();
 
     // =========================================================================
     // SPEECH SYNTHESIS (Pronúncia clicável)
@@ -1959,6 +2015,28 @@
     }
 
     // =========================================================================
+    // WAKE LOCK (Mantém a tela do celular acesa no modo Só câmera)
+    // =========================================================================
+    async function acquireWakeLock() {
+      if (!("wakeLock" in navigator) || wakeLockSentinel) return;
+      try {
+        wakeLockSentinel = await navigator.wakeLock.request("screen");
+        wakeLockSentinel.addEventListener("release", () => { wakeLockSentinel = null; });
+      } catch {}
+    }
+    async function releaseWakeLock() {
+      if (wakeLockSentinel) {
+        try { await wakeLockSentinel.release(); } catch {}
+        wakeLockSentinel = null;
+      }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && inCall && activeCallMode === "camera_only") {
+        acquireWakeLock();
+      }
+    });
+
+    // =========================================================================
     // PDF.js LOADER & RENDERER (Lazy-loaded only when needed)
     // =========================================================================
     function loadPdfJs() {
@@ -1970,9 +2048,7 @@
           if (window.pdfjsLib) {
             window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
             resolve(window.pdfjsLib);
-          } else {
-            reject(new Error("pdfjsLib indisponível."));
-          }
+          } else reject(new Error("pdfjsLib indisponível."));
         };
         s.onerror = () => reject(new Error("Não foi possível carregar o leitor PDF.js."));
         document.head.appendChild(s);
@@ -2048,7 +2124,6 @@
           msgEl.classList.remove("hidden");
         }
       } else {
-        // Local ArrayBuffer (teacher screen preview)
         extBtn.classList.add("hidden");
         msgEl.className = "alert alert-info";
         msgEl.textContent = "Abrindo PDF local...";
@@ -2058,7 +2133,7 @@
           pdfDoc = await lib.getDocument({ data: source }).promise;
           pdfjsLoadedUrl = "__local__";
           msgEl.className = "alert alert-warn";
-          msgEl.textContent = "PDF local aberto apenas nesta tela (arquivos do computador não são enviados automaticamente ao aluno; para sincronizar, use uma URL HTTPS com CORS).";
+          msgEl.textContent = "PDF local aberto apenas nesta tela (arquivos locais não são enviados aos outros dispositivos; para sincronizar, use URL HTTPS com CORS).";
           msgEl.classList.remove("hidden");
           await renderPdfPageNum(1);
         } catch (err) {
@@ -2074,20 +2149,20 @@
     // STAGE RENDERING & PRESENTATION SYNC
     // =========================================================================
     function canWriteSession() {
-      return isTeacherUiMode && isDemoAdminUser() && Boolean(activeStudentUid);
+      return isTeacherUiMode && isDemoAdminUser() && Boolean(activeRoomUid);
     }
 
     function canControlPresentation() {
-      if (isTeacherUiMode) return true; // Visitor in teacher mode can browse locally
+      if (isTeacherUiMode) return true;
       return studentLocalPreview || !currentSessionData;
     }
 
     async function pushSessionPatch(patch) {
       if (!canWriteSession()) return false;
       try {
-        await setDoc(doc(db, "liveSessions", activeStudentUid), {
-          studentUid: activeStudentUid,
-          studentName: studentsMap[activeStudentUid]?.fullName || "",
+        await setDoc(doc(db, "liveSessions", activeRoomUid), {
+          studentUid: activeRoomUid,
+          studentName: studentsMap[activeRoomUid]?.fullName || "",
           updatedBy: currentUser?.email || "",
           updatedAt: serverTimestamp(),
           ...patch
@@ -2096,7 +2171,7 @@
       } catch (err) {
         console.error(err);
         if (err?.code === "permission-denied") {
-          $("rulesWarnBanner").innerHTML = "<strong>Atenção:</strong> publique o arquivo <code>regras-demo-ajustadas-v3.txt</code> no Firebase Console (<code>lk-english-demo</code> → Firestore Database → Regras) para ativar a coleção <code>liveSessions</code>.";
+          $("rulesWarnBanner").innerHTML = "<strong>Atenção:</strong> publique o arquivo <code>regras-demo-ajustadas-v4.txt</code> no Firebase Console (<code>lk-english-demo</code> → Firestore Database → Regras) para ativar salas multi-dispositivo e <code>allowedEmails</code>.";
           $("rulesWarnBanner").classList.remove("hidden");
         } else {
           showToast("Erro ao sincronizar sala: " + (err?.message || err?.code || "erro"));
@@ -2139,9 +2214,7 @@
               ${slide.sub ? `<div class="slide-sub">${esc(slide.sub)}</div>` : ""}
             </div>
           </div>`;
-        if (slide.context) {
-          html += `<div class="slide-context">${esc(slide.context)}</div>`;
-        }
+        if (slide.context) html += `<div class="slide-context">${esc(slide.context)}</div>`;
         if (Array.isArray(slide.contrast) && slide.contrast.length) {
           html += `<div class="slide-section-title">Evite → Prefira (Inglês Natural)</div>
             <table class="contrast-table">
@@ -2198,9 +2271,7 @@
         $("deckHintTag").textContent = "PDF sincronizado";
         $("pdfTeacherControls").classList.toggle("hidden", !isTeacherUiMode);
         if (isTeacherUiMode && document.activeElement !== $("inpPdfUrl")) $("inpPdfUrl").value = currentPdfUrl;
-        if (currentPdfUrl) {
-          openPdfSource(currentPdfUrl, currentPdfPage, true);
-        }
+        if (currentPdfUrl) openPdfSource(currentPdfUrl, currentPdfPage, true);
       }
 
       renderVocabBoard();
@@ -2222,6 +2293,10 @@
         }
       } else {
         const stuState = $("stuSyncStateBadge");
+        const isGuest = Boolean(currentUser && activeRoomUid && activeRoomUid !== currentUser.uid);
+        $("stuRoomHeading").textContent = isGuest
+          ? `Sala de ${currentSessionData?.studentName || "aluno"} (Convidado)`
+          : "Sua sala ao vivo";
         if (studentLocalPreview) {
           badge.className = "badge badge-neutral";
           badge.textContent = "Prévia local";
@@ -2266,14 +2341,36 @@
         </div>`).join("");
     }
 
+    function renderAllowedEmailsUI() {
+      if (!isTeacherUiMode) return;
+      const listEl = $("allowedEmailsList");
+      const sugEl = $("suggestedSecondaryWrap");
+      if (!currentAllowedEmails.length) {
+        listEl.innerHTML = `<span class="muted-sm" style="font-size:0.71rem;">Nenhum Gmail extra autorizado ainda.</span>`;
+      } else {
+        listEl.innerHTML = currentAllowedEmails.map((em) =>
+          `<span class="email-chip"><span title="${esc(em)}">${esc(em)}</span><button type="button" data-del-allowed="${esc(em)}" title="Remover autorização">×</button></span>`
+        ).join("");
+      }
+
+      const stu = studentsMap[activeRoomUid];
+      const sec = (stu?.secondaryEmails || []).filter((em) => !currentAllowedEmails.includes(em));
+      if (sec.length) {
+        sugEl.classList.remove("hidden");
+        sugEl.innerHTML = `<span class="muted-sm" style="font-size:0.7rem;">Do cadastro: </span>` +
+          sec.map((em) => `<button type="button" class="email-suggest-btn" data-add-suggested="${esc(em)}">+ ${esc(em)}</button>`).join(" ");
+      } else {
+        sugEl.classList.add("hidden");
+        sugEl.innerHTML = "";
+      }
+    }
+
     // =========================================================================
     // SYNCED CLASS TIMER
     // =========================================================================
     function formatMMSS(sec) {
       const s = Math.max(0, Math.floor(sec));
-      const mm = String(Math.floor(s / 60)).padStart(2, "0");
-      const ss = String(s % 60).padStart(2, "0");
-      return `${mm}:${ss}`;
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
     function updateTimerUI() {
@@ -2290,7 +2387,7 @@
     }
 
     // =========================================================================
-    // WEBRTC 1-a-1 (STUN + Optional TURN + Firestore Signaling)
+    // WEBRTC MULTI-DISPOSITIVO MESH ENGINE (peers + signals)
     // =========================================================================
     function loadTurnConfig() {
       try {
@@ -2316,6 +2413,17 @@
       return { iceServers, iceCandidatePoolSize: 4 };
     }
 
+    function getDeviceDisplayName() {
+      const typed = ($("inpDeviceLabel")?.value || "").trim();
+      if (typed) return typed.slice(0, 60);
+      if (isTeacherUiMode) return "Prof. Demo";
+      const base = currentUser?.displayName
+        ? String(currentUser.displayName).trim().split(/\s+/)[0]
+        : (String(currentUser?.email || "Aluno").split("@")[0] || "Aluno");
+      const suffix = selectedCallMode === "camera_only" ? " (Webcam)" : (selectedCallMode === "audio_only" ? " (Áudio)" : "");
+      return (base + suffix).slice(0, 60);
+    }
+
     function setCallStatus(cls, text) {
       const b = $("callStatusBadge");
       b.className = `badge ${cls}`;
@@ -2324,59 +2432,138 @@
 
     function showRtcFallback(msg) {
       const el = $("rtcFallbackAlert");
-      if (!msg) {
-        el.classList.add("hidden");
-        return;
-      }
+      if (!msg) { el.classList.add("hidden"); return; }
       el.innerHTML = msg;
       el.classList.remove("hidden");
     }
 
-    function syncMediaButtons() {
-      const hasStream = Boolean(localStream);
-      const hasVideoTrack = Boolean(localStream && localStream.getVideoTracks().length);
-      const hasAudioTrack = Boolean(localStream && localStream.getAudioTracks().length);
-      $("btnToggleMic").disabled = !hasAudioTrack;
-      $("btnToggleCam").disabled = !hasVideoTrack;
-      $("btnToggleMic").textContent = hasAudioTrack ? (micEnabled ? "🎙️ Mic ligado" : "🔇 Mic mudo") : "🎙️ Sem mic";
-      $("btnToggleCam").textContent = hasVideoTrack ? (camEnabled ? "📷 Câm. ligada" : "🚫 Câm. off") : "📷 Sem câm.";
-      $("localPlaceholder").classList.toggle("hidden", hasVideoTrack && camEnabled);
-      $("btnPreviewCam").textContent = (hasStream && !pc) ? "⏹ Desligar prévia" : "🎥 Testar minha câmera";
+    function parseOfferedDirections(sdp) {
+      const dirs = {};
+      let curKind = "";
+      for (const rawLine of String(sdp || "").split(/\r?\n/)) {
+        const line = rawLine.trim();
+        if (line.startsWith("m=")) {
+          curKind = line.slice(2).split(" ")[0];
+          dirs[curKind] = "sendrecv";
+        } else if (curKind && (line === "a=sendrecv" || line === "a=sendonly" || line === "a=recvonly" || line === "a=inactive")) {
+          dirs[curKind] = line.slice(2);
+        }
+      }
+      return dirs;
     }
 
-    async function acquireLocalMedia(wantVideo = true) {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showRtcFallback("Seu navegador não liberou acesso à câmera/microfone (use HTTPS e navegador atualizado) — ou clique em <strong>Google Meet ↗</strong>.");
+    function pickAnswerDirection(offeredDir, wantSend, wantRecv) {
+      if (offeredDir === "inactive") return "inactive";
+      if (offeredDir === "sendonly") return wantRecv ? "recvonly" : "inactive";
+      if (offeredDir === "recvonly") return wantSend ? "sendonly" : "inactive";
+      if (wantSend && wantRecv) return "sendrecv";
+      if (wantSend) return "sendonly";
+      if (wantRecv) return "recvonly";
+      return "inactive";
+    }
+
+    function selectModeUI(mode) {
+      if (!MODE_META[mode]) mode = "video_audio";
+      selectedCallMode = mode;
+      document.querySelectorAll("#modePickerGrid [data-call-mode]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.callMode === mode);
+      });
+      $("modeDescTxt").textContent = MODE_META[mode].desc;
+      $("btnJoinCall").textContent = isTeacherUiMode
+        ? `${MODE_META[mode].icon} Abrir / entrar na chamada`
+        : `${MODE_META[mode].icon} Entrar (${MODE_META[mode].short.replace(/^[^\s]+\s/, "")})`;
+    }
+
+    function syncMediaControlsUI() {
+      const hasVideo = Boolean(localStream && localStream.getVideoTracks().length);
+      const hasAudio = Boolean(localStream && localStream.getAudioTracks().length);
+
+      $("preJoinControlsBox").classList.toggle("hidden", inCall);
+      $("btnJoinCall").classList.toggle("hidden", inCall);
+      $("btnPreviewCam").classList.toggle("hidden", inCall);
+      $("btnLeaveCall").classList.toggle("hidden", !inCall);
+      $("btnEndRoomAll").classList.toggle("hidden", !(inCall && isTeacherUiMode && isDemoAdminUser()));
+      $("cameraOnlyBanner").classList.toggle("hidden", !(inCall && activeCallMode === "camera_only"));
+
+      const showMicBtn = inCall && activeCallMode !== "camera_only" && activeCallMode !== "observer";
+      const showCamBtn = (inCall && activeCallMode !== "audio_only" && activeCallMode !== "observer") || (!inCall && hasVideo);
+      $("btnToggleMic").classList.toggle("hidden", !showMicBtn);
+      $("btnToggleCam").classList.toggle("hidden", !showCamBtn);
+      $("btnFlipCam").classList.toggle("hidden", !(hasVideo && (inCall || Boolean(localStream))));
+
+      $("btnToggleMic").disabled = !hasAudio;
+      $("btnToggleCam").disabled = !hasVideo;
+      $("btnToggleMic").textContent = hasAudio ? (micEnabled ? "🎙️ Mic ligado" : "🔇 Mic mudo") : "🎙️ Sem mic";
+      $("btnToggleCam").textContent = hasVideo ? (camEnabled ? "📷 Câm. ligada" : "🚫 Câm. off") : "📷 Sem câm.";
+
+      // Mirror only front camera preview
+      $("localVideoTile").classList.toggle("is-mirrored", localFacingMode === "user");
+      $("localPlaceholder").classList.toggle("hidden", hasVideo && camEnabled);
+      if (inCall && activeCallMode === "audio_only") {
+        $("localPlaceholderTxt").textContent = micEnabled ? "Só áudio ativo (sem webcam)" : "Só áudio (mic mudo)";
+      } else if (inCall && activeCallMode === "observer") {
+        $("localPlaceholderTxt").textContent = "Modo observador (só ouvindo)";
+      } else {
+        $("localPlaceholderTxt").textContent = "Sua câmera está desligada";
+      }
+
+      $("localTileNamePill").textContent = inCall ? getDeviceDisplayName() : "Você";
+      const mPill = $("localTileModePill");
+      if (inCall) {
+        mPill.textContent = MODE_META[activeCallMode]?.short || "";
+        mPill.classList.remove("hidden");
+      } else {
+        mPill.classList.add("hidden");
+      }
+
+      $("btnPreviewCam").textContent = (localStream && !inCall) ? "⏹ Desligar prévia" : "🎥 Testar minha câmera";
+    }
+
+    async function acquireMediaForMode(mode) {
+      stopLocalMediaOnly();
+      if (mode === "observer") {
+        micEnabled = false;
+        camEnabled = false;
+        syncMediaControlsUI();
+        showRtcFallback("");
         return null;
       }
-      stopLocalMediaOnly();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showRtcFallback("Este navegador não liberou câmera/microfone (use HTTPS e navegador atualizado) — ou clique em <strong>Google Meet ↗</strong>.");
+        return "__ERROR__";
+      }
+      const wantVideo = mode === "video_audio" || mode === "camera_only";
+      const wantAudio = mode === "video_audio" || mode === "audio_only";
       try {
         localStream = await navigator.mediaDevices.getUserMedia({
-          video: wantVideo ? { width: { ideal: 640 }, height: { ideal: 360 }, facingMode: "user" } : false,
-          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          video: wantVideo ? { width: { ideal: 640 }, height: { ideal: 360 }, facingMode: localFacingMode } : false,
+          audio: wantAudio ? { echoCancellation: true, noiseSuppression: true, autoGainControl: true } : false
         });
       } catch (err) {
-        if (wantVideo) {
-          // Graceful fallback to audio-only
+        if (mode === "video_audio") {
+          // Graceful downgrade to audio_only (PC without webcam!)
           try {
             localStream = await navigator.mediaDevices.getUserMedia({
               video: false,
-              audio: { echoCancellation: true, noiseSuppression: true }
+              audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
             });
-            showToast("Câmera indisponível — conectado apenas com áudio.");
-          } catch (err2) {
-            showRtcFallback("Permissão de câmera/microfone negada ou dispositivo ausente. Libere no cadeado do navegador ou use o <strong>Google Meet ↗</strong>.");
-            return null;
+            activeCallMode = "audio_only";
+            showToast("Sem webcam detectada — conectado automaticamente em modo Só áudio!");
+          } catch {
+            showRtcFallback("Permissão de câmera/microfone negada ou dispositivo ausente. Libere no cadeado do navegador, entre como <strong>Observador</strong> ou use o <strong>Google Meet ↗</strong>.");
+            return "__ERROR__";
           }
         } else {
-          showRtcFallback("Permissão de microfone negada. Libere no navegador ou use o <strong>Google Meet ↗</strong>.");
-          return null;
+          showRtcFallback(mode === "camera_only"
+            ? "Não foi possível abrir a câmera deste aparelho. Verifique a permissão do navegador."
+            : "Não foi possível abrir o microfone deste aparelho. Verifique a permissão ou entre como <strong>Observador</strong>.");
+          return "__ERROR__";
         }
       }
-      micEnabled = true;
+      micEnabled = localStream.getAudioTracks().length > 0;
       camEnabled = localStream.getVideoTracks().length > 0;
       $("localVideo").srcObject = localStream;
-      syncMediaButtons();
+      syncMediaControlsUI();
       showRtcFallback("");
       return localStream;
     }
@@ -2387,287 +2574,651 @@
         localStream = null;
       }
       $("localVideo").srcObject = null;
-      syncMediaButtons();
+      micEnabled = false;
+      camEnabled = false;
+      syncMediaControlsUI();
     }
 
-    function cleanupCandidateListeners() {
-      if (unsubOfferCands) { unsubOfferCands(); unsubOfferCands = null; }
-      if (unsubAnswerCands) { unsubAnswerCands(); unsubAnswerCands = null; }
-      if (checkingTimeout) { clearTimeout(checkingTimeout); checkingTimeout = null; }
-    }
+    async function flipCamera() {
+      if (!localStream || !localStream.getVideoTracks().length) return;
+      const nextFacing = localFacingMode === "user" ? "environment" : "user";
+      try {
+        const tempStream = await navigator.mediaDevices.getUserMedia({
+          video: { width: { ideal: 640 }, height: { ideal: 360 }, facingMode: { ideal: nextFacing } },
+          audio: false
+        });
+        const newVideoTrack = tempStream.getVideoTracks()[0];
+        if (!newVideoTrack) return;
+        newVideoTrack.enabled = camEnabled;
 
-    function resetPeerConnectionOnly() {
-      cleanupCandidateListeners();
-      if (pc) {
-        try { pc.onicecandidate = null; pc.ontrack = null; pc.oniceconnectionstatechange = null; pc.close(); } catch {}
-        pc = null;
+        // Replace track on every active RTCPeerConnection (no renegotiation!)
+        for (const entry of peerConns.values()) {
+          if (!entry.pc) continue;
+          const vSender = entry.pc.getSenders().find((s) => s.track && s.track.kind === "video");
+          if (vSender) {
+            try { await vSender.replaceTrack(newVideoTrack); } catch {}
+          }
+        }
+
+        const oldTracks = localStream.getVideoTracks();
+        oldTracks.forEach((t) => { localStream.removeTrack(t); try { t.stop(); } catch {} });
+        localStream.addTrack(newVideoTrack);
+        localFacingMode = nextFacing;
+        $("localVideo").srcObject = localStream;
+        syncMediaControlsUI();
+        showToast(nextFacing === "environment" ? "Câmera traseira ativada." : "Câmera frontal ativada.");
+      } catch (err) {
+        console.warn(err);
+        showToast("Este dispositivo não possui segunda câmera disponível.");
       }
-      remoteStream = null;
-      $("remoteVideo").srcObject = null;
-      $("remotePlaceholder").classList.remove("hidden");
-      pendingIceCandidates = [];
-      isHandlingOffer = false;
     }
 
-    async function flushPendingCandidates() {
-      if (!pc || !pc.remoteDescription) return;
-      while (pendingIceCandidates.length) {
-        const c = pendingIceCandidates.shift();
-        try {
-          await pc.addIceCandidate(new RTCIceCandidate(c));
-        } catch (err) {
-          console.warn("ICE candidate ignored:", err);
+    function getMyRole() {
+      if (isTeacherUiMode) return "teacher";
+      if (currentUser && activeRoomUid === currentUser.uid) return "student";
+      return "guest";
+    }
+
+    async function writePeerPresence() {
+      if (!inCall || !activeRoomUid || !currentUser) return;
+      const payload = {
+        peerId: myPeerId,
+        uid: currentUser.uid,
+        email: String(currentUser.email || "").toLowerCase(),
+        displayName: getDeviceDisplayName(),
+        role: getMyRole(),
+        mode: activeCallMode,
+        micOn: Boolean(localStream && localStream.getAudioTracks().length && micEnabled),
+        camOn: Boolean(localStream && localStream.getVideoTracks().length && camEnabled),
+        joinedAt: Date.now(),
+        heartbeatAt: Date.now(),
+        active: true
+      };
+      try {
+        await setDoc(doc(db, "liveSessions", activeRoomUid, "peers", myPeerId), payload, { merge: true });
+      } catch (err) {
+        console.warn("Erro ao registrar presença:", err);
+        if (err?.code === "permission-denied") {
+          $("rulesWarnBanner").innerHTML = "<strong>Atenção:</strong> publique o arquivo <code>regras-demo-ajustadas-v4.txt</code> no Firebase Console (<code>lk-english-demo</code> → Firestore Database → Regras) para liberar chamadas multi-dispositivo.";
+          $("rulesWarnBanner").classList.remove("hidden");
         }
       }
     }
 
-    function createConfiguredPc(roomUid, callId, localCandSubcol) {
-      const peer = new RTCPeerConnection(getRtcConfig());
-      remoteStream = new MediaStream();
-      $("remoteVideo").srcObject = remoteStream;
+    function sendSignal(toPeerId, toUid, type, extra) {
+      if (!activeRoomUid || !currentUser || !toPeerId) return Promise.resolve();
+      return addDoc(collection(db, "liveSessions", activeRoomUid, "signals"), {
+        fromPeerId: myPeerId,
+        toPeerId,
+        fromUid: currentUser.uid,
+        toUid: toUid || "",
+        type,
+        createdAt: Date.now(),
+        ...extra
+      }).catch((err) => console.warn("Erro ao enviar sinal WebRTC:", err));
+    }
 
-      if (localStream) {
-        localStream.getTracks().forEach((track) => peer.addTrack(track, localStream));
+    function updateOverallCallBadge() {
+      if (!inCall) {
+        if (currentSessionData?.roomCallActive && !isTeacherUiMode) {
+          setCallStatus("badge-warn", "Chamada aberta!");
+        } else {
+          setCallStatus("badge-neutral", "Pronto");
+        }
+        return;
+      }
+      const total = peerConns.size;
+      let connected = 0;
+      for (const e of peerConns.values()) {
+        if (e.state === "connected" || e.state === "completed") connected++;
+      }
+      if (total === 0) {
+        setCallStatus(activeCallMode === "camera_only" ? "badge-info" : "badge-warn", activeCallMode === "camera_only" ? "Webcam pronta" : "Aguardando...");
+      } else if (connected === total) {
+        setCallStatus("badge-live", `${connected + 1} na sala`);
+      } else {
+        setCallStatus("badge-info", `Conectando (${connected}/${total})...`);
+      }
+    }
+
+    function createRemoteTile(remotePeerId, meta) {
+      const tile = document.createElement("div");
+      const mode = meta?.mode || "video_audio";
+      const isNoVideo = mode === "audio_only" || mode === "observer" || meta?.camOn === false;
+      tile.className = `video-tile${isNoVideo ? " is-audio-card" : ""}`;
+      tile.dataset.peerTile = remotePeerId;
+
+      const video = document.createElement("video");
+      video.autoplay = true;
+      video.playsInline = true;
+      // CRITICAL: camera_only devices MUST silence all remote audio to prevent echo!
+      video.muted = activeCallMode === "camera_only";
+
+      const ph = document.createElement("div");
+      ph.className = "video-placeholder";
+      const icon = mode === "camera_only" ? "📷" : (mode === "audio_only" ? "🎙️" : (mode === "observer" ? "👁️" : "👤"));
+      ph.innerHTML = `<div class="video-avatar">${icon}</div><span class="js-ph-txt">Conectando...</span>`;
+
+      const lbl = document.createElement("div");
+      lbl.className = "video-label";
+      const namePill = document.createElement("span");
+      namePill.className = "video-pill js-name";
+      namePill.textContent = meta?.displayName || "Participante";
+      const modePill = document.createElement("span");
+      modePill.className = "video-pill mode-pill js-mode";
+      modePill.textContent = MODE_META[mode]?.short || "";
+      lbl.appendChild(namePill);
+      lbl.appendChild(modePill);
+
+      tile.appendChild(video);
+      tile.appendChild(ph);
+      tile.appendChild(lbl);
+      $("remoteVideosGrid").appendChild(tile);
+
+      return { tile, video, ph, namePill, modePill, phTxt: ph.querySelector(".js-ph-txt") };
+    }
+
+    function refreshRemoteTileState(entry) {
+      if (!entry || !entry.tileEl) return;
+      const meta = entry.meta || {};
+      const mode = meta.mode || "video_audio";
+      const hasLiveVideoTrack = Boolean(
+        entry.stream &&
+        entry.stream.getVideoTracks().some((t) => t.readyState === "live" && !t.muted) &&
+        meta.camOn !== false &&
+        mode !== "audio_only" &&
+        mode !== "observer"
+      );
+      const isConnected = entry.state === "connected" || entry.state === "completed";
+      entry.tileEl.classList.toggle("is-connected", isConnected);
+      entry.tileEl.classList.toggle("is-audio-card", !hasLiveVideoTrack);
+      entry.phEl.classList.toggle("hidden", hasLiveVideoTrack && isConnected);
+      entry.namePill.textContent = meta.displayName || "Participante";
+      if (mode === "audio_only") {
+        entry.modePill.textContent = meta.micOn === false ? "🔇 Mudo" : "🎙️ Só áudio";
+      } else if (mode === "camera_only") {
+        entry.modePill.textContent = "📷 Webcam";
+      } else if (mode === "observer") {
+        entry.modePill.textContent = "👁️ Observador";
+      } else {
+        entry.modePill.textContent = meta.micOn === false ? "🔇 Câm." : "📹 Online";
+      }
+      entry.modePill.classList.toggle("warn-pill", meta.micOn === false && mode !== "camera_only" && mode !== "observer");
+
+      if (!isConnected) {
+        entry.phTxt.textContent = entry.state === "failed" ? "Bloqueado (use Meet)" : "Conectando...";
+      } else if (mode === "audio_only") {
+        entry.phTxt.textContent = meta.micOn === false ? "Conectado (mic mudo)" : "Conectado (só áudio)";
+      } else if (mode === "observer") {
+        entry.phTxt.textContent = "Observando a aula";
+      } else if (meta.camOn === false) {
+        entry.phTxt.textContent = "Câmera desligada";
+      } else if (!hasLiveVideoTrack) {
+        entry.phTxt.textContent = "Recebendo vídeo...";
+      }
+      // Keep empty tile hidden when we have >=1 remote peer
+      $("remoteEmptyTile").classList.toggle("hidden", peerConns.size > 0);
+    }
+
+    function renderPeerRoster() {
+      const wrap = $("peerRosterWrap");
+      const list = $("peerRosterList");
+      const activePeers = [];
+      if (inCall) {
+        activePeers.push({
+          displayName: getDeviceDisplayName() + " (você)",
+          mode: activeCallMode,
+          status: "Online"
+        });
+      }
+      const now = Date.now();
+      for (const [pid, meta] of remoteRoster.entries()) {
+        if (!meta || meta.active === false) continue;
+        if (now - Number(meta.heartbeatAt || 0) > PEER_STALE_MS) continue;
+        const entry = peerConns.get(pid);
+        const stTxt = entry ? (entry.state === "connected" || entry.state === "completed" ? "Conectado" : (entry.state === "failed" ? "Falhou" : "Conectando")) : "Na sala";
+        activePeers.push({
+          displayName: meta.displayName || "Participante",
+          mode: meta.mode || "video_audio",
+          status: stTxt
+        });
       }
 
-      peer.ontrack = (event) => {
-        event.streams[0].getTracks().forEach((track) => {
-          remoteStream.addTrack(track);
-        });
-        $("remotePlaceholder").classList.add("hidden");
+      $("peerCountBadge").textContent = String(activePeers.length);
+      wrap.classList.toggle("hidden", !activePeers.length);
+      list.innerHTML = activePeers.map((p) =>
+        `<div class="peer-roster-item">
+          <span style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(MODE_META[p.mode]?.icon || "👤")} ${esc(p.displayName)}</span>
+          <span class="badge ${p.status === "Conectado" || p.status === "Online" ? "badge-ok" : (p.status === "Falhou" ? "badge-bad" : "badge-neutral")}" style="font-size:0.65rem; padding:2px 6px;">${esc(p.status)}</span>
+        </div>`
+      ).join("");
+    }
+
+    function ensurePeerEntry(remotePeerId, meta) {
+      let entry = peerConns.get(remotePeerId);
+      if (entry) {
+        if (meta) entry.meta = { ...entry.meta, ...meta };
+        refreshRemoteTileState(entry);
+        return entry;
+      }
+
+      const ui = createRemoteTile(remotePeerId, meta);
+      const stream = new MediaStream();
+      ui.video.srcObject = stream;
+
+      const pc = new RTCPeerConnection(getRtcConfig());
+      entry = {
+        remotePeerId,
+        pc,
+        stream,
+        meta: meta || remoteRoster.get(remotePeerId) || { displayName: "Participante", mode: "video_audio" },
+        iceQueue: [],
+        iceTimeout: null,
+        state: "new",
+        tileEl: ui.tile,
+        videoEl: ui.video,
+        phEl: ui.ph,
+        namePill: ui.namePill,
+        modePill: ui.modePill,
+        phTxt: ui.phTxt
+      };
+      peerConns.set(remotePeerId, entry);
+
+      pc.ontrack = (event) => {
+        const track = event.track;
+        if (track && !entry.stream.getTracks().some((t) => t.id === track.id)) {
+          entry.stream.addTrack(track);
+        }
+        if (track) {
+          track.onunmute = () => refreshRemoteTileState(entry);
+          track.onmute = () => refreshRemoteTileState(entry);
+          track.onended = () => refreshRemoteTileState(entry);
+        }
+        entry.videoEl.onloadedmetadata = () => refreshRemoteTileState(entry);
+        entry.videoEl.onresize = () => refreshRemoteTileState(entry);
+        entry.videoEl.muted = activeCallMode === "camera_only";
+        const playProm = entry.videoEl.play();
+        if (playProm && typeof playProm.catch === "function") {
+          playProm.catch(() => {
+            if (activeCallMode !== "camera_only") $("btnUnlockAudio").classList.remove("hidden");
+          });
+        }
+        refreshRemoteTileState(entry);
       };
 
-      peer.onicecandidate = (event) => {
-        if (!event.candidate || !roomUid) return;
-        const candData = { ...event.candidate.toJSON(), callId, ts: Date.now() };
-        addDoc(collection(db, "liveSessions", roomUid, localCandSubcol), candData).catch(() => {});
+      pc.onicecandidate = (event) => {
+        if (!event.candidate) return;
+        sendSignal(remotePeerId, entry.meta?.uid || "", "ice", { candidate: event.candidate.toJSON() });
       };
 
-      peer.oniceconnectionstatechange = () => {
-        const st = peer.iceConnectionState;
-        if (st === "checking") {
-          setCallStatus("badge-info", "Conectando...");
-          if (checkingTimeout) clearTimeout(checkingTimeout);
-          checkingTimeout = setTimeout(() => {
-            if (pc && (pc.iceConnectionState === "checking" || pc.iceConnectionState === "new")) {
-              showRtcFallback("A conexão direta está demorando (rede/VPN pode estar bloqueando WebRTC). Se não conectar, use o botão <strong>Google Meet ↗</strong> abaixo.");
+      pc.oniceconnectionstatechange = () => {
+        entry.state = pc.iceConnectionState;
+        if (entry.state === "checking") {
+          if (entry.iceTimeout) clearTimeout(entry.iceTimeout);
+          entry.iceTimeout = setTimeout(() => {
+            if (entry.pc && (entry.pc.iceConnectionState === "checking" || entry.pc.iceConnectionState === "new")) {
+              showRtcFallback("A conexão direta com um participante está demorando (rede/VPN pode bloquear P2P). Se não conectar, use o <strong>Google Meet ↗</strong>.");
             }
           }, 12000);
-        } else if (st === "connected" || st === "completed") {
-          if (checkingTimeout) { clearTimeout(checkingTimeout); checkingTimeout = null; }
+        } else if (entry.state === "connected" || entry.state === "completed") {
+          if (entry.iceTimeout) { clearTimeout(entry.iceTimeout); entry.iceTimeout = null; }
           showRtcFallback("");
-          setCallStatus("badge-live", "Conectado");
-          $("remotePlaceholder").classList.add("hidden");
-        } else if (st === "disconnected") {
-          setCallStatus("badge-warn", "Instável...");
-        } else if (st === "failed") {
-          if (checkingTimeout) { clearTimeout(checkingTimeout); checkingTimeout = null; }
-          setCallStatus("badge-bad", "Bloqueado (use Meet)");
-          showRtcFallback("Não foi possível estabelecer vídeo P2P (firewall/VPN corporativa). Clique em <strong>Abrir Google Meet (reserva)</strong> — os slides e o quadro continuam sincronizando aqui.");
-        } else if (st === "closed") {
-          setCallStatus("badge-neutral", "Encerrado");
+        } else if (entry.state === "failed") {
+          if (entry.iceTimeout) { clearTimeout(entry.iceTimeout); entry.iceTimeout = null; }
+          showRtcFallback("Uma conexão P2P foi bloqueada pela rede/firewall. Use o botão <strong>Abrir Google Meet (reserva)</strong> — os slides continuam sincronizando aqui.");
         }
+        refreshRemoteTileState(entry);
+        updateOverallCallBadge();
+        renderPeerRoster();
       };
-      return peer;
+
+      refreshRemoteTileState(entry);
+      updateOverallCallBadge();
+      renderPeerRoster();
+      return entry;
     }
 
-    async function clearOldCandidatesBestEffort(roomUid) {
-      if (!isTeacherUiMode || !isDemoAdminUser() || !roomUid) return;
-      for (const sub of ["offerCandidates", "answerCandidates"]) {
+    function closePeerEntry(remotePeerId) {
+      const entry = peerConns.get(remotePeerId);
+      if (!entry) return;
+      if (entry.iceTimeout) clearTimeout(entry.iceTimeout);
+      if (entry.pc) {
+        try {
+          entry.pc.onicecandidate = null;
+          entry.pc.ontrack = null;
+          entry.pc.oniceconnectionstatechange = null;
+          entry.pc.close();
+        } catch {}
+      }
+      if (entry.tileEl && entry.tileEl.parentNode) entry.tileEl.parentNode.removeChild(entry.tileEl);
+      peerConns.delete(remotePeerId);
+      $("remoteEmptyTile").classList.toggle("hidden", peerConns.size > 0);
+      updateOverallCallBadge();
+      renderPeerRoster();
+    }
+
+    function closeAllPeerEntries() {
+      for (const pid of Array.from(peerConns.keys())) closePeerEntry(pid);
+    }
+
+    async function flushIceQueue(entry) {
+      if (!entry || !entry.pc || !entry.pc.remoteDescription) return;
+      while (entry.iceQueue.length) {
+        const c = entry.iceQueue.shift();
+        try { await entry.pc.addIceCandidate(new RTCIceCandidate(c)); } catch {}
+      }
+    }
+
+    async function initiateOfferTo(remotePeerId) {
+      const meta = remoteRoster.get(remotePeerId);
+      if (!meta || !inCall) return;
+      const entry = ensurePeerEntry(remotePeerId, meta);
+      if (entry.pc.signalingState !== "stable" || entry.pc.localDescription) return;
+      try {
+        const localAudio = localStream?.getAudioTracks()?.[0] || null;
+        const localVideo = localStream?.getVideoTracks()?.[0] || null;
+
+        // Explicit audio transceiver
+        if (localAudio) {
+          entry.pc.addTransceiver(localAudio, { direction: "sendrecv", streams: [localStream] });
+        } else if (activeCallMode === "camera_only") {
+          entry.pc.addTransceiver("audio", { direction: "inactive" });
+        } else {
+          entry.pc.addTransceiver("audio", { direction: "recvonly" });
+        }
+
+        // Explicit video transceiver
+        if (localVideo) {
+          entry.pc.addTransceiver(localVideo, {
+            direction: activeCallMode === "camera_only" ? "sendonly" : "sendrecv",
+            streams: [localStream]
+          });
+        } else {
+          entry.pc.addTransceiver("video", { direction: "recvonly" });
+        }
+
+        const offer = await entry.pc.createOffer();
+        await entry.pc.setLocalDescription(offer);
+        await sendSignal(remotePeerId, meta.uid || "", "offer", {
+          sdp: { type: offer.type, sdp: offer.sdp }
+        });
+      } catch (err) {
+        console.warn("Erro ao criar oferta WebRTC:", err);
+      }
+    }
+
+    async function handleIncomingSignal(sigDoc) {
+      const sigId = sigDoc.id;
+      if (processedSignalIds.has(sigId)) return;
+      processedSignalIds.add(sigId);
+      const data = sigDoc.data() || {};
+      const fromPeerId = data.fromPeerId;
+      if (!fromPeerId || fromPeerId === myPeerId || !inCall) {
+        deleteDoc(sigDoc.ref).catch(() => {});
+        return;
+      }
+
+      // Consume and delete right away
+      deleteDoc(sigDoc.ref).catch(() => {});
+
+      const meta = remoteRoster.get(fromPeerId) || { peerId: fromPeerId, uid: data.fromUid || "", displayName: "Participante", mode: "video_audio" };
+      if (data.type === "bye") {
+        remoteRoster.delete(fromPeerId);
+        closePeerEntry(fromPeerId);
+        return;
+      }
+
+      const entry = ensurePeerEntry(fromPeerId, meta);
+      if (data.type === "offer" && data.sdp) {
+        try {
+          if (entry.pc.remoteDescription) return;
+          const offeredDirs = parseOfferedDirections(data.sdp.sdp);
+          await entry.pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
+
+          const localAudio = localStream?.getAudioTracks()?.[0] || null;
+          const localVideo = localStream?.getVideoTracks()?.[0] || null;
+          const wantRecvAudio = activeCallMode !== "camera_only";
+          const wantRecvVideo = activeCallMode !== "camera_only";
+
+          for (const t of entry.pc.getTransceivers()) {
+            const kind = t.receiver?.track?.kind || "";
+            const offDir = offeredDirs[kind] || "sendrecv";
+            if (kind === "audio") {
+              const dir = pickAnswerDirection(offDir, Boolean(localAudio), wantRecvAudio);
+              t.direction = dir;
+              if (localAudio && (dir === "sendrecv" || dir === "sendonly")) {
+                await t.sender.replaceTrack(localAudio);
+              }
+            } else if (kind === "video") {
+              const dir = pickAnswerDirection(offDir, Boolean(localVideo), wantRecvVideo);
+              t.direction = dir;
+              if (localVideo && (dir === "sendrecv" || dir === "sendonly")) {
+                await t.sender.replaceTrack(localVideo);
+              }
+            }
+          }
+
+          await flushIceQueue(entry);
+          const answer = await entry.pc.createAnswer();
+          await entry.pc.setLocalDescription(answer);
+          await sendSignal(fromPeerId, meta.uid || data.fromUid || "", "answer", {
+            sdp: { type: answer.type, sdp: answer.sdp }
+          });
+        } catch (err) {
+          console.warn("Erro ao responder offer:", err);
+        }
+      } else if (data.type === "answer" && data.sdp) {
+        try {
+          if (!entry.pc.remoteDescription) {
+            await entry.pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
+            await flushIceQueue(entry);
+          }
+        } catch (err) {
+          console.warn("Erro ao aplicar answer:", err);
+        }
+      } else if (data.type === "ice" && data.candidate) {
+        if (entry.pc.remoteDescription) {
+          try { await entry.pc.addIceCandidate(new RTCIceCandidate(data.candidate)); } catch {}
+        } else {
+          entry.iceQueue.push(data.candidate);
+        }
+      }
+    }
+
+    function attachMeshListeners(roomUid) {
+      detachMeshListeners();
+      // Listen to active peers in the room
+      unsubPeers = onSnapshot(
+        collection(db, "liveSessions", roomUid, "peers"),
+        (snap) => {
+          const now = Date.now();
+          const aliveRemoteIds = new Set();
+          snap.forEach((d) => {
+            const p = d.data() || {};
+            if (!p.peerId || p.peerId === myPeerId) return;
+            const age = now - Number(p.heartbeatAt || 0);
+            if (p.active === false || age > PEER_STALE_MS) {
+              if (isTeacherUiMode && isDemoAdminUser() && age > PEER_DELETE_STALE_MS) {
+                deleteDoc(d.ref).catch(() => {});
+              }
+              return;
+            }
+            aliveRemoteIds.add(p.peerId);
+            remoteRoster.set(p.peerId, p);
+
+            if (inCall) {
+              const entry = peerConns.get(p.peerId);
+              if (entry) {
+                entry.meta = p;
+                refreshRemoteTileState(entry);
+              } else if (myPeerId < p.peerId) {
+                // Deterministic glare-free offerer
+                initiateOfferTo(p.peerId);
+              } else {
+                // Ensure tile shows up while waiting for remote offer
+                ensurePeerEntry(p.peerId, p);
+              }
+            }
+          });
+
+          // Remove departed/stale peers
+          for (const pid of Array.from(remoteRoster.keys())) {
+            if (!aliveRemoteIds.has(pid)) {
+              remoteRoster.delete(pid);
+              closePeerEntry(pid);
+            }
+          }
+          renderPeerRoster();
+        },
+        (err) => console.warn("Erro ao ouvir peers:", err)
+      );
+
+      if (inCall) {
+        unsubSignals = onSnapshot(
+          query(collection(db, "liveSessions", roomUid, "signals"), where("toPeerId", "==", myPeerId)),
+          (snap) => {
+            snap.docChanges().forEach((change) => {
+              if (change.type === "added") handleIncomingSignal(change.doc);
+            });
+          },
+          (err) => console.warn("Erro ao ouvir sinais:", err)
+        );
+      }
+    }
+
+    function detachMeshListeners() {
+      if (unsubPeers) { unsubPeers(); unsubPeers = null; }
+      if (unsubSignals) { unsubSignals(); unsubSignals = null; }
+    }
+
+    async function joinRoomCall() {
+      if (isTeacherUiMode && !requireDemoAdmin("Abrir chamada WebRTC na sala")) return;
+      if (!activeRoomUid) {
+        alert("Selecione um aluno na barra superior antes de entrar na chamada.");
+        return;
+      }
+      if (!isTeacherUiMode && !currentSessionData) {
+        showToast("Aguarde o professor abrir esta sala para iniciar a chamada de vídeo/áudio.");
+        return;
+      }
+
+      $("btnJoinCall").disabled = true;
+      activeCallMode = selectedCallMode;
+      try {
+        // Persist user's chosen label
+        const customName = ($("inpDeviceLabel")?.value || "").trim();
+        if (customName) localStorage.setItem(DEVNAME_LS_KEY, customName);
+
+        const mediaRes = await acquireMediaForMode(activeCallMode);
+        if (mediaRes === "__ERROR__") return;
+
+        inCall = true;
+        processedSignalIds.clear();
+        $("roomCallActiveBanner").classList.add("hidden");
+        $("btnUnlockAudio").classList.add("hidden");
+        syncMediaControlsUI();
+
+        if (isTeacherUiMode && isDemoAdminUser()) {
+          await pushSessionPatch({
+            roomCallActive: true,
+            roomCallStartedAt: Date.now(),
+            roomCallBy: currentUser?.email || ""
+          });
+        }
+
+        if (activeCallMode === "camera_only") acquireWakeLock();
+        await writePeerPresence();
+
+        // Start heartbeat every 15s
+        if (heartbeatTimer) clearInterval(heartbeatTimer);
+        heartbeatTimer = setInterval(() => {
+          if (inCall) writePeerPresence();
+        }, 15000);
+
+        // Attach mesh listeners (peers + signals)
+        attachMeshListeners(activeRoomUid);
+        updateOverallCallBadge();
+        renderPeerRoster();
+        showToast(
+          activeCallMode === "camera_only"
+            ? "Webcam conectada (som e mic desligados para evitar eco)!"
+            : activeCallMode === "audio_only"
+              ? "Conectado em modo Só áudio!"
+              : activeCallMode === "observer"
+                ? "Conectado como Observador!"
+                : "Você entrou na chamada!"
+        );
+      } catch (err) {
+        console.error(err);
+        showRtcFallback("Não foi possível entrar na chamada WebRTC. Use o botão <strong>Google Meet ↗</strong> como reserva.");
+        await leaveRoomCall(false);
+      } finally {
+        $("btnJoinCall").disabled = false;
+      }
+    }
+
+    async function leaveRoomCall(deletePresence = true) {
+      const roomUid = activeRoomUid;
+      const wasInCall = inCall;
+      inCall = false;
+      if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
+      await releaseWakeLock();
+
+      if (wasInCall && roomUid) {
+        // Notify peers politely
+        const byePromises = [];
+        for (const [pid, meta] of remoteRoster.entries()) {
+          byePromises.push(sendSignal(pid, meta?.uid || "", "bye", {}));
+        }
+        await Promise.allSettled(byePromises);
+      }
+
+      closeAllPeerEntries();
+      stopLocalMediaOnly();
+      if (unsubSignals) { unsubSignals(); unsubSignals = null; }
+      $("btnUnlockAudio").classList.add("hidden");
+      showRtcFallback("");
+
+      if (deletePresence && wasInCall && roomUid) {
+        try {
+          await deleteDoc(doc(db, "liveSessions", roomUid, "peers", myPeerId));
+        } catch {}
+      }
+
+      // Keep listening to peers roster so user still sees who's in the room
+      syncMediaControlsUI();
+      updateOverallCallBadge();
+      renderPeerRoster();
+    }
+
+    async function endRoomCallForAll() {
+      if (!isTeacherUiMode || !requireDemoAdmin("Encerrar chamada para todos")) return;
+      if (!activeRoomUid) return;
+      if (!confirm("Encerrar a chamada para todos os participantes desta sala agora?")) return;
+
+      const roomUid = activeRoomUid;
+      await leaveRoomCall(true);
+      await pushSessionPatch({ roomCallActive: false, roomCallEndedAt: Date.now() });
+      // Clean up peers & signals subcollections
+      for (const sub of ["peers", "signals"]) {
         try {
           const snap = await getDocs(collection(db, "liveSessions", roomUid, sub));
           await Promise.all(snap.docs.map((d) => deleteDoc(d.ref).catch(() => {})));
         } catch {}
       }
-    }
-
-    async function startTeacherCall() {
-      if (!requireDemoAdmin("Iniciar chamada WebRTC")) return;
-      if (!activeStudentUid) {
-        alert("Selecione um aluno na barra superior antes de iniciar o vídeo.");
-        return;
-      }
-      $("btnStartCall").disabled = true;
-      try {
-        resetPeerConnectionOnly();
-        const stream = await acquireLocalMedia(true);
-        if (!stream) return;
-
-        await clearOldCandidatesBestEffort(activeStudentUid);
-        activeCallId = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
-        answeredCallId = "";
-
-        pc = createConfiguredPc(activeStudentUid, activeCallId, "offerCandidates");
-        const offerDesc = await pc.createOffer();
-        await pc.setLocalDescription(offerDesc);
-
-        const ok = await pushSessionPatch({
-          callId: activeCallId,
-          callStatus: "calling",
-          offer: { type: offerDesc.type, sdp: offerDesc.sdp },
-          answer: null,
-          callerEmail: currentUser?.email || "",
-          answererEmail: "",
-          callUpdatedAt: serverTimestamp()
-        });
-        if (!ok) {
-          resetPeerConnectionOnly();
-          stopLocalMediaOnly();
-          return;
-        }
-
-        // Listen for student's ICE candidates
-        unsubAnswerCands = onSnapshot(
-          collection(db, "liveSessions", activeStudentUid, "answerCandidates"),
-          (snap) => {
-            snap.docChanges().forEach((change) => {
-              if (change.type !== "added") return;
-              const d = change.doc.data();
-              if (!d || d.callId !== activeCallId) return;
-              const { callId: _c, ts: _t, ...cand } = d;
-              if (pc && pc.remoteDescription) {
-                pc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
-              } else {
-                pendingIceCandidates.push(cand);
-              }
-            });
-          }
-        );
-
-        setCallStatus("badge-warn", "Chamando aluno...");
-        $("btnStartCall").classList.add("hidden");
-        $("btnPreviewCam").classList.add("hidden");
-        $("btnHangUp").classList.remove("hidden");
-        $("remotePlaceholderTxt").textContent = "Chamando aluno — aguardando atender...";
-        showToast("Chamando o aluno! Assim que ele abrir a sala, verá o botão de atender.");
-      } catch (err) {
-        console.error(err);
-        showRtcFallback("Erro ao iniciar chamada WebRTC. Use o botão <strong>Google Meet ↗</strong> como reserva.");
-        resetPeerConnectionOnly();
-        stopLocalMediaOnly();
-      } finally {
-        $("btnStartCall").disabled = false;
-      }
-    }
-
-    async function answerIncomingCall(wantVideo = true) {
-      const data = currentSessionData;
-      if (!currentUser || !data || !data.offer || !data.callId) return;
-      if (isHandlingOffer) return;
-      isHandlingOffer = true;
-      $("btnAnswerVideo").disabled = true;
-      $("btnAnswerAudio").disabled = true;
-      try {
-        resetPeerConnectionOnly();
-        activeCallId = data.callId;
-        answeredCallId = data.callId;
-
-        const stream = await acquireLocalMedia(wantVideo);
-        if (!stream) {
-          answeredCallId = "";
-          return;
-        }
-
-        pc = createConfiguredPc(currentUser.uid, activeCallId, "answerCandidates");
-
-        // Listen for teacher's ICE candidates
-        unsubOfferCands = onSnapshot(
-          collection(db, "liveSessions", currentUser.uid, "offerCandidates"),
-          (snap) => {
-            snap.docChanges().forEach((change) => {
-              if (change.type !== "added") return;
-              const d = change.doc.data();
-              if (!d || d.callId !== activeCallId) return;
-              const { callId: _c, ts: _t, ...cand } = d;
-              if (pc && pc.remoteDescription) {
-                pc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
-              } else {
-                pendingIceCandidates.push(cand);
-              }
-            });
-          }
-        );
-
-        await pc.setRemoteDescription(new RTCSessionDescription(data.offer));
-        await flushPendingCandidates();
-
-        const answerDesc = await pc.createAnswer();
-        await pc.setLocalDescription(answerDesc);
-
-        await setDoc(doc(db, "liveSessions", currentUser.uid), {
-          answer: { type: answerDesc.type, sdp: answerDesc.sdp },
-          callStatus: "connected",
-          answererEmail: currentUser.email || "",
-          callUpdatedAt: serverTimestamp(),
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-
-        $("incomingCallBox").classList.add("hidden");
-        $("btnPreviewCam").classList.add("hidden");
-        $("btnHangUp").classList.remove("hidden");
-        setCallStatus("badge-info", "Conectando...");
-        $("remotePlaceholderTxt").textContent = "Conectando câmera do professor...";
-      } catch (err) {
-        console.error(err);
-        showRtcFallback("Não foi possível atender a chamada WebRTC. Use o botão <strong>Google Meet ↗</strong>.");
-        resetPeerConnectionOnly();
-        stopLocalMediaOnly();
-      } finally {
-        isHandlingOffer = false;
-        $("btnAnswerVideo").disabled = false;
-        $("btnAnswerAudio").disabled = false;
-      }
-    }
-
-    async function hangUpCall(notifyRemote = true) {
-      const roomUid = isTeacherUiMode ? activeStudentUid : currentUser?.uid;
-      resetPeerConnectionOnly();
-      stopLocalMediaOnly();
-      activeCallId = "";
-      answeredCallId = "";
-
-      $("btnHangUp").classList.add("hidden");
-      $("incomingCallBox").classList.add("hidden");
-      $("btnPreviewCam").classList.remove("hidden");
-      if (isTeacherUiMode) $("btnStartCall").classList.remove("hidden");
-      $("remotePlaceholderTxt").textContent = isTeacherUiMode ? "Aguardando câmera do aluno..." : "Aguardando chamada do professor...";
-      setCallStatus("badge-neutral", "Pronto");
-      showRtcFallback("");
-
-      if (notifyRemote && roomUid) {
-        try {
-          if (isTeacherUiMode && isDemoAdminUser()) {
-            await setDoc(doc(db, "liveSessions", roomUid), {
-              callStatus: "ended",
-              offer: null,
-              answer: null,
-              callUpdatedAt: serverTimestamp(),
-              updatedAt: serverTimestamp()
-            }, { merge: true });
-            await clearOldCandidatesBestEffort(roomUid);
-          } else if (!isTeacherUiMode && currentSessionData) {
-            await setDoc(doc(db, "liveSessions", roomUid), {
-              callStatus: "ended",
-              answer: null,
-              callUpdatedAt: serverTimestamp(),
-              updatedAt: serverTimestamp()
-            }, { merge: true });
-          }
-        } catch {}
-      }
+      remoteRoster.clear();
+      renderPeerRoster();
+      showToast("Chamada encerrada para todos os participantes.");
     }
 
     // =========================================================================
     // ROOM SUBSCRIPTION (FIRESTORE onSnapshot)
     // =========================================================================
-    function detachRoomListener() {
+    function detachRoomListeners() {
       if (unsubSession) { unsubSession(); unsubSession = null; }
-      resetPeerConnectionOnly();
-      stopLocalMediaOnly();
-      activeCallId = "";
-      answeredCallId = "";
-      $("btnHangUp").classList.add("hidden");
-      $("incomingCallBox").classList.add("hidden");
+      detachMeshListeners();
+      remoteRoster.clear();
+      closeAllPeerEntries();
     }
 
     function autoSuggestMeetUrlForStudent(uid) {
@@ -2695,7 +3246,6 @@
           }
         }
       }
-      // Fallback: recurringEvents
       const rec = calendarPrivateSnap.recurringEvents || {};
       for (const dk of Object.keys(rec)) {
         for (const hh of Object.keys(rec[dk] || {})) {
@@ -2715,86 +3265,110 @@
     function updateMeetFallbackUI(url) {
       const safe = safeHttpsUrl(url);
       const btn = $("btnMeetFallback");
-      if (safe) {
-        btn.href = safe;
-        btn.classList.remove("hidden");
-      } else {
-        btn.href = "#";
-        btn.classList.add("hidden");
+      if (safe) { btn.href = safe; btn.classList.remove("hidden"); }
+      else { btn.href = "#"; btn.classList.add("hidden"); }
+      if (isTeacherUiMode && document.activeElement !== $("inpMeetUrl")) $("inpMeetUrl").value = safe;
+    }
+
+    function resetRoomStageState() {
+      activeDeckId = "exec-meetings";
+      activeSlideIdx = 0;
+      liveNotesText = "";
+      vocabItems = [];
+      currentPdfUrl = "";
+      currentPdfPage = 1;
+      pdfDoc = null;
+      pdfjsLoadedUrl = "";
+      timerRunning = false;
+      timerStartedAt = 0;
+      timerElapsedSec = 0;
+      if ($("inpLiveNotes")) $("inpLiveNotes").value = "";
+      if ($("inpPdfUrl")) $("inpPdfUrl").value = "";
+      if ($("pdfCanvasWrap")) $("pdfCanvasWrap").classList.add("hidden");
+      if ($("pdfPageInfo")) $("pdfPageInfo").textContent = "0 / 0";
+      if ($("pdfOpenExternal")) $("pdfOpenExternal").classList.add("hidden");
+      if ($("pdfStatusMsg")) {
+        $("pdfStatusMsg").className = "alert alert-info";
+        $("pdfStatusMsg").textContent = "Carregue um PDF por URL pública (sincroniza a página com o aluno) ou abra um arquivo local para visualizar nesta tela.";
+        $("pdfStatusMsg").classList.remove("hidden");
       }
-      if (isTeacherUiMode && document.activeElement !== $("inpMeetUrl")) {
-        $("inpMeetUrl").value = safe;
-      }
+      updateTimerUI();
     }
 
     function subscribeToRoom(roomUid) {
-      detachRoomListener();
+      detachRoomListeners();
+      activeRoomUid = roomUid;
       currentSessionData = null;
+      currentAllowedEmails = [];
+      resetRoomStageState();
+      $("guestAccessBanner").classList.add("hidden");
+      $("roomCallActiveBanner").classList.add("hidden");
       if (!roomUid) {
         renderStage();
+        renderAllowedEmailsUI();
         return;
-      }
-
-      if (isTeacherUiMode) {
-        const stuName = studentsMap[roomUid]?.fullName || "Aluno";
-        $("remoteVideoLabel").textContent = stuName;
-        $("remotePlaceholderTxt").textContent = `Aguardando câmera de ${stuName}...`;
-        $("btnStartCall").classList.remove("hidden");
-      } else {
-        $("remoteVideoLabel").textContent = "Professor(a)";
-        $("remotePlaceholderTxt").textContent = "Aguardando chamada do professor...";
-        $("btnStartCall").classList.add("hidden");
       }
 
       unsubSession = onSnapshot(
         doc(db, "liveSessions", roomUid),
         (snap) => {
           $("rulesWarnBanner").classList.add("hidden");
+          $("guestAccessBanner").classList.add("hidden");
+
           if (!snap.exists()) {
             currentSessionData = null;
+            currentAllowedEmails = [];
             if (isTeacherUiMode) {
               const autoMeet = autoSuggestMeetUrlForStudent(roomUid);
               updateMeetFallbackUI(autoMeet);
-              $("meetAutoHint").textContent = autoMeet ? "Link preenchido automaticamente da sua Google Agenda." : "";
+              $("meetAutoHint").textContent = autoMeet ? "Link sugerido da Google Agenda." : "";
             } else {
               updateMeetFallbackUI("");
             }
             renderStage();
+            renderAllowedEmailsUI();
+            updateOverallCallBadge();
             return;
           }
 
           const data = snap.data() || {};
           currentSessionData = data;
+          currentAllowedEmails = Array.isArray(data.allowedEmails)
+            ? data.allowedEmails.map((e) => String(e || "").trim().toLowerCase()).filter(Boolean)
+            : [];
 
-          // Update fallback Meet URL
+          // Fallback Meet URL
           if (data.meetFallbackUrl) {
             updateMeetFallbackUI(data.meetFallbackUrl);
-            if (isTeacherUiMode) $("meetAutoHint").textContent = "Link salvo na sala e visível para o aluno.";
+            if (isTeacherUiMode) $("meetAutoHint").textContent = "Link salvo na sala e visível para todos.";
           } else if (isTeacherUiMode) {
             const autoMeet = autoSuggestMeetUrlForStudent(roomUid);
             updateMeetFallbackUI(autoMeet);
-            $("meetAutoHint").textContent = autoMeet ? "Sugerido da Google Agenda — clique em Salvar para compartilhar com o aluno." : "";
+            $("meetAutoHint").textContent = autoMeet ? "Sugerido da Google Agenda — clique em Salvar para compartilhar." : "";
           } else {
             updateMeetFallbackUI("");
           }
 
-          // Presentation sync (student always syncs unless explicitly in local preview!)
-          const shouldApplyStage = isTeacherUiMode
-            ? !pc // Keep teacher synced across refreshes without fighting active typing
-            : !studentLocalPreview;
-
-          if (shouldApplyStage || !isTeacherUiMode) {
-            if (!studentLocalPreview) {
+          // Presentation sync
+          if (!isTeacherUiMode && !studentLocalPreview) {
+            if (data.activeDeckId && (DECKS[data.activeDeckId] || data.activeDeckId === "free-board" || data.activeDeckId === "pdf-mode")) {
+              activeDeckId = data.activeDeckId;
+            }
+            if (typeof data.slideIndex === "number") activeSlideIdx = data.slideIndex;
+            if (typeof data.liveNotes === "string") liveNotesText = data.liveNotes;
+            if (Array.isArray(data.vocabItems)) vocabItems = data.vocabItems;
+            if (typeof data.pdfUrl === "string") currentPdfUrl = data.pdfUrl;
+            if (typeof data.pdfPage === "number") currentPdfPage = data.pdfPage;
+          } else if (isTeacherUiMode) {
+            if (!inCall) {
               if (data.activeDeckId && (DECKS[data.activeDeckId] || data.activeDeckId === "free-board" || data.activeDeckId === "pdf-mode")) {
                 activeDeckId = data.activeDeckId;
               }
               if (typeof data.slideIndex === "number") activeSlideIdx = data.slideIndex;
               if (typeof data.liveNotes === "string") liveNotesText = data.liveNotes;
-              if (Array.isArray(data.vocabItems)) vocabItems = data.vocabItems;
               if (typeof data.pdfUrl === "string") currentPdfUrl = data.pdfUrl;
               if (typeof data.pdfPage === "number") currentPdfPage = data.pdfPage;
             }
-          } else if (isTeacherUiMode) {
             if (Array.isArray(data.vocabItems)) vocabItems = data.vocabItems;
           }
 
@@ -2804,48 +3378,45 @@
           timerElapsedSec = Number(data.timerElapsedSec || 0);
           updateTimerUI();
 
-          // WebRTC Signaling handling
-          if (isTeacherUiMode) {
-            if (pc && data.callId === activeCallId && data.answer && !pc.remoteDescription) {
-              pc.setRemoteDescription(new RTCSessionDescription(data.answer))
-                .then(() => flushPendingCandidates())
-                .then(() => setCallStatus("badge-info", "Conectando..."))
-                .catch((err) => console.warn("Erro ao aplicar answer:", err));
-            }
-            if (data.callStatus === "ended" && pc && data.callId === activeCallId) {
-              showToast("O aluno encerrou a chamada.");
-              hangUpCall(false);
-            }
-          } else {
-            if (data.callStatus === "calling" && data.offer && data.callId && data.callId !== answeredCallId) {
-              $("incomingCallBox").classList.remove("hidden");
-              setCallStatus("badge-warn", "Professor chamando!");
-            } else if (data.callStatus === "ended") {
-              $("incomingCallBox").classList.add("hidden");
-              if (pc) {
-                showToast("O professor encerrou a chamada.");
-                hangUpCall(false);
-              } else {
-                setCallStatus("badge-neutral", "Pronto");
+          // Call active banner / remote end detection
+          if (!isTeacherUiMode) {
+            if (data.roomCallActive && !inCall) {
+              $("roomCallActiveBanner").classList.remove("hidden");
+            } else if (!data.roomCallActive) {
+              $("roomCallActiveBanner").classList.add("hidden");
+              if (inCall && Number(data.roomCallEndedAt || 0) > 0 && Number(data.roomCallEndedAt || 0) >= Number(data.roomCallStartedAt || 0)) {
+                showToast("O professor encerrou a chamada da sala.");
+                leaveRoomCall(true);
               }
             }
           }
 
+          // Attach peers roster listener once room doc exists
+          if (!unsubPeers) attachMeshListeners(roomUid);
+
           renderStage();
+          renderAllowedEmailsUI();
+          updateOverallCallBadge();
         },
         (err) => {
           console.warn("Erro ao ouvir liveSessions:", err);
           if (err?.code === "permission-denied") {
-            $("rulesWarnBanner").innerHTML = "<strong>Atenção:</strong> publique o arquivo <code>regras-demo-ajustadas-v3.txt</code> no Firebase Console (<code>lk-english-demo</code> → Firestore Database → Regras) para habilitar a sincronização ao vivo e vídeo WebRTC.";
-            $("rulesWarnBanner").classList.remove("hidden");
+            if (!isTeacherUiMode && activeRoomUid && currentUser && activeRoomUid !== currentUser.uid) {
+              $("guestAccessBanner").innerHTML = `<strong>Acesso não autorizado nesta sala:</strong> o e-mail <code>${esc(currentUser.email || "")}</code> ainda não foi adicionado pelo professor em <em>Outros Gmails autorizados</em>. Peça a liberação ou acesse <a href="./sala.html?own=1" style="color:inherit;font-weight:700;">sua própria sala</a>.`;
+              $("guestAccessBanner").classList.remove("hidden");
+            } else {
+              $("rulesWarnBanner").innerHTML = "<strong>Atenção:</strong> publique o arquivo <code>regras-demo-ajustadas-v4.txt</code> no Firebase Console (<code>lk-english-demo</code> → Firestore Database → Regras) para liberar salas multi-dispositivo e <code>allowedEmails</code>.";
+              $("rulesWarnBanner").classList.remove("hidden");
+            }
           }
           renderStage();
+          renderAllowedEmailsUI();
         }
       );
     }
 
     // =========================================================================
-    // TEACHER INITIAL DATA LOAD
+    // INITIAL LOAD: TEACHER & STUDENT/GUEST DISCOVERY
     // =========================================================================
     async function loadTeacherContext() {
       const sel = $("selStudentRoom");
@@ -2863,13 +3434,10 @@
             const email = String(p.email || "").trim().toLowerCase();
             if (email === TEACHER_EMAIL) return;
             const fullName = `${p.firstName || ""} ${p.lastName || ""}`.trim() || p.fullName || p.displayName || email || d.id;
-            const obj = {
-              uid: d.id,
-              fullName,
-              firstName: p.firstName || fullName.split(" ")[0] || "Aluno",
-              email,
-              accountStatus: p.accountStatus || "active"
-            };
+            const sec = Array.isArray(p.secondaryEmails)
+              ? Array.from(new Set(p.secondaryEmails.map((em) => String(em || "").trim().toLowerCase()).filter((em) => isValidEmail(em) && em !== email && em !== TEACHER_EMAIL)))
+              : [];
+            const obj = { uid: d.id, fullName, firstName: p.firstName || fullName.split(" ")[0] || "Aluno", email, secondaryEmails: sec, accountStatus: p.accountStatus || "active" };
             studentsList.push(obj);
             studentsMap[d.id] = obj;
           });
@@ -2884,8 +3452,9 @@
 
       if (!studentsList.length) {
         sel.innerHTML = `<option value="">Nenhum aluno cadastrado</option>`;
-        activeStudentUid = "";
+        activeRoomUid = "";
         renderStage();
+        renderAllowedEmailsUI();
         return;
       }
 
@@ -2894,52 +3463,90 @@
         return `<option value="${esc(s.uid)}">${esc(s.fullName)}${esc(stTag)}</option>`;
       }).join("");
 
-      const paramUid = new URLSearchParams(window.location.search).get("student") || "";
-      if (paramUid && studentsMap[paramUid]) {
-        activeStudentUid = paramUid;
-      } else {
-        const firstActive = studentsList.find((s) => s.accountStatus === "active") || studentsList[0];
-        activeStudentUid = firstActive.uid;
+      const params = new URLSearchParams(window.location.search);
+      const paramUid = params.get("room") || params.get("student") || "";
+      if (paramUid && studentsMap[paramUid]) activeRoomUid = paramUid;
+      else activeRoomUid = (studentsList.find((s) => s.accountStatus === "active") || studentsList[0]).uid;
+      sel.value = activeRoomUid;
+      if (isDemoAdminUser()) subscribeToRoom(activeRoomUid);
+      else { renderStage(); renderAllowedEmailsUI(); }
+    }
+
+    async function loadStudentOrGuestRoom(user) {
+      const params = new URLSearchParams(window.location.search);
+      const paramRoom = (params.get("room") || "").trim();
+      const forceOwn = params.get("own") === "1";
+      const myEmail = String(user.email || "").trim().toLowerCase();
+      guestRoomsList = [];
+      const selGuest = $("selGuestRooms");
+      selGuest.classList.add("hidden");
+
+      if (paramRoom) {
+        subscribeToRoom(paramRoom);
+        return;
       }
-      sel.value = activeStudentUid;
-      if (isDemoAdminUser()) {
-        subscribeToRoom(activeStudentUid);
+
+      // Check if this Gmail is authorized as guest/2nd email in any room
+      if (!forceOwn && myEmail) {
+        try {
+          const snap = await getDocs(query(collection(db, "liveSessions"), where("allowedEmails", "array-contains", myEmail)));
+          snap.forEach((d) => {
+            const data = d.data() || {};
+            guestRoomsList.push({ uid: d.id, name: data.studentName || "Sala compartilhada" });
+          });
+        } catch (err) {
+          console.warn("Busca de salas compartilhadas indisponível (verifique regras v4):", err);
+        }
+      }
+
+      if (guestRoomsList.length > 0) {
+        const opts = guestRoomsList.map((r) => `<option value="${esc(r.uid)}">Convidado: ${esc(r.name)}</option>`);
+        opts.push(`<option value="${esc(user.uid)}">Minha própria sala</option>`);
+        selGuest.innerHTML = opts.join("");
+        selGuest.value = guestRoomsList[0].uid;
+        selGuest.classList.remove("hidden");
+        subscribeToRoom(guestRoomsList[0].uid);
       } else {
-        renderStage();
+        subscribeToRoom(user.uid);
       }
     }
 
     // =========================================================================
-    // EVENT LISTENERS — PRESENTATION, BOARD, VOCAB, TIMER, DIARY
+    // EVENT LISTENERS
     // =========================================================================
     $("btnToggleDesktopSidebar").addEventListener("click", () => {
       $("viewApp").classList.toggle("sidebar-collapsed");
-      if (activeDeckId === "pdf-mode" && pdfDoc) {
-        setTimeout(() => renderPdfPageNum(currentPdfPage), 80);
-      }
+      if (activeDeckId === "pdf-mode" && pdfDoc) setTimeout(() => renderPdfPageNum(currentPdfPage), 80);
     });
 
-    $("selStudentRoom").addEventListener("change", () => {
+    $("selStudentRoom").addEventListener("change", async () => {
       const nextUid = $("selStudentRoom").value;
-      if (pc && !confirm("Trocar de aluno vai encerrar a chamada WebRTC atual. Continuar?")) {
-        $("selStudentRoom").value = activeStudentUid;
+      if (inCall && !confirm("Trocar de sala vai desconectar você da chamada atual. Continuar?")) {
+        $("selStudentRoom").value = activeRoomUid;
         return;
       }
-      activeStudentUid = nextUid;
-      if (isDemoAdminUser() && activeStudentUid) {
-        subscribeToRoom(activeStudentUid);
-      } else {
-        renderStage();
-      }
+      if (inCall) await leaveRoomCall(true);
+      activeRoomUid = nextUid;
+      if (isDemoAdminUser() && activeRoomUid) subscribeToRoom(activeRoomUid);
+      else { renderStage(); renderAllowedEmailsUI(); }
+    });
+
+    $("selGuestRooms").addEventListener("change", async () => {
+      const nextUid = $("selGuestRooms").value;
+      if (inCall) await leaveRoomCall(true);
+      studentLocalPreview = false;
+      subscribeToRoom(nextUid);
     });
 
     $("btnCopyRoomLink").addEventListener("click", async () => {
-      const link = new URL("./sala.html", window.location.href).href;
+      if (!activeRoomUid) { alert("Selecione um aluno primeiro."); return; }
+      const url = new URL("./sala.html", window.location.href);
+      url.searchParams.set("room", activeRoomUid);
       try {
-        await navigator.clipboard.writeText(link);
-        showToast("Link da sala copiado! Envie para o aluno abrir.");
+        await navigator.clipboard.writeText(url.href);
+        showToast("Link da sala copiado! Funciona no PC, no celular e para Gmails autorizados.");
       } catch {
-        prompt("Copie o link da sala para o aluno:", link);
+        prompt("Copie o link desta sala:", url.href);
       }
     });
 
@@ -2957,13 +3564,97 @@
       showToast("Sincronizado novamente com a tela do professor!");
     });
 
+    // Authorized Emails listeners
+    async function addAllowedEmail(raw) {
+      if (!requireDemoAdmin("Autorizar Gmail na sala")) return;
+      if (!activeRoomUid) return;
+      const email = String(raw || "").trim().toLowerCase();
+      if (!isValidEmail(email)) {
+        alert("Digite um endereço de e-mail válido (ex.: responsavel@gmail.com).");
+        return;
+      }
+      if (email === TEACHER_EMAIL) {
+        showToast("O professor já tem acesso automático a todas as salas.");
+        return;
+      }
+      if (currentAllowedEmails.includes(email)) {
+        showToast("Este Gmail já está autorizado.");
+        return;
+      }
+      const next = [...currentAllowedEmails, email];
+      currentAllowedEmails = next;
+      renderAllowedEmailsUI();
+      $("inpAllowedEmail").value = "";
+      const ok = await pushSessionPatch({ allowedEmails: next });
+      if (ok) showToast(`${email} autorizado nesta sala!`);
+    }
+    $("btnAddAllowedEmail").addEventListener("click", () => addAllowedEmail($("inpAllowedEmail").value));
+    $("inpAllowedEmail").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); addAllowedEmail($("inpAllowedEmail").value); }
+    });
+    $("suggestedSecondaryWrap").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add-suggested]");
+      if (btn) addAllowedEmail(btn.dataset.addSuggested);
+    });
+    $("allowedEmailsList").addEventListener("click", async (e) => {
+      const del = e.target.closest("[data-del-allowed]");
+      if (!del) return;
+      if (!requireDemoAdmin("Remover Gmail autorizado")) return;
+      const em = del.dataset.delAllowed;
+      const next = currentAllowedEmails.filter((x) => x !== em);
+      currentAllowedEmails = next;
+      renderAllowedEmailsUI();
+      await pushSessionPatch({ allowedEmails: next });
+      showToast(`${em} removido da sala.`);
+    });
+
+    // Mode picker & call controls
+    $("modePickerGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-call-mode]");
+      if (btn) selectModeUI(btn.dataset.callMode);
+    });
+    $("btnJoinCall").addEventListener("click", joinRoomCall);
+    $("btnLeaveCall").addEventListener("click", () => leaveRoomCall(true));
+    $("btnEndRoomAll").addEventListener("click", endRoomCallForAll);
+    $("btnFlipCam").addEventListener("click", flipCamera);
+    $("btnUnlockAudio").addEventListener("click", () => {
+      for (const entry of peerConns.values()) {
+        if (entry.videoEl && activeCallMode !== "camera_only") {
+          entry.videoEl.muted = false;
+          entry.videoEl.play().catch(() => {});
+        }
+      }
+      $("btnUnlockAudio").classList.add("hidden");
+      showToast("Áudio dos participantes ativado.");
+    });
+
+    $("btnPreviewCam").addEventListener("click", async () => {
+      if (localStream && !inCall) { stopLocalMediaOnly(); return; }
+      const prev = selectedCallMode === "observer" || selectedCallMode === "audio_only" ? "video_audio" : selectedCallMode;
+      const res = await acquireMediaForMode(prev);
+      if (res && res !== "__ERROR__") syncMediaControlsUI();
+    });
+    $("btnToggleMic").addEventListener("click", () => {
+      if (!localStream || !localStream.getAudioTracks().length) return;
+      micEnabled = !micEnabled;
+      localStream.getAudioTracks().forEach((t) => { t.enabled = micEnabled; });
+      syncMediaControlsUI();
+      if (inCall) writePeerPresence();
+    });
+    $("btnToggleCam").addEventListener("click", () => {
+      if (!localStream || !localStream.getVideoTracks().length) return;
+      camEnabled = !camEnabled;
+      localStream.getVideoTracks().forEach((t) => { t.enabled = camEnabled; });
+      syncMediaControlsUI();
+      if (inCall) writePeerPresence();
+    });
+
+    // Slide & Deck Controls
     $("selDeck").addEventListener("change", () => {
       activeDeckId = $("selDeck").value;
       activeSlideIdx = 0;
       renderStage();
-      if (canWriteSession()) {
-        pushSessionPatch({ activeDeckId, slideIndex: 0 });
-      }
+      if (canWriteSession()) pushSessionPatch({ activeDeckId, slideIndex: 0 });
     });
 
     function goToSlide(idx) {
@@ -2973,14 +3664,10 @@
       if (clamped === activeSlideIdx) return;
       activeSlideIdx = clamped;
       renderStage();
-      if (canWriteSession()) {
-        pushSessionPatch({ activeDeckId, slideIndex: clamped });
-      }
+      if (canWriteSession()) pushSessionPatch({ activeDeckId, slideIndex: clamped });
     }
-
     $("btnPrevSlide").addEventListener("click", () => goToSlide(activeSlideIdx - 1));
     $("btnNextSlide").addEventListener("click", () => goToSlide(activeSlideIdx + 1));
-
     $("slideDotsBar").addEventListener("click", (e) => {
       const dot = e.target.closest("[data-dot-idx]");
       if (dot) goToSlide(Number(dot.dataset.dotIdx));
@@ -2988,10 +3675,7 @@
 
     document.addEventListener("click", (e) => {
       const sp = e.target.closest("[data-speak]");
-      if (sp) {
-        speakText(sp.dataset.speak);
-        return;
-      }
+      if (sp) { speakText(sp.dataset.speak); return; }
       const dv = e.target.closest("[data-del-vocab]");
       if (dv) {
         if (!requireDemoAdmin("Remover item do vocabulário ao vivo")) return;
@@ -3002,7 +3686,6 @@
       }
     });
 
-    // Keyboard slide nav
     document.addEventListener("keydown", (e) => {
       const tag = (document.activeElement?.tagName || "").toLowerCase();
       if (tag === "input" || tag === "textarea" || tag === "select") return;
@@ -3036,7 +3719,7 @@
       if (!requireDemoAdmin("Sincronizar quadro livre")) return;
       liveNotesText = $("inpLiveNotes").value;
       const ok = await pushSessionPatch({ activeDeckId: "free-board", liveNotes: liveNotesText });
-      if (ok) showToast("Quadro sincronizado com o aluno!");
+      if (ok) showToast("Quadro sincronizado com todos da sala!");
     });
     $("btnClearBoard").addEventListener("click", async () => {
       if (!requireDemoAdmin("Limpar quadro livre")) return;
@@ -3057,16 +3740,11 @@
     }
     $("btnLoadPdfUrl").addEventListener("click", async () => {
       const safe = safeHttpsUrl($("inpPdfUrl").value.trim());
-      if (!safe) {
-        alert("Informe uma URL válida começando com https://");
-        return;
-      }
+      if (!safe) { alert("Informe uma URL válida começando com https://"); return; }
       currentPdfUrl = safe;
       currentPdfPage = 1;
       await openPdfSource(safe, 1, true);
-      if (canWriteSession()) {
-        pushSessionPatch({ activeDeckId: "pdf-mode", pdfUrl: safe, pdfPage: 1 });
-      }
+      if (canWriteSession()) pushSessionPatch({ activeDeckId: "pdf-mode", pdfUrl: safe, pdfPage: 1 });
     });
     $("inpPdfLocal").addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
@@ -3104,7 +3782,7 @@
       renderVocabBoard();
       if (canWriteSession()) {
         await pushSessionPatch({ vocabItems: next });
-        showToast("Expressão sincronizada com o aluno!");
+        showToast("Expressão sincronizada com todos da sala!");
       } else {
         showToast("Expressão adicionada localmente.");
       }
@@ -3134,43 +3812,15 @@
       await pushSessionPatch({ timerRunning: false, timerStartedAt: 0, timerElapsedSec: 0 });
     });
 
-    // WebRTC Buttons
-    $("btnStartCall").addEventListener("click", startTeacherCall);
-    $("btnAnswerVideo").addEventListener("click", () => answerIncomingCall(true));
-    $("btnAnswerAudio").addEventListener("click", () => answerIncomingCall(false));
-    $("btnHangUp").addEventListener("click", () => hangUpCall(true));
-
-    $("btnPreviewCam").addEventListener("click", async () => {
-      if (localStream && !pc) {
-        stopLocalMediaOnly();
-        return;
-      }
-      await acquireLocalMedia(true);
-    });
-    $("btnToggleMic").addEventListener("click", () => {
-      if (!localStream) return;
-      micEnabled = !micEnabled;
-      localStream.getAudioTracks().forEach((t) => { t.enabled = micEnabled; });
-      syncMediaButtons();
-    });
-    $("btnToggleCam").addEventListener("click", () => {
-      if (!localStream) return;
-      camEnabled = !camEnabled;
-      localStream.getVideoTracks().forEach((t) => { t.enabled = camEnabled; });
-      syncMediaButtons();
-    });
-
+    // Meet fallback URL save
     $("btnSaveMeetUrl").addEventListener("click", async () => {
       if (!requireDemoAdmin("Salvar link do Google Meet de reserva")) return;
       const raw = $("inpMeetUrl").value.trim();
       const safe = raw ? safeHttpsUrl(raw) : "";
-      if (raw && !safe) {
-        alert("Insira uma URL HTTPS válida (ex.: https://meet.google.com/abc-defg-hij).");
-        return;
-      }
+      if (raw && !safe) { alert("Insira uma URL HTTPS válida (ex.: https://meet.google.com/abc-defg-hij)."); return; }
       updateMeetFallbackUI(safe);
       const ok = await pushSessionPatch({ meetFallbackUrl: safe });
-      if (ok) showToast(safe ? "Link do Meet salvo e enviado ao aluno!" : "Link do Meet removido.");
+      if (ok) showToast(safe ? "Link do Meet salvo para todos!" : "Link do Meet removido.");
     });
 
     // TURN Settings localStorage
@@ -3181,12 +3831,11 @@
       $("inpTurnPass").value = t.credential || "";
     }
     $("btnSaveTurn").addEventListener("click", () => {
-      const obj = {
+      localStorage.setItem(TURN_LS_KEY, JSON.stringify({
         url: $("inpTurnUrl").value.trim(),
         username: $("inpTurnUser").value.trim(),
         credential: $("inpTurnPass").value
-      };
-      localStorage.setItem(TURN_LS_KEY, JSON.stringify(obj));
+      }));
       showToast("Configuração TURN salva neste navegador!");
     });
     $("btnClearTurn").addEventListener("click", () => {
@@ -3198,32 +3847,24 @@
     // Send to Diário (classLogs) Modal
     $("btnOpenDiaryModal").addEventListener("click", () => {
       if (!requireDemoAdmin("Enviar resumo para o Diário de Classe")) return;
-      if (!activeStudentUid || !studentsMap[activeStudentUid]) {
-        alert("Selecione um aluno primeiro.");
-        return;
-      }
-      const stu = studentsMap[activeStudentUid];
+      if (!activeRoomUid || !studentsMap[activeRoomUid]) { alert("Selecione um aluno primeiro."); return; }
+      const stu = studentsMap[activeRoomUid];
       $("dmStudent").value = `${stu.fullName} (${stu.email})`;
       $("dmDate").value = todayISO();
       $("dmTime").value = nowHHMM();
       $("dmDuration").value = Math.max(30, Math.round((timerElapsedSec + (timerRunning ? Math.floor((Date.now() - timerStartedAt) / 1000) : 0)) / 60) || 60);
-      const deckTitle = DECKS[activeDeckId]?.title || (activeDeckId === "pdf-mode" ? "Leitura / Conversação em PDF" : "Aula de Conversação (Quadro Livre)");
-      $("dmTopic").value = deckTitle;
-
+      $("dmTopic").value = DECKS[activeDeckId]?.title || (activeDeckId === "pdf-mode" ? "Leitura / Conversação em PDF" : "Aula de Conversação (Quadro Livre)");
       const lines = [];
       if (liveNotesText.trim()) lines.push(liveNotesText.trim());
       if (vocabItems.length) {
         lines.push("Vocabulário da aula:");
-        vocabItems.slice(0, 18).forEach((it) => {
-          lines.push(`• ${it.term}${it.meaning ? " — " + it.meaning : ""}`);
-        });
+        vocabItems.slice(0, 18).forEach((it) => lines.push(`• ${it.term}${it.meaning ? " — " + it.meaning : ""}`));
       }
       $("dmSummary").value = lines.join("\n").slice(0, 800);
       $("dmHomework").value = "";
       $("dmPublish").checked = false;
       $("diaryModal").classList.remove("hidden");
     });
-
     $("btnCloseDiaryModal").addEventListener("click", () => $("diaryModal").classList.add("hidden"));
     $("btnCancelDiaryModal").addEventListener("click", () => $("diaryModal").classList.add("hidden"));
     $("diaryModal").addEventListener("click", (e) => { if (e.target === $("diaryModal")) $("diaryModal").classList.add("hidden"); });
@@ -3231,12 +3872,12 @@
     $("diaryForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!requireDemoAdmin("Salvar aula em classLogs")) return;
-      const stu = studentsMap[activeStudentUid];
+      const stu = studentsMap[activeRoomUid];
       const date = $("dmDate").value;
       if (!stu || !date) return;
       $("btnSaveDiaryLog").disabled = true;
       try {
-        const payload = {
+        await addDoc(collection(db, "classLogs"), {
           uid: stu.uid,
           studentName: stu.fullName,
           studentEmail: stu.email,
@@ -3267,8 +3908,7 @@
           pacoteId: "",
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp()
-        };
-        await addDoc(collection(db, "classLogs"), payload);
+        });
         $("diaryModal").classList.add("hidden");
         showToast("Aula salva no Diário de Classe (classLogs)!");
       } catch (err) {
@@ -3324,16 +3964,8 @@
       try {
         if (authMode === "signup") {
           const pw2 = $("loginPasswordConfirm").value;
-          if (pw.length < 6) {
-            $("loginError").textContent = "A senha deve ter pelo menos 6 caracteres.";
-            $("loginError").classList.remove("hidden");
-            return;
-          }
-          if (pw !== pw2) {
-            $("loginError").textContent = "As senhas não coincidem.";
-            $("loginError").classList.remove("hidden");
-            return;
-          }
+          if (pw.length < 6) { $("loginError").textContent = "A senha deve ter pelo menos 6 caracteres."; $("loginError").classList.remove("hidden"); return; }
+          if (pw !== pw2) { $("loginError").textContent = "As senhas não coincidem."; $("loginError").classList.remove("hidden"); return; }
           await createUserWithEmailAndPassword(auth, email, pw);
           setAuthMode("login");
         } else {
@@ -3351,7 +3983,6 @@
       }
     });
 
-    // Login com Google (Gmail) — Demo
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: "select_account" });
     document.getElementById("btnGoogleLogin")?.addEventListener("click", async () => {
@@ -3378,12 +4009,15 @@
     });
 
     $("btnLogout").addEventListener("click", async () => {
-      await hangUpCall(false);
+      await leaveRoomCall(true);
       await signOut(auth);
     });
 
-    window.addEventListener("beforeunload", () => {
-      resetPeerConnectionOnly();
+    window.addEventListener("pagehide", () => {
+      if (inCall && activeRoomUid) {
+        deleteDoc(doc(db, "liveSessions", activeRoomUid, "peers", myPeerId)).catch(() => {});
+      }
+      closeAllPeerEntries();
       stopLocalMediaOnly();
     });
 
@@ -3394,7 +4028,8 @@
       $("btnToggleDesktopSidebar").classList.toggle("hidden", !user);
 
       if (!user) {
-        detachRoomListener();
+        await leaveRoomCall(false);
+        detachRoomListeners();
         isTeacherUiMode = false;
         syncDemoBannerRole(null);
         $("topModeSwitch").classList.add("hidden");
@@ -3418,7 +4053,12 @@
         sw.href = "./sala.html?mode=teacher";
       }
 
-      // Toggle teacher/student UI sections
+      // Restore saved device nickname if any
+      const savedDevName = localStorage.getItem(DEVNAME_LS_KEY) || "";
+      if (savedDevName) $("inpDeviceLabel").value = savedDevName;
+      else if (isTeacherUiMode) $("inpDeviceLabel").value = "Prof. Demo";
+      else if (user.displayName) $("inpDeviceLabel").value = String(user.displayName).trim().split(/\s+/)[0];
+
       $("sidebarTeacher").classList.toggle("hidden", !isTeacherUiMode);
       $("sidebarStudent").classList.toggle("hidden", isTeacherUiMode);
       $("teacherRoomPickerWrap").classList.toggle("hidden", !isTeacherUiMode);
@@ -3427,8 +4067,10 @@
       $("btnTimerReset").classList.toggle("hidden", !isTeacherUiMode);
       $("btnOpenDiaryModal").classList.toggle("hidden", !isTeacherUiMode);
       $("teacherMeetCfgWrap").classList.toggle("hidden", !isTeacherUiMode);
-      $("btnStartCall").classList.toggle("hidden", !isTeacherUiMode);
+      $("teacherAllowedEmailsWrap").classList.toggle("hidden", !isTeacherUiMode);
 
+      selectModeUI("video_audio");
+      syncMediaControlsUI();
       loadTurnFields();
       startTimerTicker();
       setOnlyView("viewApp");
@@ -3437,7 +4079,7 @@
         await loadTeacherContext();
       } else {
         studentLocalPreview = false;
-        subscribeToRoom(user.uid);
+        await loadStudentOrGuestRoom(user);
       }
     });
   </script>
