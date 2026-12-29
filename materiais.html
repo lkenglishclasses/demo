@@ -40,14 +40,17 @@
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
     }
     .hidden { display: none !important; }
 
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      height: 66px;
-      padding: 0 22px;
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -150,6 +153,49 @@
     .cefr-B2 { background: var(--cefr-b2); color: #ffffff; }
     .cefr-C1 { background: var(--cefr-c1); color: #ffffff; }
     .cefr-C2 { background: var(--cefr-c2); color: #ffffff; }
+    .series-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .series-lab { background: #e1f4f1; color: #15665a; border: 1px solid #b5dfd8; }
+    .series-basic { background: #e3f5ed; color: #11664a; border: 1px solid #b4decb; }
+    .series-spin { background: #fff4d1; color: #6e5200; border: 1px solid #eed278; }
+    .series-intermediate { background: #fff0e2; color: #9c4a00; border: 1px solid #f4cc9e; }
+    .series-advanced { background: #fbe6ef; color: #981348; border: 1px solid #ecb7cd; }
+    .series-video { background: #e8eefb; color: #142c5c; border: 1px solid #c5d4f0; }
+    .badge-video { background: #fdeee8; color: #a33214; border: 1px solid #f5cbbf; }
+
+    .sub-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: -6px 0 16px;
+    }
+    .filter-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1);
+    }
+
 
     .center-wrap {
       min-height: calc(100vh - 66px);
@@ -264,11 +310,215 @@
       background: #fafcff;
     }
 
-    @media (max-width: 640px) {
-      .topbar { height: auto; padding: 10px 14px; flex-wrap: wrap; }
-      .card { padding: 16px; }
+
+    .personal-folder-card {
+      background: linear-gradient(135deg, #f4f7fd 0%, #ffffff 100%);
+      border: 1.5px solid #c9d6ef;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
     }
-  
+    .pf-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .pf-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .pf-meta { min-width: 0; }
+    .pf-kicker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .pf-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .pf-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .pf-tip {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .pf-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .card { padding: 16px; }
+      .personal-folder-card { padding: 16px; }
+      .pf-actions { width: 100%; }
+      .pf-actions .btn { width: 100%; }
+    }
+    /* App Shell & Collapsible Sidebar */
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card {
+      min-width: 0;
+    }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      text-decoration: none;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .student-box { max-width: 560px; }
+    .student-box h1 { font-size: 1.35rem; color: var(--primary); margin-bottom: 8px; }
+    .student-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    @media (max-width: 860px) {
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; gap: 8px; flex-wrap: nowrap; }
+      .brand { gap: 8px; font-size: 0.96rem; line-height: 1.2; min-width: 0; }
+      .brand-badge { width: 40px; height: 40px; }
+      .topbar-right { gap: 6px; flex-shrink: 0; }
+      .topbar .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 64px; }
+      .sidebar {
+        position: static;
+        display: block;
+        padding: 10px;
+      }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .mobile-menu-toggle:hover { background: #e6ebf5; }
+      .mobile-menu-toggle:focus-visible {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.14);
+      }
+      .sidebar.is-open .mobile-menu-toggle {
+        background: #edf1f9;
+        border-color: #c5d2eb;
+      }
+      .mobile-menu-lead {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .mobile-menu-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        justify-content: flex-end;
+      }
+      .mobile-menu-current {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 185px;
+      }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .mobile-menu-toggle .icon-chev {
+        flex-shrink: 0;
+        transition: transform 0.18s ease;
+      }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev {
+        transform: rotate(180deg);
+      }
+      .sidebar-nav {
+        display: none;
+      }
+      .sidebar.is-open .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .nav-btn { width: 100%; margin-bottom: 0; padding: 10px 13px; font-size: 0.9rem; }
+      .nav-divider { display: block; margin: 6px 4px; }
+      .card { padding: 18px; }
+    }
+
     /* === MODO PERFIL DE TESTES (DEMO) === */
     .demo-test-banner {
       background: #fff6dc;
@@ -368,19 +618,13 @@
       <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></span>
       <span>LK English Classes</span>
     </a>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <div class="topbar-right">
       <a class="btn btn-sm btn-mode-switch" href="./materiais-professor.html?mode=teacher">👨‍🏫 Modo Professor</a>
-      <a class="btn btn-sm" href="./portal.html">Meu Portal</a>
-      <a id="topAgendaLink" class="btn btn-sm" href="./agenda.html">Agenda</a>
-      <a id="topDiaryLink" class="btn btn-sm" href="./diario.html">Diário</a>
-      <a id="topEvalLink" class="btn btn-sm" href="./avaliacoes.html">Avaliações</a>
-      <a id="topVkLink" class="btn btn-sm" href="./licoes-vk.html">Lições VK</a>
-      <a id="topExercisesLink" class="btn btn-sm" href="./index.html">Exercícios</a>
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
       <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
     </div>
   </header>
   <div id="demoTestBanner" class="demo-test-banner" role="status">⚠️ <strong>Modo perfil de testes:</strong> este é um modo perfil de testes com funcionalidades reduzidas. Use apenas dados fictícios.<span id="demoAdminBadge" class="demo-admin-pill hidden">Admin Demo</span></div>
-
 
   <main id="viewLoading" class="center-wrap">
     <div class="box-card" style="text-align:center;">
@@ -391,22 +635,30 @@
   <main id="viewLogin" class="center-wrap hidden">
     <div class="box-card">
       <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></div>
-      <h1 style="font-size:1.35rem; color:var(--primary); margin-bottom:6px; text-align:center;">Biblioteca de Materiais</h1>
-      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; text-align:center;">Entre com seu e-mail e senha para acessar livros, aulas de conversação e textos de leitura.</p>
-      <div id="loginError" class="badge badge-bad hidden" style="margin-bottom:12px; padding:8px 12px; border-radius:10px; width:100%;"></div>
-      <div id="loginMsg" class="alert alert-info hidden" style="margin-bottom:12px; padding:8px 12px; border-radius:10px; font-size:0.84rem;"></div>
+      <h2 id="loginHeading" data-base-title="Biblioteca de Materiais (Demo)" style="color:var(--primary); text-align:center; margin-bottom:6px;">Biblioteca de Materiais (Demo)</h2>
+      <p style="color:var(--muted); font-size:0.9rem; text-align:center; margin-bottom:16px;">Modo perfil de testes: entre com seu e-mail ou crie uma conta gratuita para explorar o painel com funcionalidades reduzidas.</p>
+      <div id="loginError" class="alert alert-bad hidden"></div>
+      <div id="loginMsg" class="demo-lock-note hidden" style="background:#e7f6ec;border-color:#b4e2c6;color:#136c38;"></div>
       <form id="loginForm">
-        <label class="fl" for="loginEmail">E-mail</label>
-        <input id="loginEmail" class="input" type="email" required style="margin-bottom:12px;" />
-        <label class="fl" for="loginPassword">Senha</label>
-        <input id="loginPassword" class="input" type="password" required style="margin-bottom:16px;" />
-        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+        <div class="field">
+          <label class="fl" for="loginEmail">E-mail</label>
+          <input id="loginEmail" class="input" type="email" required autocomplete="email" placeholder="seuemail@exemplo.com" />
+        </div>
+        <div class="field">
+          <label class="fl" for="loginPassword">Senha</label>
+          <input id="loginPassword" class="input" type="password" required autocomplete="current-password" placeholder="Mínimo 6 caracteres" />
+        </div>
+        <div id="signupConfirmWrap" class="field hidden">
+          <label class="fl" for="loginPasswordConfirm">Confirmar senha</label>
+          <input id="loginPasswordConfirm" class="input" type="password" autocomplete="new-password" placeholder="Repita a senha" />
+        </div>
+        <button id="btnLoginSubmit" class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
       </form>
       <div class="demo-auth-actions">
-        <a class="btn" style="width:100%;" href="./portal.html?signup=1">Primeiro acesso? Criar conta de teste</a>
+        <button id="btnToggleAuthMode" class="btn" style="width:100%;" type="button">Primeiro acesso? Criar conta de teste</button>
         <div class="demo-auth-link-row">
           <button id="btnForgotPw" class="demo-text-btn" type="button">Esqueci minha senha</button>
-          <a href="./portal.html" style="color:var(--muted);text-decoration:none;">Voltar ao Portal →</a>
+          <a href="./materiais-professor.html?mode=teacher" style="color:var(--muted);text-decoration:none;">Ir para Modo Professor →</a>
         </div>
       </div>
     </div>
@@ -420,22 +672,83 @@
     </div>
   </main>
 
-  <main id="viewBlocked" class="center-wrap hidden">
-    <div class="box-card">
-      <div id="blockedBadgeWrap" style="margin-bottom:10px;"></div>
-      <h1 id="blockedTitle" style="font-size:1.3rem; color:var(--primary); margin-bottom:8px;">Materiais indisponíveis</h1>
-      <p id="blockedText" style="color:var(--muted); font-size:0.92rem; margin-bottom:18px;"></p>
-      <div id="blockedActions" class="btn-stack"></div>
-    </div>
-  </main>
+  <main id="viewStudent" class="shell hidden">
+    <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="matStudentNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">📚 Livros de Gramática</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="matStudentNav" class="sidebar-nav">
+        <a class="nav-btn" href="./portal.html">📊 Painel de Controle</a>
+        <a class="nav-btn side-study-link" href="./agenda.html">📅 Agenda</a>
+        <a id="sideFinanceLink" class="nav-btn hidden" href="./financeiro.html">💰 Financeiro</a>
+        <a class="nav-btn" href="./portal.html?nav=account">👤 Minha Conta</a>
+        <div class="nav-divider"></div>
+        <a class="nav-btn side-study-link" href="./avaliacoes.html">📋 Avaliações</a>
+        <a class="nav-btn side-study-link" href="./index.html">📘 Exercícios / Homework</a>
+        <a class="nav-btn side-study-link" href="./diario.html">📓 Meu Diário</a>
+        <a class="nav-btn side-leveling-link" href="./nivelamento.html">📝 Nivelamento</a>
+        <div class="nav-divider"></div>
+        <a class="nav-btn side-study-link side-mat-link" data-side-tab="conversation" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
+        <a id="sideLicoesVkLink" class="nav-btn side-study-link" href="./licoes-vk.html">🧩 Lições VK (A1–B2+)</a>
+        <a class="nav-btn side-study-link side-mat-link" data-side-tab="grammar" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
+        <a class="nav-btn side-study-link side-mat-link" data-side-tab="reading" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
+        <a class="nav-btn side-study-link" href="./vocab.html">🖼️ Vocabulário &amp; Pronúncia</a>
+      </div>
+    </aside>
 
-  <main id="viewLibrary" class="wrap hidden">
+    <section>
+      <div id="viewBlocked" class="hidden">
+        <div class="card student-box">
+          <div id="blockedBadgeWrap" style="margin-bottom:10px;"></div>
+          <h1 id="blockedTitle" style="font-size:1.3rem; color:var(--primary); margin-bottom:8px;">Materiais indisponíveis</h1>
+          <p id="blockedText" style="color:var(--muted); font-size:0.92rem; margin-bottom:18px;"></p>
+          <div id="blockedActions" class="btn-stack"></div>
+        </div>
+      </div>
+
+      <div id="viewLibrary" class="hidden">
     <div id="pausedBanner" class="alert alert-warn hidden"></div>
+
+    <section id="personalFolderCard" class="personal-folder-card hidden" aria-label="Minha pasta pessoal no Google Drive">
+      <div class="pf-left">
+        <div class="pf-icon" aria-hidden="true">📁</div>
+        <div class="pf-meta">
+          <div class="pf-kicker">
+            <span class="badge badge-info">Exclusiva para você</span>
+            <span class="badge badge-neutral">Google Drive</span>
+          </div>
+          <h2 class="pf-title">Minha Pasta Pessoal no Google Drive</h2>
+          <p id="personalFolderNote" class="pf-desc">Acesse seus livros, cadernos de aula e atividades individuais separados diretamente no Google Drive.</p>
+          <span class="pf-tip">Use a mesma conta Google autorizada pelo professor para abrir a pasta.</span>
+        </div>
+      </div>
+      <div class="pf-actions">
+        <a id="personalFolderBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Abrir minha pasta ↗</a>
+      </div>
+    </section>
+
     <div class="card">
       <div class="hero-head">
         <div>
           <h1 style="font-size:1.4rem; color:var(--primary); margin-bottom:3px;">Biblioteca de Materiais</h1>
-          <p style="color:var(--muted); font-size:0.9rem;">Seus materiais liberados abrem diretamente no Google Drive.</p>
+          <p style="color:var(--muted); font-size:0.9rem;">Seus materiais liberados (Google Drive, YouTube e links externos), organizados por nível e série.</p>
         </div>
         <div id="myLevelBox"></div>
       </div>
@@ -447,12 +760,26 @@
           <button class="tab-btn" data-tab="reading" type="button">Textos e Leitura (<span id="cntReading">0</span>)</button>
         </div>
         <div style="min-width:230px; flex:1; max-width:340px;">
-          <input id="searchInput" class="input" type="search" placeholder="Buscar título ou tema..." />
+          <input id="searchInput" class="input" type="search" placeholder="Buscar título, série ou tema..." />
         </div>
+      </div>
+
+      <div id="subFiltersBar" class="sub-filters hidden">
+        <label id="seriesFilterWrap" class="hidden" style="display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; color:var(--muted); font-weight:700;">
+          <span>Série:</span>
+          <select id="seriesFilter" class="filter-select" aria-label="Filtrar por série"></select>
+        </label>
+        <label id="formatFilterWrap" class="hidden" style="display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; color:var(--muted); font-weight:700;">
+          <span>Formato:</span>
+          <select id="formatFilter" class="filter-select" aria-label="Filtrar por formato"></select>
+        </label>
+        <button id="btnClearFilters" class="btn btn-sm hidden" type="button" style="padding:4px 10px; font-size:0.75rem;">Limpar filtros</button>
       </div>
 
       <div id="materialsContainer"></div>
     </div>
+      </div>
+    </section>
   </main>
 
   <script type="module">
@@ -462,6 +789,7 @@
       onAuthStateChanged,
       signInWithEmailAndPassword,
       signOut,
+      createUserWithEmailAndPassword,
       sendPasswordResetEmail
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
@@ -485,7 +813,27 @@
     };
 
     const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
-    function syncDemoBannerRole(u) { const b = $("demoAdminBadge"); if (b) b.classList.toggle("hidden", !(u && (u.email || "").toLowerCase() === TEACHER_EMAIL)); }
+
+    function isDemoAdminUser(u = auth.currentUser) {
+      return Boolean(u && String(u.email || "").toLowerCase() === TEACHER_EMAIL);
+    }
+    function notifyDemoLimit(actionLabel) {
+      const msg = `Modo perfil de testes: "${actionLabel}" está desativado para visitantes. Apenas o administrador da demo pode alterar ou exportar dados globais.`;
+      if (typeof showToast === "function") showToast(msg);
+      else alert(msg);
+    }
+    function requireDemoAdmin(actionLabel) {
+      if (isDemoAdminUser()) return true;
+      notifyDemoLimit(actionLabel);
+      return false;
+    }
+    function syncDemoBannerRole(user) {
+      const badge = $("demoAdminBadge");
+      if (badge) badge.classList.toggle("hidden", !isDemoAdminUser(user));
+      const lockNote = $("demoLockNote");
+      if (lockNote) lockNote.classList.toggle("hidden", !user || isDemoAdminUser(user));
+    }
+
     const CEFR_MAP = {
       A1: "Beginner",
       A2: "Elementary",
@@ -494,6 +842,14 @@
       C1: "Advanced",
       C2: "Mastery"
     };
+    const SERIES_META = {
+      "LAB":                { cls: "series-lab",          label: "LAB" },
+      "Basic":              { cls: "series-basic",        label: "Basic" },
+      "SPIN":               { cls: "series-spin",         label: "SPIN" },
+      "Intermediate":       { cls: "series-intermediate", label: "Intermediate" },
+      "Advanced":           { cls: "series-advanced",     label: "Advanced" },
+      "Vídeo / Tema livre": { cls: "series-video",        label: "Vídeo / Tema livre" }
+    };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -501,7 +857,11 @@
 
     let items = [];
     let myLevel = "";
+    let myFolderUrl = "";
+    let myFolderNote = "";
     let activeTab = resolveInitialTab();
+    let activeSeriesFilter = "ALL";
+    let activeFormatFilter = "ALL";
 
     const $ = (id) => document.getElementById(id);
 
@@ -544,6 +904,24 @@
       el.style.pointerEvents = disabled ? "none" : "auto";
       el.style.opacity = disabled ? "0.45" : "1";
       el.setAttribute("aria-disabled", disabled ? "true" : "false");
+      el.tabIndex = disabled ? -1 : 0;
+    }
+
+    function syncStudentNav(profile, isFinanceHidden = true) {
+      const finLink = $("sideFinanceLink");
+      if (!profile) {
+        document.querySelectorAll(".side-study-link, .side-leveling-link").forEach((el) => setLinkDisabled(el, true));
+        if (finLink) finLink.classList.add("hidden");
+        return;
+      }
+      const st = profile.accountStatus || "active";
+      const disableStudy = st === "pending" || st === "placement" || st === "inactive";
+      const disableLeveling = st === "pending" || st === "inactive";
+      document.querySelectorAll(".side-study-link").forEach((el) => setLinkDisabled(el, disableStudy));
+      document.querySelectorAll(".side-leveling-link").forEach((el) => setLinkDisabled(el, disableLeveling));
+      if (finLink) {
+        finLink.classList.toggle("hidden", Boolean(isFinanceHidden || disableStudy));
+      }
     }
 
     function showBlocked(badgeHtml, title, text, actionsHtml = "") {
@@ -568,9 +946,56 @@
     }
 
     function setOnlyView(id) {
-      ["viewLoading", "viewLogin", "viewTeacherNotice", "viewBlocked", "viewLibrary"].forEach((v) => {
+      const inStudent = id === "viewBlocked" || id === "viewLibrary";
+      ["viewLoading", "viewLogin", "viewTeacherNotice"].forEach((v) => {
         $(v).classList.toggle("hidden", v !== id);
       });
+      $("viewStudent").classList.toggle("hidden", !inStudent);
+      ["viewBlocked", "viewLibrary"].forEach((v) => {
+        $(v).classList.toggle("hidden", v !== id);
+      });
+    }
+
+    function isGoogleDriveUrl(url) {
+      try {
+        const h = new URL(url).hostname.toLowerCase();
+        return h === "drive.google.com" || h === "docs.google.com";
+      } catch {
+        return false;
+      }
+    }
+
+    function isYouTubeUrl(url) {
+      try {
+        const h = new URL(url).hostname.toLowerCase();
+        return h === "youtu.be" || h.endsWith("youtube.com");
+      } catch {
+        return false;
+      }
+    }
+
+    function seriesBadge(series) {
+      const s = String(series || "").trim();
+      if (!s) return "";
+      const meta = SERIES_META[s];
+      if (!meta) return `<span class="badge badge-neutral">${esc(s)}</span>`;
+      return `<span class="series-pill ${esc(meta.cls)}">${esc(meta.label)}</span>`;
+    }
+
+    function formatBadge(fmt) {
+      const f = String(fmt || "PDF").trim() || "PDF";
+      if (f === "Vídeo") return `<span class="badge badge-video">🎬 Vídeo</span>`;
+      return `<span class="badge badge-neutral">${esc(f)}</span>`;
+    }
+
+    function actionButtonLabel(href, fmt) {
+      const f = String(fmt || "").trim();
+      if (isYouTubeUrl(href)) return "Assistir no YouTube ↗";
+      if (isGoogleDriveUrl(href)) {
+        return f === "Vídeo" ? "Assistir no Google Drive ↗" : "Abrir no Google Drive ↗";
+      }
+      if (f === "Vídeo") return "Assistir vídeo ↗";
+      return "Abrir material ↗";
     }
 
     function cefrBadge(code, withName = false) {
@@ -578,9 +1003,51 @@
       return `<span class="cefr-pill cefr-${esc(code)}">${esc(code)}${withName ? " — " + esc(CEFR_MAP[code]) : ""}</span>`;
     }
 
+    function syncSubFilters(tabItems) {
+      const seriesOrder = Object.keys(SERIES_META);
+      const seriesPresent = Array.from(new Set(tabItems.map((m) => String(m.series || "").trim()).filter(Boolean)))
+        .sort((a, b) => {
+          const ia = seriesOrder.indexOf(a);
+          const ib = seriesOrder.indexOf(b);
+          if (ia !== -1 && ib !== -1) return ia - ib;
+          if (ia !== -1) return -1;
+          if (ib !== -1) return 1;
+          return a.localeCompare(b, "pt-BR");
+        });
+      const formatsPresent = Array.from(new Set(tabItems.map((m) => String(m.format || "PDF").trim() || "PDF")))
+        .sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+      if (activeSeriesFilter !== "ALL" && !seriesPresent.includes(activeSeriesFilter)) activeSeriesFilter = "ALL";
+      if (activeFormatFilter !== "ALL" && !formatsPresent.includes(activeFormatFilter)) activeFormatFilter = "ALL";
+
+      const showSeries = seriesPresent.length > 0;
+      const showFormat = formatsPresent.length > 1 || formatsPresent.includes("Vídeo");
+      const hasActive = activeSeriesFilter !== "ALL" || activeFormatFilter !== "ALL";
+
+      $("seriesFilterWrap").classList.toggle("hidden", !showSeries);
+      if (showSeries) {
+        $("seriesFilter").innerHTML = `<option value="ALL">Todas</option>` + seriesPresent.map((s) =>
+          `<option value="${esc(s)}" ${activeSeriesFilter === s ? "selected" : ""}>${esc(s)}</option>`
+        ).join("");
+      }
+
+      $("formatFilterWrap").classList.toggle("hidden", !showFormat);
+      if (showFormat) {
+        $("formatFilter").innerHTML = `<option value="ALL">Todos</option>` + formatsPresent.map((f) =>
+          `<option value="${esc(f)}" ${activeFormatFilter === f ? "selected" : ""}>${f === "Vídeo" ? "🎬 Vídeo" : esc(f)}</option>`
+        ).join("");
+      }
+
+      $("btnClearFilters").classList.toggle("hidden", !hasActive);
+      $("subFiltersBar").classList.toggle("hidden", !showSeries && !showFormat);
+    }
+
     function syncTabButtons() {
       document.querySelectorAll(".tab-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.tab === activeTab);
+      });
+      document.querySelectorAll(".side-mat-link").forEach((el) => {
+        el.classList.toggle("active", el.dataset.sideTab === activeTab);
       });
     }
 
@@ -589,17 +1056,28 @@
       $("cntConv").textContent = String(items.filter((m) => m.category === "conversation").length);
       $("cntReading").textContent = String(items.filter((m) => m.category === "reading").length);
 
+      const tabItems = items.filter((m) => m.category === activeTab);
+      syncSubFilters(tabItems);
+
       const q = norm($("searchInput").value);
-      const list = items.filter((m) => {
-        if (m.category !== activeTab) return false;
+      const list = tabItems.filter((m) => {
+        if (activeSeriesFilter !== "ALL" && String(m.series || "").trim() !== activeSeriesFilter) return false;
+        if (activeFormatFilter !== "ALL" && (String(m.format || "PDF").trim() || "PDF") !== activeFormatFilter) return false;
         if (!q) return true;
-        return norm([m.title, m.topic, m.description, m.format].join(" ")).includes(q);
+        return norm([m.title, m.topic, m.description, m.format, m.series].join(" ")).includes(q);
       });
 
       if (!list.length) {
-        const msg = !items.length && !myLevel
-          ? "Seu nível CEFR ainda não foi atribuído pelo professor. Assim que ele definir seu nível ou liberar materiais, eles aparecerão aqui."
-          : (q ? "Nenhum material encontrado nesta aba para a busca digitada." : "Nenhum material disponível nesta seção no momento.");
+        let msg = "";
+        if (q || activeSeriesFilter !== "ALL" || activeFormatFilter !== "ALL") {
+          msg = "Nenhum material encontrado nesta aba para os filtros selecionados.";
+        } else if (myFolderUrl) {
+          msg = "Nenhum material compartilhado nesta aba no momento — seus arquivos individuais já estão disponíveis na sua pasta pessoal acima.";
+        } else if (!items.length && !myLevel) {
+          msg = "Seu nível CEFR ainda não foi atribuído pelo professor. Assim que ele definir seu nível ou liberar materiais, eles aparecerão aqui.";
+        } else {
+          msg = "Nenhum material disponível nesta seção no momento.";
+        }
         $("materialsContainer").innerHTML = `<div class="empty-state">${esc(msg)}</div>`;
         return;
       }
@@ -618,7 +1096,8 @@
             <div>
               <div class="mat-top">
                 ${lvlBadges}
-                <span class="badge badge-neutral">${esc(m.format || "PDF")}</span>
+                ${m.series ? seriesBadge(m.series) : ""}
+                ${formatBadge(m.format)}
                 ${m.topic ? `<span class="badge badge-neutral">${esc(m.topic)}</span>` : ""}
               </div>
               <h2 class="mat-title">${esc(m.title)}</h2>
@@ -626,24 +1105,49 @@
             </div>
             <div>
               ${href
-                ? `<a class="btn btn-primary btn-sm" style="width:100%;" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Abrir no Google Drive ↗</a>`
+                ? `<a class="btn btn-primary btn-sm" style="width:100%;" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${actionButtonLabel(href, m.format)}</a>`
                 : `<span class="badge badge-neutral">Link indisponível</span>`}
             </div>
           </article>`;
       }).join("")}</div>`;
     }
 
+    const DEFAULT_FOLDER_NOTE = "Acesse seus livros, cadernos de aula e atividades individuais separados diretamente no Google Drive.";
+
+    function renderPersonalFolder() {
+      const card = $("personalFolderCard");
+      const href = safeUrl(myFolderUrl);
+      if (!href) {
+        card.classList.add("hidden");
+        $("personalFolderBtn").href = "#";
+        return;
+      }
+      $("personalFolderBtn").href = href;
+      $("personalFolderNote").textContent = myFolderNote || DEFAULT_FOLDER_NOTE;
+      card.classList.remove("hidden");
+    }
+
     async function loadStudentMaterials(uid) {
       myLevel = "";
+      myFolderUrl = "";
+      myFolderNote = "";
       try {
         const accSnap = await getDoc(doc(db, "studentAccess", uid));
         if (accSnap.exists()) {
-          const lvl = accSnap.data().cefrLevel || "";
+          const data = accSnap.data() || {};
+          const lvl = data.cefrLevel || "";
           if (CEFR_MAP[lvl]) myLevel = lvl;
+          myFolderUrl = safeUrl(data.driveFolderUrl || "");
+          myFolderNote = String(data.driveFolderNote || "").trim();
+          const sideVk = $("sideLicoesVkLink");
+          if (sideVk && Array.isArray(data.languages) && data.languages.length && !data.languages.includes("en")) {
+            sideVk.classList.add("hidden");
+          }
         }
       } catch (err) {
         console.error(err);
       }
+      renderPersonalFolder();
 
       $("myLevelBox").innerHTML = myLevel
         ? `<div style="text-align:right;"><span style="display:block;font-size:0.74rem;color:var(--muted);margin-bottom:3px;font-weight:700;">Seu nível atual</span>${cefrBadge(myLevel, true)}</div>`
@@ -674,21 +1178,64 @@
       renderMaterials();
     }
 
+    function switchMaterialTab(tab) {
+      activeTab = tab;
+      syncTabButtons();
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("aba", tabToParam(activeTab));
+        window.history.replaceState({}, "", url.toString());
+      } catch {}
+      renderMaterials();
+    }
+
     document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeTab = btn.dataset.tab;
-        syncTabButtons();
-        try {
-          const url = new URL(window.location.href);
-          url.searchParams.set("aba", tabToParam(activeTab));
-          window.history.replaceState({}, "", url.toString());
-        } catch {}
-        renderMaterials();
+      btn.addEventListener("click", () => switchMaterialTab(btn.dataset.tab));
+    });
+    document.querySelectorAll(".side-mat-link").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (link.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
+        e.preventDefault();
+        switchMaterialTab(link.dataset.sideTab);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
+    syncTabButtons();
 
+    $("seriesFilter").addEventListener("change", () => {
+      activeSeriesFilter = $("seriesFilter").value;
+      renderMaterials();
+    });
+    $("formatFilter").addEventListener("change", () => {
+      activeFormatFilter = $("formatFilter").value;
+      renderMaterials();
+    });
+    $("btnClearFilters").addEventListener("click", () => {
+      activeSeriesFilter = "ALL";
+      activeFormatFilter = "ALL";
+      renderMaterials();
+    });
     $("searchInput").addEventListener("input", renderMaterials);
+    $("btnLogout").addEventListener("click", () => signOut(auth));
 
+
+    // Auth (Demo)
+    let authMode = "login";
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isUp = mode === "signup";
+      const heading = $("loginHeading");
+      if (heading) heading.textContent = isUp ? "Criar conta de teste (Demo)" : (heading.dataset.baseTitle || "Área do Professor (Demo)");
+      $("signupConfirmWrap").classList.toggle("hidden", !isUp);
+      $("loginPasswordConfirm").required = isUp;
+      $("btnLoginSubmit").textContent = isUp ? "Criar conta e entrar" : "Entrar";
+      $("btnToggleAuthMode").textContent = isUp ? "Já tenho conta? Entrar" : "Primeiro acesso? Criar conta de teste";
+      $("loginError").classList.add("hidden");
+      $("loginMsg").classList.add("hidden");
+    }
+    $("btnToggleAuthMode").addEventListener("click", () => {
+      setAuthMode(authMode === "login" ? "signup" : "login");
+    });
     $("btnForgotPw").addEventListener("click", async () => {
       const email = $("loginEmail").value.trim();
       $("loginError").classList.add("hidden");
@@ -707,18 +1254,45 @@
         $("loginError").classList.remove("hidden");
       }
     });
-
-    $("btnLogout").addEventListener("click", () => signOut(auth));
-
     $("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       $("loginError").classList.add("hidden");
       $("loginMsg").classList.add("hidden");
+      const email = $("loginEmail").value.trim();
+      const pw = $("loginPassword").value;
+      $("btnLoginSubmit").disabled = true;
       try {
-        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
-      } catch {
-        $("loginError").textContent = "E-mail ou senha inválidos.";
+        if (authMode === "signup") {
+          const pw2 = $("loginPasswordConfirm").value;
+          if (pw.length < 6) {
+            $("loginError").textContent = "A senha deve ter pelo menos 6 caracteres.";
+            $("loginError").classList.remove("hidden");
+            return;
+          }
+          if (pw !== pw2) {
+            $("loginError").textContent = "As senhas não coincidem.";
+            $("loginError").classList.remove("hidden");
+            return;
+          }
+          await createUserWithEmailAndPassword(auth, email, pw);
+          setAuthMode("login");
+        } else {
+          await signInWithEmailAndPassword(auth, email, pw);
+        }
+      } catch (err) {
+        const code = err?.code || "";
+        if (code === "auth/email-already-in-use") {
+          $("loginError").textContent = "Este e-mail já possui conta. Troque para 'Entrar' ou use 'Esqueci minha senha'.";
+        } else if (code === "auth/invalid-email") {
+          $("loginError").textContent = "Informe um e-mail válido.";
+        } else if (code === "auth/weak-password") {
+          $("loginError").textContent = "A senha precisa ter pelo menos 6 caracteres.";
+        } else {
+          $("loginError").textContent = authMode === "signup" ? "Não foi possível criar a conta. Tente novamente." : "Credenciais inválidas.";
+        }
         $("loginError").classList.remove("hidden");
+      } finally {
+        $("btnLoginSubmit").disabled = false;
       }
     });
 
@@ -726,22 +1300,23 @@
       $("btnLogout").classList.toggle("hidden", !user);
       syncDemoBannerRole(user);
       if (!user) {
-        setLinkDisabled($("topAgendaLink"), false); setLinkDisabled($("topDiaryLink"), false); setLinkDisabled($("topEvalLink"), false);
-        setLinkDisabled($("topExercisesLink"), false);
-        setLinkDisabled($("topVkLink"), false);
+        myFolderUrl = "";
+        myFolderNote = "";
+        activeSeriesFilter = "ALL";
+        activeFormatFilter = "ALL";
+        $("personalFolderCard").classList.add("hidden");
+        syncStudentNav(null, true);
         setOnlyView("viewLogin");
         return;
       }
       syncDemoBannerRole(user);
 
       $("pausedBanner").classList.add("hidden");
+      syncStudentNav(null, true);
       let profData = null;
       try {
         const pSnap = await getDoc(doc(db, "profiles", user.uid));
         if (!pSnap.exists()) {
-          setLinkDisabled($("topAgendaLink"), true); setLinkDisabled($("topDiaryLink"), true); setLinkDisabled($("topEvalLink"), true);
-          setLinkDisabled($("topExercisesLink"), true);
-          setLinkDisabled($("topVkLink"), true);
           showBlocked(
             `<span class="badge badge-warn">Cadastro incompleto</span>`,
             "Conclua seu cadastro primeiro",
@@ -752,9 +1327,6 @@
         profData = pSnap.data();
       } catch (err) {
         console.error(err);
-        setLinkDisabled($("topAgendaLink"), true); setLinkDisabled($("topDiaryLink"), true); setLinkDisabled($("topEvalLink"), true);
-        setLinkDisabled($("topExercisesLink"), true);
-        setLinkDisabled($("topVkLink"), true);
         showBlocked(
           `<span class="badge badge-bad">Erro de leitura</span>`,
           "Não foi possível verificar seu cadastro",
@@ -764,10 +1336,19 @@
       }
 
       const st = profData.accountStatus || "active";
+      let isFinanceHidden = true;
+      if (st === "active" || st === "paused") {
+        isFinanceHidden = false;
+        try {
+          const bpSnap = await getDoc(doc(db, "billingProfiles", user.uid));
+          if (bpSnap.exists() && bpSnap.data()?.hideFromStudent === true) isFinanceHidden = true;
+        } catch (err) {
+          if (err?.code === "permission-denied") isFinanceHidden = true;
+        }
+      }
+      syncStudentNav(profData, isFinanceHidden);
+
       if (st === "pending") {
-        setLinkDisabled($("topAgendaLink"), true); setLinkDisabled($("topDiaryLink"), true); setLinkDisabled($("topEvalLink"), true);
-        setLinkDisabled($("topExercisesLink"), true);
-        setLinkDisabled($("topVkLink"), true);
         showBlocked(
           `<span class="badge badge-warn">Aguardando aprovação</span>`,
           "Cadastro em análise",
@@ -776,9 +1357,6 @@
         return;
       }
       if (st === "placement") {
-        setLinkDisabled($("topAgendaLink"), true); setLinkDisabled($("topDiaryLink"), true); setLinkDisabled($("topEvalLink"), true);
-        setLinkDisabled($("topExercisesLink"), true);
-        setLinkDisabled($("topVkLink"), true);
         showBlocked(
           `<span class="badge badge-info">Placement Test liberado</span>`,
           "Finalize seu nivelamento primeiro",
@@ -789,9 +1367,6 @@
         return;
       }
       if (st === "inactive") {
-        setLinkDisabled($("topAgendaLink"), true); setLinkDisabled($("topDiaryLink"), true); setLinkDisabled($("topEvalLink"), true);
-        setLinkDisabled($("topExercisesLink"), true);
-        setLinkDisabled($("topVkLink"), true);
         showBlocked(
           `<span class="badge badge-bad">Acesso suspenso</span>`,
           "Conta temporariamente inativa",
@@ -799,10 +1374,6 @@
         );
         return;
       }
-
-      setLinkDisabled($("topAgendaLink"), false); setLinkDisabled($("topDiaryLink"), false); setLinkDisabled($("topEvalLink"), false);
-      setLinkDisabled($("topExercisesLink"), false);
-      setLinkDisabled($("topVkLink"), false);
 
       if (st === "paused") {
         let extra = "";
@@ -818,6 +1389,72 @@
       setOnlyView("viewLibrary");
       await loadStudentMaterials(user.uid);
     });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      if (!sidebars.length) return;
+
+      function syncCurrentLabel(sidebar) {
+        const curEl = sidebar.querySelector(".mobile-menu-current");
+        if (!curEl) return;
+        const activeBtn = sidebar.querySelector(".sidebar-nav .nav-btn.active");
+        if (activeBtn) {
+          curEl.textContent = (activeBtn.textContent || "").trim().replace(/\s+/g, " ");
+        }
+      }
+
+      function setOpen(sidebar, open) {
+        sidebar.classList.toggle("is-open", open);
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      sidebars.forEach((sidebar) => {
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        const nav = sidebar.querySelector(".sidebar-nav");
+        if (!toggle || !nav) return;
+
+        syncCurrentLabel(sidebar);
+
+        toggle.addEventListener("click", () => {
+          const willOpen = !sidebar.classList.contains("is-open");
+          sidebars.forEach((sb) => { if (sb !== sidebar) setOpen(sb, false); });
+          setOpen(sidebar, willOpen);
+        });
+
+        nav.addEventListener("click", (e) => {
+          const item = e.target.closest(".nav-btn");
+          if (!item || item.disabled || item.getAttribute("aria-disabled") === "true") return;
+          setOpen(sidebar, false);
+          syncCurrentLabel(sidebar);
+        });
+
+        if (window.MutationObserver) {
+          const obs = new MutationObserver(() => syncCurrentLabel(sidebar));
+          obs.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open") && !sidebar.contains(e.target)) {
+            setOpen(sidebar, false);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open")) {
+            setOpen(sidebar, false);
+            const toggle = sidebar.querySelector(".mobile-menu-toggle");
+            if (toggle) toggle.focus();
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
