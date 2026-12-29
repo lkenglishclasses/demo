@@ -681,6 +681,55 @@
     @media print {
       .demo-test-banner, .demo-helper-bar, .demo-lock-note, .btn-mode-switch { display: none !important; }
     }
+
+    /* === LOGIN COM GOOGLE (DEMO) === */
+    .demo-google-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 12px;
+      color: var(--muted, #5d6a7e);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .demo-google-divider::before,
+    .demo-google-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border, #e5e8ef);
+    }
+    .btn-google-login {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff !important;
+      color: #1f2937 !important;
+      border: 1px solid #cfd6e2 !important;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .btn-google-login:hover {
+      background: #f8fafc !important;
+      border-color: #9aa7bc !important;
+    }
+    .btn-google-login:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    .btn-google-login svg {
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -726,6 +775,16 @@
         </div>
         <button id="btnLoginSubmit" class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
       </form>
+      <div class="demo-google-divider"><span>ou</span></div>
+      <button id="btnGoogleLogin" class="btn-google-login" type="button">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>Entrar com Google (Gmail)</span>
+      </button>
       <div style="display:flex; justify-content:space-between; margin-top:16px; font-size:0.84rem;">
         <button id="btnForgotPw" type="button" style="background:none;border:none;color:var(--primary);cursor:pointer;font-weight:600;">Esqueci minha senha</button>
         <a href="./portal.html?signup=1" style="color:var(--primary);text-decoration:none;font-weight:600;">Criar conta de teste</a>
@@ -936,7 +995,9 @@
       onAuthStateChanged,
       signInWithEmailAndPassword,
       signOut,
-      sendPasswordResetEmail
+      sendPasswordResetEmail,
+      GoogleAuthProvider,
+      signInWithPopup
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore,
@@ -1759,6 +1820,45 @@
     });
 
     $("btnLogout").addEventListener("click", () => signOut(auth));
+
+
+    // Login com Google (Gmail) — Demo
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
+    document.getElementById("btnGoogleLogin")?.addEventListener("click", async () => {
+      const btn = document.getElementById("btnGoogleLogin");
+      const errEl = document.getElementById("loginError");
+      const msgEl = document.getElementById("loginMsg");
+      if (errEl) errEl.classList.add("hidden");
+      if (msgEl) msgEl.classList.add("hidden");
+      if (btn) btn.disabled = true;
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        const code = err?.code || "";
+        if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+          return;
+        }
+        let msg = `Não foi possível entrar com o Google (${code || "erro"}). Tente novamente ou use e-mail e senha.`;
+        if (code === "auth/popup-blocked") {
+          msg = "O navegador bloqueou o pop-up do Google. Permita pop-ups para este site e tente novamente (ou use e-mail e senha).";
+        } else if (code === "auth/unauthorized-domain") {
+          msg = `O domínio "${window.location.hostname || "atual"}" precisa ser adicionado em Firebase Console (lk-english-demo) → Authentication → Settings → Authorized domains.`;
+        } else if (code === "auth/operation-not-allowed") {
+          msg = "O login com Google ainda não está ativado no Firebase Console (lk-english-demo → Authentication → Sign-in method → Google).";
+        } else if (code === "auth/account-exists-with-different-credential") {
+          msg = "Já existe uma conta cadastrada com este e-mail usando outro método (ex.: e-mail e senha). Entre com e-mail e senha.";
+        }
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.classList.remove("hidden");
+        } else {
+          alert(msg);
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
