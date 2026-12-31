@@ -878,6 +878,21 @@
     };
 
     const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+
+    const LEGACY_SERIES_MAP = {
+      "LAB": "LK Map",
+      "Basic": "LK Chat",
+      "SPIN": "LK Flow",
+      "Intermediate": "LK Case",
+      "Advanced": "LK Edge",
+      "JOY": "LK Club",
+      "Joy": "LK Club"
+    };
+    function normalizeSeries(raw) {
+      const s = String(raw || "").trim();
+      return LEGACY_SERIES_MAP[s] || s;
+    }
+
     function syncDemoBannerRole(u) {
       const b = $("demoAdminBadge");
       if (b) b.classList.toggle("hidden", !(u && (u.email || "").toLowerCase() === TEACHER_EMAIL));
@@ -1060,7 +1075,7 @@
         if (l.unitNumber) parts.push(lang === "en" ? `Unit ${l.unitNumber}` : `Lição ${l.unitNumber}`);
         if (l.unitLabel) parts.push(l.unitLabel);
       } else if (l.lessonType === "conversation") {
-        if (l.series) parts.push(l.series);
+        if (l.series) parts.push(normalizeSeries(l.series));
         if (l.materialTitle) parts.push(l.materialTitle);
         else if (l.topic) parts.push(l.topic);
       } else {
